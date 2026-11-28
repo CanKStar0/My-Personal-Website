@@ -105,7 +105,7 @@ export function B2BProductCard({
           <button
             type="button"
             onClick={() => onOpenDetail(product)}
-            className="mt-1 inline-flex items-center rounded-md border border-border bg-muted/60 px-2 py-0.5 text-[11px] font-semibold text-foreground transition-colors hover:border-brand-red hover:text-brand-red"
+            className="mt-1 inline-flex min-h-8 items-center rounded-md border border-border bg-muted/60 px-2.5 py-1 text-xs font-semibold text-foreground transition-colors hover:border-brand-red hover:text-brand-red"
           >
             OEM &amp; Çapraz Kodlar
           </button>

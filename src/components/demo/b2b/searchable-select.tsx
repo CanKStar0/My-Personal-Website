@@ -106,7 +106,7 @@ export function SearchableSelect({
       {open && (
         <div
           role="listbox"
-          className="absolute left-0 right-0 z-40 mt-1.5 overflow-hidden rounded-xl border border-border bg-card shadow-xl sm:min-w-[220px]"
+          className="absolute left-0 z-40 mt-1.5 min-w-[230px] max-w-[85vw] overflow-hidden rounded-xl border border-border bg-card shadow-xl sm:right-0 sm:min-w-[220px]"
         >
           {searchable && options.length > 6 && (
             <div className="border-b border-border p-2">

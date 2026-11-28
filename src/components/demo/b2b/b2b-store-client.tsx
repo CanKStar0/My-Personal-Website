@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, useMemo, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
 import {
   Car,
   CheckCircle2,
@@ -112,6 +112,32 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
   const [customProducts, setCustomProducts] = useState<B2BWunderProduct[]>([]);
   const [customXrefs, setCustomXrefs] = useState<Record<string, CustomXrefEntry[]>>({});
 
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("gnr_b2b_state_v1");
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.dealers) && parsed.dealers.length) setDealers(parsed.dealers);
+      if (Array.isArray(parsed.orders) && parsed.orders.length) setOrders(parsed.orders);
+      if (Array.isArray(parsed.customProducts)) setCustomProducts(parsed.customProducts);
+      if (parsed.customXrefs && typeof parsed.customXrefs === "object") setCustomXrefs(parsed.customXrefs);
+      if (parsed.currentUser) setCurrentUser(parsed.currentUser);
+    } catch {
+      // ignore corrupted storage
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        "gnr_b2b_state_v1",
+        JSON.stringify({ dealers, orders, customProducts, customXrefs, currentUser })
+      );
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [dealers, orders, customProducts, customXrefs, currentUser]);
+
   // Hidden-index code search
   const [codeQuery, setCodeQuery] = useState("");
   const [codeResults, setCodeResults] = useState<B2BWunderProduct[] | null>(null);
@@ -158,15 +184,41 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
       setCodeResults(null);
       return;
     }
+    const qNorm = trimmed.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const localMatches: B2BWunderProduct[] = [];
+    for (const cp of customProducts) {
+      if (cp.wunder_code.replace(/[^A-Z0-9]/gi, "").toUpperCase().includes(qNorm)) {
+        localMatches.push(cp);
+      }
+    }
+    const xrefWunderHits = new Set<string>();
+    for (const [wc, entries] of Object.entries(customXrefs)) {
+      if (entries.some((e) => e.code.replace(/[^A-Z0-9]/gi, "").toUpperCase().includes(qNorm))) {
+        xrefWunderHits.add(wc);
+      }
+    }
     setSearchingCode(true);
     try {
-      const res = await fetch(
-        `/api/demo/wunder?action=search&q=${encodeURIComponent(trimmed)}`
-      );
-      if (res.ok) {
-        const data = await res.json();
-        setCodeResults(data.products ?? []);
+      const queries = [trimmed, ...xrefWunderHits];
+      const apiProducts: B2BWunderProduct[] = [];
+      for (const q of queries) {
+        const res = await fetch(
+          `/api/demo/wunder?action=search&q=${encodeURIComponent(q)}`
+        );
+        if (res.ok) {
+          const data = await res.json();
+          apiProducts.push(...(data.products ?? []));
+        }
       }
+      const seen = new Set<string>();
+      const merged: B2BWunderProduct[] = [];
+      for (const p of [...localMatches, ...apiProducts]) {
+        if (!seen.has(p.slug)) {
+          seen.add(p.slug);
+          merged.push(p);
+        }
+      }
+      setCodeResults(merged);
     } finally {
       setSearchingCode(false);
     }
@@ -345,8 +397,12 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
     [cart]
   );
   const cartSubtotal = useMemo(
-    () => cart.reduce((acc, item) => acc + item.product.net_price * item.qty, 0),
-    [cart]
+    () =>
+      cart.reduce(
+        (acc, item) => acc + applyDealerPricing(item.product).net_price * item.qty,
+        0
+      ),
+    [cart, currentUser]
   );
 
   async function onCategoryChange(nextCat: CategoryTab) {
@@ -482,15 +538,15 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
 
           <div className="flex shrink-0 items-center gap-2">
             {currentUser ? (
-              <div className="hidden items-center gap-1.5 sm:flex">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() =>
                     setActiveNav(currentUser.role === "admin" ? "admin" : "account")
                   }
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-background px-3 py-1.5 text-xs transition-colors hover:border-brand-red"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs transition-colors hover:border-brand-red sm:px-3"
                 >
-                  <span className="max-w-32 truncate font-bold text-foreground">
+                  <span className="hidden max-w-32 truncate font-bold text-foreground sm:inline">
                     {currentUser.companyName}
                   </span>
                   <span className="rounded bg-brand-red/10 px-1.5 py-0.5 font-bold text-brand-red">
@@ -1052,13 +1108,20 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
         aria-label="Mobil B2B menü"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 px-2 py-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] backdrop-blur-sm md:hidden"
       >
-        <div className="mx-auto grid max-w-md grid-cols-4 gap-1">
+        <div
+          className={`mx-auto grid max-w-md gap-1 ${
+            currentUser?.role === "admin" ? "grid-cols-5" : "grid-cols-4"
+          }`}
+        >
           {(
             [
               ["home", "Ana Sayfa", Home],
               ["products", "Ürünler", Package],
               ["orders", "Siparişler", ClipboardList],
               ["account", "Cari Hesap", CreditCard],
+              ...(currentUser?.role === "admin"
+                ? ([["admin", "Yönetim", ShieldCheck]] as const)
+                : []),
             ] as const
           ).map(([id, label, Icon]) => (
             <button
@@ -1131,7 +1194,7 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
                           WUNDER {product.wunder_code}
                         </div>
                         <div className="text-xs text-muted-foreground tabular-nums">
-                          {formatTRY(product.net_price)} × {qty}
+                          {formatTRY(applyDealerPricing(product).net_price)} × {qty}
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
