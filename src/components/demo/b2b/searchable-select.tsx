@@ -55,10 +55,14 @@ export function SearchableSelect({
         !containerRef.current.contains(e.target as Node)
       ) {
         setOpen(false);
+        setQuery("");
       }
     }
     function handleKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        setQuery("");
+      }
     }
     document.addEventListener("mousedown", handleOutside);
     document.addEventListener("keydown", handleKey);
@@ -72,7 +76,6 @@ export function SearchableSelect({
     if (open && searchable && options.length > 6) {
       setTimeout(() => searchInputRef.current?.focus(), 20);
     }
-    if (!open) setQuery("");
   }, [open, searchable, options.length]);
 
   return (
@@ -89,7 +92,11 @@ export function SearchableSelect({
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={open}
-        onClick={() => !disabled && setOpen((o) => !o)}
+        onClick={() => {
+          if (disabled) return;
+          setOpen((o) => !o);
+          setQuery("");
+        }}
         className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-input bg-background px-2.5 text-left text-sm font-medium text-foreground transition-colors hover:border-brand-red/60 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span className={`truncate ${!value ? "text-muted-foreground" : ""}`}>
@@ -144,6 +151,7 @@ export function SearchableSelect({
                     onClick={() => {
                       onChange(opt.value);
                       setOpen(false);
+                      setQuery("");
                     }}
                     className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors ${
                       isSelected

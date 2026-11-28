@@ -72,6 +72,7 @@ export function B2BAuthModal({
             </label>
             <input
               type="text"
+              autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="ör. yilmazoto veya yusuf"
@@ -85,6 +86,7 @@ export function B2BAuthModal({
             </label>
             <input
               type="password"
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••"

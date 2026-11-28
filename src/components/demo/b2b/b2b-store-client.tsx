@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
+import React, { useCallback, useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
 import {
   Car,
   CheckCircle2,
@@ -113,18 +113,21 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
   const [customXrefs, setCustomXrefs] = useState<Record<string, CustomXrefEntry[]>>({});
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem("gnr_b2b_state_v1");
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed.dealers) && parsed.dealers.length) setDealers(parsed.dealers);
-      if (Array.isArray(parsed.orders) && parsed.orders.length) setOrders(parsed.orders);
-      if (Array.isArray(parsed.customProducts)) setCustomProducts(parsed.customProducts);
-      if (parsed.customXrefs && typeof parsed.customXrefs === "object") setCustomXrefs(parsed.customXrefs);
-      if (parsed.currentUser) setCurrentUser(parsed.currentUser);
-    } catch {
-      // ignore corrupted storage
-    }
+    const timer = window.setTimeout(() => {
+      try {
+        const raw = localStorage.getItem("gnr_b2b_state_v1");
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.dealers) && parsed.dealers.length) setDealers(parsed.dealers);
+        if (Array.isArray(parsed.orders) && parsed.orders.length) setOrders(parsed.orders);
+        if (Array.isArray(parsed.customProducts)) setCustomProducts(parsed.customProducts);
+        if (parsed.customXrefs && typeof parsed.customXrefs === "object") setCustomXrefs(parsed.customXrefs);
+        if (parsed.currentUser) setCurrentUser(parsed.currentUser);
+      } catch {
+        // ignore corrupted storage
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -339,15 +342,18 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
     );
   }
 
-  function applyDealerPricing(p: B2BWunderProduct): B2BWunderProduct {
-    if (!currentUser) return p;
-    const disc = currentUser.discountPercent;
-    return {
-      ...p,
-      discount_percent: disc,
-      net_price: Number((p.list_price * (1 - disc / 100)).toFixed(2)),
-    };
-  }
+  const applyDealerPricing = useCallback(
+    (p: B2BWunderProduct): B2BWunderProduct => {
+      if (!currentUser) return p;
+      const disc = currentUser.discountPercent;
+      return {
+        ...p,
+        discount_percent: disc,
+        net_price: Number((p.list_price * (1 - disc / 100)).toFixed(2)),
+      };
+    },
+    [currentUser]
+  );
 
   function completeDemoOrder() {
     if (cart.length === 0) return;
@@ -402,7 +408,7 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
         (acc, item) => acc + applyDealerPricing(item.product).net_price * item.qty,
         0
       ),
-    [cart, currentUser]
+    [cart, applyDealerPricing]
   );
 
   async function onCategoryChange(nextCat: CategoryTab) {
@@ -482,7 +488,7 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
       (p) => categoryTab === "all" || p.category === categoryTab
     );
     return [...matchingCustom, ...catalogItems].map(applyDealerPricing);
-  }, [catalogItems, customProducts, categoryTab, currentUser]);
+  }, [catalogItems, customProducts, categoryTab, applyDealerPricing]);
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
