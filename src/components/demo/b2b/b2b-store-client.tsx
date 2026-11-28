@@ -8,6 +8,8 @@ import {
   CreditCard,
   Headphones,
   Home,
+  LogIn,
+  LogOut,
   Minus,
   Moon,
   Package,
@@ -28,6 +30,15 @@ import type {
 } from "@/lib/wunder-demo";
 import { B2BProductCard } from "./b2b-product-card";
 import { SearchableSelect } from "./searchable-select";
+import { B2BAuthModal } from "./b2b-auth-modal";
+import { B2BAdminPanel } from "./b2b-admin-panel";
+import { B2BOrderReceiptModal } from "./b2b-order-receipt-modal";
+import {
+  DEFAULT_DEALERS,
+  type B2BDealerAccount,
+  type B2BOrderRecord,
+  type CustomXrefEntry,
+} from "./b2b-types";
 
 interface Props {
   initialProducts: B2BWunderProduct[];
@@ -35,7 +46,7 @@ interface Props {
   stats: B2BCatalogStats;
 }
 
-type NavSection = "home" | "products" | "orders" | "account";
+type NavSection = "home" | "products" | "orders" | "account" | "admin";
 type CategoryTab = "all" | "yag" | "hava" | "kabin" | "yakit";
 
 interface CartItem {
@@ -43,26 +54,24 @@ interface CartItem {
   qty: number;
 }
 
-interface OrderRecord {
-  id: string;
-  date: string;
-  itemCount: number;
-  total: number;
-  status: "Teslim Edildi" | "Kargoda" | "Hazırlanıyor";
-}
-
-const INITIAL_ORDERS: OrderRecord[] = [
+const INITIAL_ORDERS: B2BOrderRecord[] = [
   {
     id: "WND-2026-1042",
     date: "24.11.2026",
+    dealerName: "Yılmaz Oto Parça Ltd.",
     itemCount: 18,
+    subtotal: 4052.08,
+    vat: 810.42,
     total: 4862.5,
     status: "Teslim Edildi",
   },
   {
     id: "WND-2026-1089",
     date: "25.11.2026",
+    dealerName: "Yılmaz Oto Parça Ltd.",
     itemCount: 10,
+    subtotal: 2245.83,
+    vat: 449.17,
     total: 2695.0,
     status: "Kargoda",
   },
@@ -88,13 +97,20 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
     () => false
   );
 
-  // Navigation & Cart Drawer
+  // Navigation, Auth, Admin & Cart Drawer
   const [activeNav, setActiveNav] = useState<NavSection>("home");
+  const [dealers, setDealers] = useState<B2BDealerAccount[]>(DEFAULT_DEALERS);
+  const [currentUser, setCurrentUser] = useState<B2BDealerAccount | null>(null);
+  const [authOpen, setAuthOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [orderNote, setOrderNote] = useState("");
   const [favorites, setFavorites] = useState<string[]>([]);
-  const [orders, setOrders] = useState<OrderRecord[]>(INITIAL_ORDERS);
+  const [orders, setOrders] = useState<B2BOrderRecord[]>(INITIAL_ORDERS);
   const [orderSuccessId, setOrderSuccessId] = useState<string | null>(null);
+  const [receiptOrder, setReceiptOrder] = useState<B2BOrderRecord | null>(null);
+  const [customProducts, setCustomProducts] = useState<B2BWunderProduct[]>([]);
+  const [customXrefs, setCustomXrefs] = useState<Record<string, CustomXrefEntry[]>>({});
 
   // Hidden-index code search
   const [codeQuery, setCodeQuery] = useState("");
@@ -271,31 +287,57 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
     );
   }
 
+  function applyDealerPricing(p: B2BWunderProduct): B2BWunderProduct {
+    if (!currentUser) return p;
+    const disc = currentUser.discountPercent;
+    return {
+      ...p,
+      discount_percent: disc,
+      net_price: Number((p.list_price * (1 - disc / 100)).toFixed(2)),
+    };
+  }
+
   function completeDemoOrder() {
     if (cart.length === 0) return;
+    const lines = cart.map((i) => {
+      const priced = applyDealerPricing(i.product);
+      return {
+        wunder_code: priced.wunder_code,
+        category_label: priced.category_label,
+        qty: i.qty,
+        unit_net_price: priced.net_price,
+        line_total: Number((priced.net_price * i.qty).toFixed(2)),
+      };
+    });
     const totalCount = cart.reduce((acc, i) => acc + i.qty, 0);
-    const totalPrice = cart.reduce(
-      (acc, i) => acc + i.product.net_price * i.qty,
-      0
+    const subtotal = Number(
+      lines.reduce((acc, l) => acc + l.line_total, 0).toFixed(2)
     );
+    const vat = Number((subtotal * 0.2).toFixed(2));
+    const total = Number((subtotal + vat).toFixed(2));
     const newId = `WND-2026-${1090 + orders.length}`;
-    setOrders((prev) => [
-      {
-        id: newId,
-        date: new Date().toLocaleDateString("tr-TR"),
-        itemCount: totalCount,
-        total: totalPrice * 1.2,
-        status: "Hazırlanıyor",
-      },
-      ...prev,
-    ]);
+    const newOrder: B2BOrderRecord = {
+      id: newId,
+      date: new Date().toLocaleDateString("tr-TR"),
+      dealerName: currentUser?.companyName ?? "Misafir Bayi",
+      itemCount: totalCount,
+      subtotal,
+      vat,
+      total,
+      status: "Hazırlanıyor",
+      lines,
+      note: orderNote.trim() || undefined,
+    };
+    setOrders((prev) => [newOrder, ...prev]);
     setCart([]);
+    setOrderNote("");
     setOrderSuccessId(newId);
     setTimeout(() => {
       setOrderSuccessId(null);
       setCartOpen(false);
+      setReceiptOrder(newOrder);
       setActiveNav("orders");
-    }, 1400);
+    }, 900);
   }
 
   const cartCount = useMemo(
@@ -361,14 +403,30 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
       );
       if (res.ok) {
         const data = (await res.json()) as B2BProductDetail;
-        setDetailModal(data);
+        const extra = customXrefs[product.wunder_code] ?? [];
+        const extraOems = extra
+          .filter((x) => x.kind === "OEM")
+          .map((x) => ({ brand: x.brand, code: x.code }));
+        const extraRivals = extra
+          .filter((x) => x.kind === "RAKIP")
+          .map((x) => ({ brand: x.brand, code: x.code }));
+        setDetailModal({
+          ...data,
+          oems: [...extraOems, ...data.oems],
+          rivals: [...extraRivals, ...data.rivals],
+        });
       }
     } finally {
       setLoadingDetail(false);
     }
   }
 
-  const catalogProducts = catalogItems;
+  const catalogProducts = useMemo(() => {
+    const matchingCustom = customProducts.filter(
+      (p) => categoryTab === "all" || p.category === categoryTab
+    );
+    return [...matchingCustom, ...catalogItems].map(applyDealerPricing);
+  }, [catalogItems, customProducts, categoryTab, currentUser]);
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
@@ -400,6 +458,9 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
                   ["products", "Ürünler", Package],
                   ["orders", "Siparişlerim", ClipboardList],
                   ["account", "Cari Hesap", CreditCard],
+                  ...(currentUser?.role === "admin"
+                    ? ([["admin", "Yönetim", ShieldCheck]] as const)
+                    : []),
                 ] as const
               ).map(([id, label, Icon]) => (
                 <button
@@ -420,16 +481,46 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveNav("account")}
-              className="hidden min-h-10 items-center gap-2 rounded-lg border border-border bg-background px-3 py-1.5 text-xs transition-colors hover:border-brand-red sm:inline-flex"
-            >
-              <span className="text-muted-foreground">Bakiye:</span>
-              <span className="font-bold text-foreground tabular-nums">
-                {formatTRY(14250)}
-              </span>
-            </button>
+            {currentUser ? (
+              <div className="hidden items-center gap-1.5 sm:flex">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveNav(currentUser.role === "admin" ? "admin" : "account")
+                  }
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-background px-3 py-1.5 text-xs transition-colors hover:border-brand-red"
+                >
+                  <span className="max-w-32 truncate font-bold text-foreground">
+                    {currentUser.companyName}
+                  </span>
+                  <span className="rounded bg-brand-red/10 px-1.5 py-0.5 font-bold text-brand-red">
+                    {currentUser.role === "admin"
+                      ? "Admin"
+                      : `%${currentUser.discountPercent}`}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentUser(null);
+                    if (activeNav === "admin") setActiveNav("home");
+                  }}
+                  aria-label="Çıkış Yap"
+                  className="inline-flex size-10 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <LogOut className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setAuthOpen(true)}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-bold text-foreground transition-colors hover:border-brand-red"
+              >
+                <LogIn className="size-3.5 text-brand-red" aria-hidden="true" />
+                <span>Bayi Girişi</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -649,7 +740,7 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
                     {codeResults.map((p) => (
                       <B2BProductCard
                         key={p.slug}
-                        product={p}
+                        product={applyDealerPricing(p)}
                         isFavorite={favorites.includes(p.slug)}
                         onToggleFavorite={toggleFavorite}
                         onAddToCart={addToCart}
@@ -685,7 +776,7 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
                     {vehicleResults.map((p) => (
                       <B2BProductCard
                         key={p.slug}
-                        product={p}
+                        product={applyDealerPricing(p)}
                         isFavorite={favorites.includes(p.slug)}
                         onToggleFavorite={toggleFavorite}
                         onAddToCart={addToCart}
@@ -806,13 +897,20 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
                         {ord.date} · {ord.itemCount} adet ürün
                       </div>
                     </div>
-                    <div className="flex items-center justify-between gap-4 sm:justify-end">
+                    <div className="flex items-center justify-between gap-3 sm:justify-end">
                       <span className="rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-semibold text-foreground">
                         {ord.status}
                       </span>
                       <span className="font-jakarta text-base font-extrabold text-foreground tabular-nums">
                         {formatTRY(ord.total)}
                       </span>
+                      <button
+                        type="button"
+                        onClick={() => setReceiptOrder(ord)}
+                        className="rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-bold text-foreground transition-colors hover:border-brand-red"
+                      >
+                        Fişi Gör
+                      </button>
                     </div>
                   </div>
                 ))}
@@ -831,23 +929,55 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
               <div className="rounded-xl border border-border bg-card p-5">
                 <div className="text-xs text-muted-foreground">Güncel Bakiye</div>
                 <div className="mt-1 font-jakarta text-2xl font-extrabold text-foreground tabular-nums">
-                  {formatTRY(14250)}
+                  {formatTRY(currentUser?.balance ?? 14250)}
                 </div>
               </div>
               <div className="rounded-xl border border-border bg-card p-5">
                 <div className="text-xs text-muted-foreground">Açık Hesap Limiti</div>
                 <div className="mt-1 font-jakarta text-2xl font-extrabold text-foreground tabular-nums">
-                  {formatTRY(150000)}
+                  {formatTRY(currentUser?.creditLimit ?? 150000)}
                 </div>
               </div>
               <div className="rounded-xl border border-border bg-card p-5">
                 <div className="text-xs text-muted-foreground">Tanımlı Bayi İskontosu</div>
                 <div className="mt-1 font-jakarta text-2xl font-extrabold text-brand-red tabular-nums">
-                  %53,2
+                  %{currentUser?.discountPercent ?? 53.2}
                 </div>
               </div>
             </div>
           </section>
+        )}
+
+        {/* ADMIN VIEW */}
+        {activeNav === "admin" && currentUser?.role === "admin" && (
+          <B2BAdminPanel
+            dealers={dealers}
+            orders={orders}
+            customProducts={customProducts}
+            onAddProduct={(prod) => setCustomProducts((prev) => [prod, ...prev])}
+            onAddXref={(wc, entry) =>
+              setCustomXrefs((prev) => ({
+                ...prev,
+                [wc]: [...(prev[wc] ?? []), entry],
+              }))
+            }
+            onUpdateOrderStatus={(orderId, status) =>
+              setOrders((prev) =>
+                prev.map((o) => (o.id === orderId ? { ...o, status } : o))
+              )
+            }
+            onAddDealer={(d) => setDealers((prev) => [...prev, d])}
+            onUpdateDealerDiscount={(dealerId, discount) => {
+              setDealers((prev) =>
+                prev.map((d) =>
+                  d.id === dealerId ? { ...d, discountPercent: discount } : d
+                )
+              );
+              if (currentUser.id === dealerId) {
+                setCurrentUser({ ...currentUser, discountPercent: discount });
+              }
+            }}
+          />
         )}
 
         {/* Bottom Trust Strip & B2B Footer */}
@@ -1043,6 +1173,13 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
 
             {cart.length > 0 && !orderSuccessId && (
               <div className="space-y-3 border-t border-border p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+                <input
+                  type="text"
+                  value={orderNote}
+                  onChange={(e) => setOrderNote(e.target.value)}
+                  placeholder="Sipariş / sevkiyat notu (opsiyonel)..."
+                  className="min-h-10 w-full rounded-lg border border-input bg-background px-3 text-xs text-foreground placeholder:text-muted-foreground"
+                />
                 <div className="flex justify-between text-xs text-muted-foreground tabular-nums">
                   <span>Ara Toplam</span>
                   <span>{formatTRY(cartSubtotal)}</span>
@@ -1190,6 +1327,20 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
           </div>
         </div>
       )}
+      <B2BAuthModal
+        open={authOpen}
+        dealers={dealers}
+        onClose={() => setAuthOpen(false)}
+        onLogin={(acc) => {
+          setCurrentUser(acc);
+          if (acc.role === "admin") setActiveNav("admin");
+        }}
+      />
+
+      <B2BOrderReceiptModal
+        order={receiptOrder}
+        onClose={() => setReceiptOrder(null)}
+      />
     </div>
   );
 }
