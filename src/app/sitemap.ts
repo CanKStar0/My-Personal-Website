@@ -199,6 +199,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Project items
   const projectRoutes: MetadataRoute.Sitemap = [
     {
+      url: absoluteUrl("/projeler/myrestaurantboss"),
+      lastModified: SITE_CONTENT_UPDATED_AT,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          tr: absoluteUrl("/projeler/myrestaurantboss"),
+          en: absoluteUrl("/en/projects/myrestaurantboss"),
+          "x-default": absoluteUrl("/projeler/myrestaurantboss"),
+        },
+      },
+    },
+    {
+      url: absoluteUrl("/en/projects/myrestaurantboss"),
+      lastModified: SITE_CONTENT_UPDATED_AT,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          tr: absoluteUrl("/projeler/myrestaurantboss"),
+          en: absoluteUrl("/en/projects/myrestaurantboss"),
+          "x-default": absoluteUrl("/projeler/myrestaurantboss"),
+        },
+      },
+    },
+    {
       url: absoluteUrl("/projeler/fethiyespor"),
       lastModified: SITE_CONTENT_UPDATED_AT,
       changeFrequency: "weekly",

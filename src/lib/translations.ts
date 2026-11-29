@@ -70,6 +70,11 @@ export const translations = {
     } as TranslationValue,
     imagePreparing: { tr: "Görsel Hazırlanıyor", en: "Image Preparing" } as TranslationValue,
     // Project cards
+    myrestaurantbossTitle: { tr: "MyRestaurantBoss Multi-Tenant SaaS & Tauri POS Ekosistemi", en: "MyRestaurantBoss Multi-Tenant SaaS & Tauri POS Ecosystem" } as TranslationValue,
+    myrestaurantbossDesc: {
+      tr: "Hostname tabanlı multi-tenant restoran SaaS çekirdeği (myrestaurantboss.com), canlı özel domain vitrini (pizzora.com.tr), PayTR/WhatsApp otomasyonu ve Tauri v2 masaüstü kasa (POS) yazılımı.",
+      en: "Hostname-based multi-tenant restaurant SaaS core (myrestaurantboss.com), live custom-domain storefront (pizzora.com.tr), PayTR/WhatsApp automation, and Tauri v2 desktop POS software.",
+    } as TranslationValue,
     fethiyesporTitle: { tr: "Fethiyespor Kulüp & E-Ticaret Ekosistemi", en: "Fethiyespor Club & E-Commerce Ecosystem" } as TranslationValue,
     fethiyesporDesc: {
       tr: "Otonom Mackolik/Transfermarkt spor verisi senkronizasyonu, DeepL AI çeviri hattı ve İyzico entegreli resmi FanShop içeren kurumsal dijital platform.",
@@ -186,6 +191,35 @@ export const translations = {
     bistFeature4Desc: {
       tr: "Bu sadece bir arayüz değil; Supabase ve TypeScript tabanlı sağlam bir abonelik ekosistemi. Farklı kullanıcı profillerinin API limitlerini, veritabanı yükünü ve arka plan işlem güçlerini pürüzsüzce yöneten tam teşekküllü bir B2B/B2C altyapısı.",
       en: "This is not just an interface; it's a robust subscription ecosystem based on Supabase and TypeScript. A full-fledged B2B/B2C infrastructure that seamlessly manages API limits, database loads, and background processing power for different user profiles.",
+    } as TranslationValue,
+    // MyRestaurantBoss Multi-Tenant SaaS & POS features
+    myrestaurantbossFeature1Title: { tr: "01 - Hostname Tabanlı Multi-Tenant Mimari & Özel Domain (pizzora.com.tr)", en: "01 - Hostname-Based Multi-Tenant Architecture & Custom Domains (pizzora.com.tr)" } as TranslationValue,
+    myrestaurantbossFeature1Desc: {
+      tr: "Tek bir Next.js 16 + Fastify 5 çekirdeği üzerinden alt domain ve müşteri özel domain'lerini (pizzora.com.tr gibi) izole tenant bağlamıyla çözen mimari. Her restoran kendi menüsünü, şubelerini, teslimat yarıçapını ve markasını bağımsız yönetir.",
+      en: "A single Next.js 16 + Fastify 5 core resolving both platform subdomains and custom client domains (such as pizzora.com.tr) into isolated tenant contexts with independent menus, branches, delivery radii, and branding.",
+    } as TranslationValue,
+    myrestaurantbossFeature2Title: { tr: "02 - Tauri v2 + Rust Masaüstü Kasa (POS) & Aktivasyon Sistemi", en: "02 - Tauri v2 + Rust Desktop POS & Device Activation" } as TranslationValue,
+    myrestaurantbossFeature2Desc: {
+      tr: "Masa, gel-al ve paket siparişlerini F1-F6 kısayollarıyla yöneten; sesli yeni sipariş zili, çevrimdışı fiyat hesaplama, müşteri/masa/mutfak ekranları, cihaz lisans aktivasyonu ve otomatik güncelleme sunan masaüstü POS uygulaması.",
+      en: "Desktop POS software built with Tauri v2 and React 19 featuring F1-F6 register shortcuts, audible order alerts, offline pricing fallback, table/kitchen/report workspaces, device activation, and auto-updates.",
+    } as TranslationValue,
+    myrestaurantbossFeature3Title: { tr: "03 - PayTR Ödeme/İade Motoru, Harita Yarıçapı & WhatsApp Akışı", en: "03 - PayTR Payment/Refund Engine, Delivery Radius & WhatsApp Flow" } as TranslationValue,
+    myrestaurantbossFeature3Desc: {
+      tr: "Şifreli tenant ödeme kimlik bilgileriyle çalışan PayTR ödeme ve otomatik iade worker'ı, Leaflet tabanlı teslimat yarıçapı doğrulaması ve Baileys WhatsApp daemon'u üzerinden anlık sipariş bildirim hattı.",
+      en: "Encrypted per-tenant PayTR checkout and automated refund worker, Leaflet-based delivery radius validation at checkout, and real-time order notifications via a Baileys WhatsApp daemon.",
+    } as TranslationValue,
+    myrestaurantbossFeature4Title: { tr: "04 - Çok Şubeli Operasyon, Mutfak Ekranı & QR Sadakat (Punch Card)", en: "04 - Multi-Branch Operations, Kitchen Display & QR Loyalty" } as TranslationValue,
+    myrestaurantbossFeature4Desc: {
+      tr: "Dijital menüden mutfak hazırlık ekranına, şube ve rol matrisi yetkilendirmesinden QR sadakat puanı ve kupon motoruna kadar tüm restoran operasyonunu tek panelde birleştiren PostgreSQL/Drizzle veri katmanı.",
+      en: "PostgreSQL + Drizzle ORM data layer unifying digital menus, kitchen display routing, branch/role-matrix RBAC, and QR punch-card loyalty rewards in one operational cockpit.",
+    } as TranslationValue,
+    myrestaurantbossProblem: {
+      tr: "Restoranlar yüksek pazaryeri komisyonları, kopuk masaüstü kasa yazılımları, manuel WhatsApp sipariş takibi ve her şube için ayrı web sitesi kurma maliyeti nedeniyle kârlılık ve hız kaybediyordu.",
+      en: "Restaurants were losing margin and speed to high marketplace commissions, disconnected legacy POS terminals, manual WhatsApp order handling, and the cost of maintaining separate websites per branch.",
+    } as TranslationValue,
+    myrestaurantbossSolution: {
+      tr: "Tek çekirdekten sınırsız restoran vitrini sunan multi-tenant MyRestaurantBoss SaaS platformunu (pizzora.com.tr canlı vitriniyle) ve doğrudan senkronize çalışan Tauri v2 masaüstü POS kasa uygulamasını uçtan uca geliştirdim.",
+      en: "I engineered the multi-tenant MyRestaurantBoss SaaS platform (powering live storefronts like pizzora.com.tr) alongside a synchronized Tauri v2 desktop POS application for unified web, kitchen, and register operations.",
     } as TranslationValue,
     // MyBusinessBoss ERP & CRM features
     mybusinessbossFeature1Title: { tr: "01 - Ürün & Stok Yönetimi ve Dinamik Hareket Takibi", en: "01 - Inventory & Stock Movement Analytics" } as TranslationValue,

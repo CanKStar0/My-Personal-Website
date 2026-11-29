@@ -13,6 +13,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { getLocalizedPath, localizedServicePath } from "@/lib/i18n";
 import {
   ProjectEngineeringCaseStudy,
+  MY_RESTAURANT_BOSS_ENGINEERING_DATA,
   HABER_PORTALI_ENGINEERING_DATA,
   BIST_AI_ENGINEERING_DATA,
   FREE_API_ENGINEERING_DATA,
@@ -62,6 +63,74 @@ interface ProjectData {
 }
 
 const PROJECTS_DATA: ProjectData[] = [
+  {
+    slug: "myrestaurantboss",
+    titleKey: translations.projects.myrestaurantbossTitle,
+    summaryKey: translations.projects.myrestaurantbossDesc,
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "Fastify 5",
+      "PostgreSQL & Drizzle ORM",
+      "Multi-Tenant Hostname Routing",
+      "Tauri v2 + Rust POS",
+      "Better-Auth",
+      "PayTR Payment & Refunds",
+      "Baileys WhatsApp Daemon",
+      "Leaflet Delivery Radius",
+      "QR Punch-Card Loyalty",
+      "S3 / Vercel Blob Silo",
+    ],
+    liveUrl: "https://myrestaurantboss.com",
+    features: [
+      {
+        titleKey: translations.projectDetail.myrestaurantbossFeature1Title,
+        descKey: translations.projectDetail.myrestaurantbossFeature1Desc,
+        imagePath: "/images/myrestaurantboss-1.png",
+      },
+      {
+        titleKey: translations.projectDetail.myrestaurantbossFeature2Title,
+        descKey: translations.projectDetail.myrestaurantbossFeature2Desc,
+        imagePath: "/images/myrestaurantboss-2.png",
+      },
+      {
+        titleKey: translations.projectDetail.myrestaurantbossFeature3Title,
+        descKey: translations.projectDetail.myrestaurantbossFeature3Desc,
+        imagePath: "/images/myrestaurantboss-3.png",
+      },
+      {
+        titleKey: translations.projectDetail.myrestaurantbossFeature4Title,
+        descKey: translations.projectDetail.myrestaurantbossFeature4Desc,
+        imagePath: "/images/myrestaurantboss-4.png",
+      },
+    ],
+    caseStudy: {
+      problem: translations.projectDetail.myrestaurantbossProblem,
+      solution: translations.projectDetail.myrestaurantbossSolution,
+      architecture: {
+        tr: "Next.js 16 ve Fastify 5 tabanlı multi-tenant SaaS çekirdeği, PostgreSQL + Drizzle ORM veri katmanı, Better-Auth oturum güvenliği, S3/Blob medya silosu ve Tauri v2 + Rust masaüstü POS istemcisi.",
+        en: "Next.js 16 and Fastify 5 multi-tenant SaaS core, PostgreSQL + Drizzle ORM data layer, Better-Auth session security, S3/Blob media silo, and a Tauri v2 + Rust desktop POS client.",
+      },
+      dataFlow: {
+        tr: "Özel Domain (pizzora.com.tr) -> Hostname Tenant Çözümleme -> Menü & Yarıçap Kontrolü -> PayTR Ödeme -> PostgreSQL & WhatsApp Bildirim -> Tauri POS Kasa & Mutfak Ekranı.",
+        en: "Custom Domain (pizzora.com.tr) -> Hostname Tenant Resolution -> Menu & Radius Check -> PayTR Checkout -> PostgreSQL & WhatsApp Dispatch -> Tauri POS & Kitchen Display.",
+      },
+    },
+    relatedServices: [
+      {
+        label: { tr: "Özel Yazılım Geliştirme", en: "Custom Software Development" },
+        href: "/hizmetler/ozel-yazilim-gelistirme",
+      },
+      {
+        label: { tr: "Next.js Geliştirme", en: "Next.js Development" },
+        href: "/hizmetler/nextjs-gelistirme",
+      },
+      {
+        label: { tr: "API Geliştirme ve Entegrasyon", en: "API Development & Integration" },
+        href: "/hizmetler/api-gelistirme",
+      },
+    ],
+  },
   {
     slug: "fethiyespor",
     titleKey: translations.projects.fethiyesporTitle,
@@ -601,7 +670,12 @@ export default function ProjeDetayPage() {
           )}
 
           {/* Mühendislik Başarısı, Metrikler & Mimari Vaka Analizi */}
-          {project.slug === "fethiyespor" ? (
+          {project.slug === "myrestaurantboss" ? (
+            <ProjectEngineeringCaseStudy
+              data={MY_RESTAURANT_BOSS_ENGINEERING_DATA}
+              locale={locale}
+            />
+          ) : project.slug === "fethiyespor" ? (
             <ProjectEngineeringCaseStudy
               data={FETHIYESPOR_ENGINEERING_DATA}
               locale={locale}

@@ -61,6 +61,16 @@ ${s.sections.map((sec) => `  - **${sec.title}**: ${sec.body}`).join("\n")}
 ---
 
 ## 3. Projects (Turkish & English)
+### MyRestaurantBoss (Multi-Tenant Restaurant SaaS & Tauri POS Ecosystem)
+- URL (TR): ${SITE_URL}/projeler/myrestaurantboss
+- URL (EN): ${SITE_URL}/en/projects/myrestaurantboss
+- Live Platform: https://myrestaurantboss.com | Live Custom-Domain Storefront: https://pizzora.com.tr
+- Tech: Next.js 16, React 19, Fastify 5, PostgreSQL, Drizzle ORM, Better-Auth, Tauri v2 (Rust), PayTR, Baileys WhatsApp Daemon, Leaflet Delivery Radius, QR Punch-Card Loyalty, S3 / Vercel Blob Silo
+- Production Engineering Benchmarks:
+  - Hostname-Based Multi-Tenancy: Single Next.js 16 + Fastify 5 core resolving both platform subdomains and custom domains (pizzora.com.tr) with isolated tenant contexts and RBAC.
+  - Native Tauri v2 + Rust Desktop POS: F1-F6 register shortcuts, audible new-order alerts, table/kitchen/report workspaces, device activation, auto-updates, and offline pricing fallback.
+  - Encrypted PayTR & WhatsApp Dispatch: Per-tenant encrypted PayTR payment/refund workers, Leaflet delivery radius enforcement, and Baileys WhatsApp notifications.
+
 ### Fethiyespor (Autonomous Sports Data Engine & AI Club Ecosystem)
 - URL (TR): ${SITE_URL}/projeler/fethiyespor
 - URL (EN): ${SITE_URL}/en/projects/fethiyespor

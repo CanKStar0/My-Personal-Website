@@ -25,6 +25,13 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
 
   const projects: Project[] = [
     {
+      titleKey: translations.projects.myrestaurantbossTitle,
+      descriptionKey: translations.projects.myrestaurantbossDesc,
+      technologies: ["Next.js 16", "Fastify 5", "Multi-Tenant SaaS", "Tauri v2 + Rust POS", "PostgreSQL & Drizzle", "PayTR Refunds", "WhatsApp Baileys", "Better-Auth"],
+      slug: "myrestaurantboss",
+      imagePath: "/images/myrestaurantboss-cover.png",
+    },
+    {
       titleKey: translations.projects.fethiyesporTitle,
       descriptionKey: translations.projects.fethiyesporDesc,
       technologies: ["Custom PHP MVC", "MySQL Enterprise", "Tailwind CSS", "DeepL AI Engine", "İyzico 3D Secure", "Autonomous Scraper", "Mackolik & Transfermarkt Sync", "DomPDF Engine"],

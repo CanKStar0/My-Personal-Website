@@ -4,6 +4,12 @@ import { createMetadata } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const PROJECTS_METADATA: Record<string, { title: string; description: string; image: string; category: string }> = {
+  "myrestaurantboss": {
+    title: "MyRestaurantBoss - Multi-Tenant Restoran SaaS & Tauri POS Ekosistemi",
+    description: "Hostname tabanlı multi-tenant restoran SaaS platformu (myrestaurantboss.com), özel domain vitrini (pizzora.com.tr), PayTR/WhatsApp otomasyonu ve Tauri v2 masaüstü kasa (POS) yazılımı.",
+    image: "/images/myrestaurantboss-cover.png",
+    category: "BusinessApplication",
+  },
   "fethiyespor": {
     title: "Fethiyespor - Otonom Veri Motorlu & AI Destekli Kulüp Ekosistemi",
     description: "Mackolik ve Transfermarkt otonom veri senkronizasyonu, DeepL AI çeviri hattı ve İyzico entegreli resmi FanShop içeren kurumsal dijital platform.",

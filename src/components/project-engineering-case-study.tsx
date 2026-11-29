@@ -59,6 +59,123 @@ export interface EngineeringCaseStudyData {
   warStories: DeepWarStory[];
 }
 
+export const MY_RESTAURANT_BOSS_ENGINEERING_DATA: EngineeringCaseStudyData = {
+  metrics: [
+    {
+      value: "Multi-Tenant",
+      label: { tr: "Hostname & Özel Domain", en: "Hostname & Custom Domains" },
+      subtext: { tr: "myrestaurantboss.com + pizzora.com.tr", en: "myrestaurantboss.com + pizzora.com.tr" },
+      icon: Layers,
+      color: "red",
+    },
+    {
+      value: "Tauri v2",
+      label: { tr: "Masaüstü Kasa (POS)", en: "Desktop POS Client" },
+      subtext: { tr: "Rust + React 19 + F1-F6 Kısayollar", en: "Rust + React 19 + F1-F6 Hotkeys" },
+      icon: Zap,
+      color: "emerald",
+    },
+    {
+      value: "PayTR + WA",
+      label: { tr: "Ödeme, İade & WhatsApp", en: "Checkout, Refunds & WhatsApp" },
+      subtext: { tr: "Şifreli Kimlik & Baileys Daemon", en: "Encrypted Creds & Baileys Daemon" },
+      icon: ShieldCheck,
+      color: "blue",
+    },
+    {
+      value: "PostgreSQL",
+      label: { tr: "Drizzle ORM & Silo Medya", en: "Drizzle ORM & Media Silo" },
+      subtext: { tr: "Şube, Rol Matrisi & QR Sadakat", en: "Branches, RBAC & QR Loyalty" },
+      icon: Database,
+      color: "purple",
+    },
+  ],
+  architectureSteps: [
+    {
+      step: "01",
+      title: { tr: "Hostname & Tenant Çözümleme", en: "Hostname & Tenant Resolution" },
+      desc: {
+        tr: "Gelen HTTP host başlığı normalize edilerek platform alt domaini veya müşteri özel domaini (pizzora.com.tr) izole tenant bağlamına yönlendirilir.",
+        en: "Incoming HTTP host headers are normalized and routed to either platform subdomains or custom client domains (pizzora.com.tr) in an isolated tenant context.",
+      },
+      badge: { tr: "Tenancy Layer", en: "Tenancy Layer" },
+    },
+    {
+      step: "02",
+      title: { tr: "Storefront, Yarıçap & PayTR", en: "Storefront, Radius & PayTR" },
+      desc: {
+        tr: "Leaflet teslimat yarıçapı doğrulaması, kupon/sadakat puanı hesaplaması ve tenant başına şifrelenmiş PayTR ödeme/iade akışı çalışır.",
+        en: "Leaflet delivery-radius validation, coupon/punch-card loyalty math, and per-tenant encrypted PayTR checkout and refund workflows.",
+      },
+      badge: { tr: "Commerce Core", en: "Commerce Core" },
+    },
+    {
+      step: "03",
+      title: { tr: "Fastify 5 Backend & Bildirim", en: "Fastify 5 Backend & Dispatch" },
+      desc: {
+        tr: "Sipariş olayları PostgreSQL + Drizzle ORM ile işlenir; Baileys WhatsApp daemon'u ve e-posta worker'ları anlık bildirim gönderir.",
+        en: "Order events persist via PostgreSQL + Drizzle ORM while a Baileys WhatsApp daemon and email workers dispatch live notifications.",
+      },
+      badge: { tr: "Event Pipeline", en: "Event Pipeline" },
+    },
+    {
+      step: "04",
+      title: { tr: "Tauri v2 Masaüstü POS Kasa", en: "Tauri v2 Desktop POS Register" },
+      desc: {
+        tr: "Kasiyerler masa, gel-al, paket, mutfak ve rapor ekranlarını sesli sipariş zili, çevrimdışı fiyat yedeği ve otomatik güncellemeyle yönetir.",
+        en: "Cashiers manage dine-in, pickup, delivery, kitchen, and report workspaces with audible alerts, offline pricing fallback, and auto-updates.",
+      },
+      badge: { tr: "Desktop POS", en: "Desktop POS" },
+    },
+  ],
+  warStories: [
+    {
+      title: {
+        tr: "Alt Domain ve Özel Müşteri Domain'lerinde İzole Multi-Tenancy",
+        en: "Isolated Multi-Tenancy Across Subdomains and Custom Domains",
+      },
+      subtitle: {
+        tr: "TEKNİK MİMARİ · HOSTNAME CLASSIFICATION & RBAC",
+        en: "ARCHITECTURE · HOSTNAME CLASSIFICATION & RBAC",
+      },
+      problem: {
+        tr: "Aynı uygulama çekirdeğinde hem platform yönetim panelini, hem alt domain restoranları hem de pizzora.com.tr gibi tamamen bağımsız müşteri domain'lerini oturum ve veri sızıntısı olmadan çalıştırmak gerekiyordu.",
+        en: "A single application core had to serve the platform control plane, tenant subdomains, and fully custom domains like pizzora.com.tr without cross-tenant session or data leakage.",
+      },
+      solution: {
+        tr: "Katı hostname normalizasyonu, ayrılmış slug koruması, Better-Auth oturum izolasyonu, rol matrisi (tenant-role-matrix) ve şifrelenmiş PayTR ödeme kimlik bilgisi saklama katmanı geliştirildi.",
+        en: "Implemented strict hostname normalization, reserved-slug guards, Better-Auth session isolation, a verified tenant-role matrix, and encrypted PayTR credential storage.",
+      },
+      impact: {
+        tr: "Tek kod tabanından yeni restoran markaları dakikalar içinde kendi domain'i, menüsü ve ödeme altyapısıyla yayına alınabiliyor.",
+        en: "New restaurant brands launch from one codebase in minutes with their own custom domain, menu, and isolated checkout.",
+      },
+    },
+    {
+      title: {
+        tr: "Web Platformuyla Senkron Tauri v2 Masaüstü Kasa (POS) Yazılımı",
+        en: "Synchronized Tauri v2 Desktop POS Client for Floor & Kitchen",
+      },
+      subtitle: {
+        tr: "MASAÜSTÜ MÜHENDİSLİĞİ · TAURI V2 + RUST + OFFLINE FALLBACK",
+        en: "DESKTOP ENGINEERING · TAURI V2 + RUST + OFFLINE FALLBACK",
+      },
+      problem: {
+        tr: "Yoğun restoran saatlerinde tarayıcı sekmeleri kaza ile kapanabiliyor, internet dalgalanmalarında fiyat hesaplama aksayabiliyor ve yeni web siparişleri kasiyer tarafından kaçırılabiliyordu.",
+        en: "During peak dining hours, browser tabs are easily closed, unstable connections disrupt pricing checks, and incoming web orders can be missed by cashiers.",
+      },
+      solution: {
+        tr: "Tauri v2 (Rust) ve React 19 ile F1-F6 klavye kısayollu, sesli sipariş uyarılı, cihaz aktivasyonlu, otomatik güncelleyicili ve çevrimdışı fiyat motorlu yerel masaüstü kasa uygulaması geliştirildi.",
+        en: "Built a native desktop POS with Tauri v2 (Rust) and React 19 featuring F1-F6 hotkeys, audible new-order alerts, device activation, auto-updates, and offline pricing calculation.",
+      },
+      impact: {
+        tr: "Web vitrininden (pizzora.com.tr) düşen siparişler saniyeler içinde kasa ve mutfak ekranına sesli uyarıyla aktarılıyor.",
+        en: "Web storefront orders (pizzora.com.tr) surface on the cashier and kitchen screens within seconds with audible alerts.",
+      },
+    },
+  ],
+};
+
 export const HABER_PORTALI_ENGINEERING_DATA: EngineeringCaseStudyData = {
   metrics: [
     {
