@@ -20,8 +20,8 @@ export const translations = {
   hero: {
     availability: { tr: "Freelance & Özel Projeler İçin Müsait", en: "Available for Freelance & Custom Projects" } as TranslationValue,
     subtitle: { tr: "Fullstack Developer & AI Otomasyon Uzmanı", en: "Fullstack Developer & AI Automation Expert" } as TranslationValue,
-    cta: { tr: "Çalışmaları Keşfet", en: "Explore My Work" } as TranslationValue,
-    ctaSecondary: { tr: "Hizmetleri İncele", en: "Explore Services" } as TranslationValue,
+    cta: { tr: "Proje Başlat / Teklif Al", en: "Start a Project" } as TranslationValue,
+    ctaSecondary: { tr: "Projeleri İncele", en: "Explore Projects" } as TranslationValue,
     tagScraping: { tr: "Web Scraping", en: "Web Scraping" } as TranslationValue,
     tagAi: { tr: "AI Otomasyon", en: "AI Automation" } as TranslationValue,
     tagSaas: { tr: "SaaS & ERP", en: "SaaS & ERP" } as TranslationValue,

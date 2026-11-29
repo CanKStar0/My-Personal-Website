@@ -190,8 +190,8 @@ export function HeroAnimation() {
           className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto px-6 sm:px-0"
         >
           <SpotlightButton
-            href={locale === "en" ? "/en/projects" : "/projeler"}
-            onClick={() => trackEvent("project_case_study_click", { location: "hero" })}
+            href={locale === "en" ? "/en/contact" : "/iletisim"}
+            onClick={() => trackEvent("hero_start_project_click", { location: "hero" })}
             className="text-xs sm:text-sm tracking-[0.15em] uppercase w-full sm:w-auto text-center justify-center"
           >
             <Rocket className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
@@ -199,8 +199,8 @@ export function HeroAnimation() {
           </SpotlightButton>
 
           <Link
-            href={locale === "en" ? "/en/services" : "/hizmetler"}
-            onClick={() => trackEvent("hero_services_click", { location: "hero_secondary" })}
+            href={locale === "en" ? "/en/projects" : "/projeler"}
+            onClick={() => trackEvent("project_case_study_click", { location: "hero_secondary" })}
             className="group relative inline-flex items-center justify-center gap-2 rounded-full border border-zinc-300/80 dark:border-zinc-800 bg-background/80 dark:bg-zinc-900/50 px-6 py-3 text-xs sm:text-sm font-semibold tracking-[0.15em] uppercase text-foreground backdrop-blur-md transition-all duration-300 hover:border-brand-red/60 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:shadow-md hover:shadow-brand-red/10 w-full sm:w-auto text-center"
           >
             {t(translations.hero.ctaSecondary)}

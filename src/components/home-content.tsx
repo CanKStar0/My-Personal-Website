@@ -7,6 +7,7 @@ import { MarqueeSection } from "@/components/marquee-section";
 import { ManifestoSection } from "@/components/manifesto-section";
 import { BentoGridSection } from "@/components/bento-grid";
 import { HomeServicesSection } from "@/components/home-services-section";
+import { HomeEngagementSection } from "@/components/home-engagement-section";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
 import { ScrollToQuery } from "@/components/scroll-to-query";
@@ -179,6 +180,7 @@ export function HomeContent({ locale: propLocale }: { locale?: Locale } = {}) {
         <HomeServicesSection locale={locale} />
         <div className="group flex w-full cursor-default justify-center bg-background py-4"><div className="h-[2px] w-12 rounded-full bg-zinc-800/80 transition-all duration-700 ease-out group-hover:w-40 group-hover:bg-brand-red/60" /></div>
         <BentoGridSection />
+        <HomeEngagementSection locale={locale} />
       </main>
       <SiteFooter />
     </>
