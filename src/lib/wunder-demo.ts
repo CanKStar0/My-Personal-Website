@@ -15,10 +15,18 @@ export interface B2BWunderProduct {
   net_price: number;
 }
 
+export interface B2BProductVehicle {
+  make: string;
+  model: string;
+  years: string;
+  engine: string;
+}
+
 export interface B2BProductDetail {
   product: B2BWunderProduct;
   oems: { brand: string; code: string }[];
   rivals: { brand: string; code: string }[];
+  vehicles: B2BProductVehicle[];
 }
 
 interface CompactProduct {
@@ -198,10 +206,33 @@ export function getB2BProductDetail(slug: string): B2BProductDetail | null {
   const b2b = b2bMap.get(slug);
   const raw = compactMap.get(slug);
   if (!b2b || !raw) return null;
+
+  const tree = loadVehicleTree();
+  const vehicles: B2BProductVehicle[] = [];
+  for (const [rawMake, models] of Object.entries(tree)) {
+    const cleanMake = formatMakeDisplayName(rawMake);
+    for (const [modelName, rows] of Object.entries(models)) {
+      for (const [rawYear, engLabel, slugs] of rows) {
+        if (slugs.includes(slug)) {
+          vehicles.push({
+            make: cleanMake,
+            model: modelName,
+            years: formatVehicleYearRange(rawYear),
+            engine: engLabel,
+          });
+          if (vehicles.length >= 60) break;
+        }
+      }
+      if (vehicles.length >= 60) break;
+    }
+    if (vehicles.length >= 60) break;
+  }
+
   return {
     product: b2b,
     oems: raw.o.map(([brand, code]) => ({ brand, code })),
     rivals: raw.r.map(([brand, code]) => ({ brand, code })),
+    vehicles,
   };
 }
 

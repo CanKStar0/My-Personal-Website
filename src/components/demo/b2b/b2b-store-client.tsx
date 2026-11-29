@@ -6,7 +6,10 @@ import {
   CheckCircle2,
   ClipboardList,
   CreditCard,
+  Download,
+  FileSpreadsheet,
   Headphones,
+  Heart,
   Home,
   LogIn,
   LogOut,
@@ -33,6 +36,7 @@ import { SearchableSelect } from "./searchable-select";
 import { B2BAuthModal } from "./b2b-auth-modal";
 import { B2BAdminPanel } from "./b2b-admin-panel";
 import { B2BOrderReceiptModal } from "./b2b-order-receipt-modal";
+import { B2BQuickOrderModal } from "./b2b-quick-order-modal";
 import {
   DEFAULT_DEALERS,
   type B2BDealerAccount,
@@ -175,8 +179,11 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
 
   // OEM & Rival Cross-Reference Detail Modal
   const [detailModal, setDetailModal] = useState<B2BProductDetail | null>(null);
-  const [detailTab, setDetailTab] = useState<"oem" | "rival">("rival");
+  const [detailTab, setDetailTab] = useState<"oem" | "rival" | "vehicles">("rival");
   const [loadingDetail, setLoadingDetail] = useState(false);
+  const [quickOrderOpen, setQuickOrderOpen] = useState(false);
+  const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const [onlyInStock, setOnlyInStock] = useState(false);
 
   const codeInputId = useId();
   const makeId = useId();
@@ -466,7 +473,7 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
   async function openProductDetail(product: B2BWunderProduct) {
     setLoadingDetail(true);
     setDetailTab("rival");
-    setDetailModal({ product, oems: [], rivals: [] });
+    setDetailModal({ product, oems: [], rivals: [], vehicles: [] });
     try {
       const res = await fetch(
         `/api/demo/wunder?action=detail&slug=${encodeURIComponent(product.slug)}`
@@ -491,12 +498,56 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
     }
   }
 
-  const catalogProducts = useMemo(() => {
-    const matchingCustom = customProducts.filter(
+  function addBatchToCart(items: { product: B2BWunderProduct; qty: number }[]) {
+    setCart((prev) => {
+      const next = [...prev];
+      for (const { product, qty } of items) {
+        const idx = next.findIndex((i) => i.product.slug === product.slug);
+        if (idx >= 0) {
+          next[idx] = { ...next[idx], qty: next[idx].qty + qty };
+        } else {
+          next.push({ product, qty });
+        }
+      }
+      return next;
+    });
+  }
+
+  function downloadPriceListCsv() {
+    const rows = [
+      ["WUNDER Kodu", "Kategori", "Açıklama", "Liste Fiyatı (TL)", "İskonto (%)", "Net Fiyat (TL)", "Stok"],
+      ...catalogProducts.map((p) => [
+        p.wunder_code,
+        p.category_label,
+        p.subtitle.replace(/;/g, ","),
+        p.list_price.toFixed(2).replace(".", ","),
+        String(p.discount_percent).replace(".", ","),
+        p.net_price.toFixed(2).replace(".", ","),
+        String(p.stock_count),
+      ]),
+    ];
+    const csv = "\uFEFF" + rows.map((r) => r.join(";")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `gnr-wunder-fiyat-listesi-${categoryTab}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  const catalogProducts = [
+    ...customProducts.filter(
       (p) => categoryTab === "all" || p.category === categoryTab
-    );
-    return [...matchingCustom, ...catalogItems].map(applyDealerPricing);
-  }, [catalogItems, customProducts, categoryTab, applyDealerPricing]);
+    ),
+    ...catalogItems,
+  ]
+    .map(applyDealerPricing)
+    .filter((p) => {
+      if (onlyFavorites && !favorites.includes(p.slug)) return false;
+      if (onlyInStock && p.stock_count <= 0) return false;
+      return true;
+    });
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
@@ -920,6 +971,57 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
                 </div>
               </div>
 
+              {/* Action Toolbar: Favorites, In-Stock, Quick Bulk Order, CSV Export */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setOnlyFavorites((v) => !v)}
+                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      onlyFavorites
+                        ? "border-brand-red bg-brand-red/10 text-brand-red"
+                        : "border-border bg-card text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <Heart
+                      className={`size-3.5 ${onlyFavorites ? "fill-brand-red" : ""}`}
+                      aria-hidden="true"
+                    />
+                    <span>Favorilerim ({favorites.length})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOnlyInStock((v) => !v)}
+                    className={`inline-flex min-h-9 items-center rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      onlyInStock
+                        ? "border-emerald-600 bg-emerald-600/10 text-emerald-700 dark:text-emerald-400"
+                        : "border-border bg-card text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    Sadece Stoktakiler
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setQuickOrderOpen(true)}
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-bold text-foreground transition-colors hover:border-brand-red"
+                  >
+                    <FileSpreadsheet className="size-3.5 text-brand-red" aria-hidden="true" />
+                    <span>Hızlı Toplu Sipariş</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={downloadPriceListCsv}
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-bold text-foreground transition-colors hover:border-brand-red"
+                  >
+                    <Download className="size-3.5 text-brand-red" aria-hidden="true" />
+                    <span>Fiyat Listesi (CSV)</span>
+                  </button>
+                </div>
+              </div>
+
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 {catalogProducts.map((product) => (
                   <B2BProductCard
@@ -1017,6 +1119,48 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
                 <div className="text-xs text-muted-foreground">Tanımlı Bayi İskontosu</div>
                 <div className="mt-1 font-jakarta text-2xl font-extrabold text-brand-red tabular-nums">
                   %{currentUser?.discountPercent ?? 53.2}
+                </div>
+              </div>
+            </div>
+
+            {/* Account Ledger / Cari Ekstre */}
+            <div className="overflow-hidden rounded-xl border border-border bg-card">
+              <div className="border-b border-border px-5 py-3.5">
+                <h2 className="font-jakarta text-sm font-extrabold text-foreground">
+                  Cari Hesap Ekstresi (Son Hareketler)
+                </h2>
+              </div>
+              <div className="divide-y divide-border text-xs">
+                {orders.map((ord) => (
+                  <div
+                    key={`ledger-${ord.id}`}
+                    className="flex items-center justify-between gap-3 px-5 py-3"
+                  >
+                    <div>
+                      <div className="font-bold text-foreground">
+                        Sipariş Faturası · {ord.id}
+                      </div>
+                      <div className="text-muted-foreground">
+                        {ord.date} · {ord.itemCount} adet filtre
+                      </div>
+                    </div>
+                    <span className="font-bold text-brand-red tabular-nums">
+                      -{formatTRY(ord.total)}
+                    </span>
+                  </div>
+                ))}
+                <div className="flex items-center justify-between gap-3 px-5 py-3">
+                  <div>
+                    <div className="font-bold text-foreground">
+                      EFT / Havale Tahsilat
+                    </div>
+                    <div className="text-muted-foreground">
+                      20.11.2026 · Garanti Bankası
+                    </div>
+                  </div>
+                  <span className="font-bold text-emerald-600 tabular-nums dark:text-emerald-400">
+                    +{formatTRY(10000)}
+                  </span>
                 </div>
               </div>
             </div>
@@ -1360,7 +1504,7 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
               </button>
             </div>
 
-            <div className="flex gap-2 border-b border-border px-4 py-2.5 sm:px-5">
+            <div className="flex flex-wrap gap-2 border-b border-border px-4 py-2.5 sm:px-5">
               <button
                 type="button"
                 onClick={() => setDetailTab("rival")}
@@ -1383,6 +1527,17 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
               >
                 OEM Numaraları ({detailModal.oems.length})
               </button>
+              <button
+                type="button"
+                onClick={() => setDetailTab("vehicles")}
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                  detailTab === "vehicles"
+                    ? "bg-brand-red text-white"
+                    : "bg-muted text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                Uyumlu Araçlar ({detailModal.vehicles?.length ?? 0})
+              </button>
             </div>
 
             <div className="flex-1 overflow-y-auto p-4 sm:p-5">
@@ -1390,6 +1545,28 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
                 <p className="py-8 text-center text-sm text-muted-foreground">
                   Çapraz referanslar yükleniyor...
                 </p>
+              ) : detailTab === "vehicles" ? (
+                !detailModal.vehicles || detailModal.vehicles.length === 0 ? (
+                  <p className="py-8 text-center text-sm text-muted-foreground">
+                    Kayıtlı uyumlu araç bulunamadı.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-border rounded-xl border border-border">
+                    {detailModal.vehicles.map((v, i) => (
+                      <div
+                        key={`${v.make}-${v.model}-${i}`}
+                        className="flex flex-col justify-between gap-1 px-3.5 py-2.5 text-xs sm:flex-row sm:items-center"
+                      >
+                        <div className="font-bold text-foreground">
+                          {v.make} · {v.model}
+                        </div>
+                        <div className="text-muted-foreground">
+                          {v.engine} ({v.years})
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )
               ) : detailTab === "rival" ? (
                 detailModal.rivals.length === 0 ? (
                   <p className="py-8 text-center text-sm text-muted-foreground">
@@ -1450,6 +1627,15 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
       <B2BOrderReceiptModal
         order={receiptOrder}
         onClose={() => setReceiptOrder(null)}
+      />
+
+      <B2BQuickOrderModal
+        open={quickOrderOpen}
+        onClose={() => setQuickOrderOpen(false)}
+        onAddBatchToCart={(items) => {
+          addBatchToCart(items);
+          setCartOpen(true);
+        }}
       />
     </div>
   );
