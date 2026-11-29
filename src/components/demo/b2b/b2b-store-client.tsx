@@ -817,13 +817,18 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
             {activeNav === "home" && vehicleResults !== null && (
               <section className="space-y-3 rounded-xl border border-border bg-card p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-jakarta text-base font-bold text-foreground text-balance">
-                    Seçilen Araç İçin WUNDER Filtreleri ({vehicleResults.length})
-                  </h2>
+                  <div>
+                    <h2 className="font-jakarta text-base font-bold text-foreground text-balance">
+                      Seçilen Araç İçin WUNDER Filtreleri ({vehicleResults.length})
+                    </h2>
+                    <p className="text-xs text-muted-foreground">
+                      Yalnızca seçilen araç için WUNDER muadili üretilen filtre kategorileri (Yağ, Hava, Polen, Yakıt) listelenmektedir.
+                    </p>
+                  </div>
                   <button
                     type="button"
                     onClick={() => setVehicleResults(null)}
-                    className="text-xs font-semibold text-muted-foreground hover:text-foreground"
+                    className="shrink-0 text-xs font-semibold text-muted-foreground hover:text-foreground"
                   >
                     Kapat
                   </button>
