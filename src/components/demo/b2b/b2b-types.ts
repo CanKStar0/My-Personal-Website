@@ -45,6 +45,12 @@ export interface CustomXrefEntry {
   code: string;
 }
 
+export interface ProductOverride {
+  list_price?: number;
+  stock_count?: number;
+  subtitle?: string;
+}
+
 export const DEFAULT_DEALERS: B2BDealerAccount[] = [
   {
     id: "dealer-1",

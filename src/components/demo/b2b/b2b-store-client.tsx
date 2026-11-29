@@ -38,6 +38,7 @@ import {
   type B2BDealerAccount,
   type B2BOrderRecord,
   type CustomXrefEntry,
+  type ProductOverride,
 } from "./b2b-types";
 
 interface Props {
@@ -111,6 +112,7 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
   const [receiptOrder, setReceiptOrder] = useState<B2BOrderRecord | null>(null);
   const [customProducts, setCustomProducts] = useState<B2BWunderProduct[]>([]);
   const [customXrefs, setCustomXrefs] = useState<Record<string, CustomXrefEntry[]>>({});
+  const [productOverrides, setProductOverrides] = useState<Record<string, ProductOverride>>({});
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -122,6 +124,7 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
         if (Array.isArray(parsed.orders) && parsed.orders.length) setOrders(parsed.orders);
         if (Array.isArray(parsed.customProducts)) setCustomProducts(parsed.customProducts);
         if (parsed.customXrefs && typeof parsed.customXrefs === "object") setCustomXrefs(parsed.customXrefs);
+        if (parsed.productOverrides && typeof parsed.productOverrides === "object") setProductOverrides(parsed.productOverrides);
         if (parsed.currentUser) setCurrentUser(parsed.currentUser);
       } catch {
         // ignore corrupted storage
@@ -134,12 +137,12 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
     try {
       localStorage.setItem(
         "gnr_b2b_state_v1",
-        JSON.stringify({ dealers, orders, customProducts, customXrefs, currentUser })
+        JSON.stringify({ dealers, orders, customProducts, customXrefs, productOverrides, currentUser })
       );
     } catch {
       // ignore storage quota errors
     }
-  }, [dealers, orders, customProducts, customXrefs, currentUser]);
+  }, [dealers, orders, customProducts, customXrefs, productOverrides, currentUser]);
 
   // Hidden-index code search
   const [codeQuery, setCodeQuery] = useState("");
@@ -344,15 +347,20 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
 
   const applyDealerPricing = useCallback(
     (p: B2BWunderProduct): B2BWunderProduct => {
-      if (!currentUser) return p;
-      const disc = currentUser.discountPercent;
+      const ov = productOverrides[p.slug];
+      const lp = ov?.list_price ?? p.list_price;
+      const stk = ov?.stock_count ?? p.stock_count;
+      const disc = currentUser ? currentUser.discountPercent : p.discount_percent;
       return {
         ...p,
+        list_price: lp,
+        stock_count: stk,
+        subtitle: ov?.subtitle ?? p.subtitle,
         discount_percent: disc,
-        net_price: Number((p.list_price * (1 - disc / 100)).toFixed(2)),
+        net_price: Number((lp * (1 - disc / 100)).toFixed(2)),
       };
     },
-    [currentUser]
+    [currentUser, productOverrides]
   );
 
   function completeDemoOrder() {
@@ -1018,10 +1026,27 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
         {/* ADMIN VIEW */}
         {activeNav === "admin" && currentUser?.role === "admin" && (
           <B2BAdminPanel
+            stats={stats}
             dealers={dealers}
             orders={orders}
             customProducts={customProducts}
+            productOverrides={productOverrides}
             onAddProduct={(prod) => setCustomProducts((prev) => [prod, ...prev])}
+            onUpdateProductOverride={(slug, patch) =>
+              setProductOverrides((prev) => ({
+                ...prev,
+                [slug]: { ...(prev[slug] ?? {}), ...patch },
+              }))
+            }
+            onBulkUpdateOverrides={(updates) =>
+              setProductOverrides((prev) => {
+                const next = { ...prev };
+                for (const [slug, patch] of Object.entries(updates)) {
+                  next[slug] = { ...(next[slug] ?? {}), ...patch };
+                }
+                return next;
+              })
+            }
             onAddXref={(wc, entry) =>
               setCustomXrefs((prev) => ({
                 ...prev,
@@ -1033,6 +1058,7 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
                 prev.map((o) => (o.id === orderId ? { ...o, status } : o))
               )
             }
+            onViewOrderReceipt={(ord) => setReceiptOrder(ord)}
             onAddDealer={(d) => setDealers((prev) => [...prev, d])}
             onUpdateDealerDiscount={(dealerId, discount) => {
               setDealers((prev) =>
@@ -1042,6 +1068,16 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
               );
               if (currentUser.id === dealerId) {
                 setCurrentUser({ ...currentUser, discountPercent: discount });
+              }
+            }}
+            onUpdateDealerLimit={(dealerId, limit) => {
+              setDealers((prev) =>
+                prev.map((d) =>
+                  d.id === dealerId ? { ...d, creditLimit: limit } : d
+                )
+              );
+              if (currentUser.id === dealerId) {
+                setCurrentUser({ ...currentUser, creditLimit: limit });
               }
             }}
           />

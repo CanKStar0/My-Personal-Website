@@ -1,33 +1,44 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   Building2,
   ClipboardList,
+  FileSpreadsheet,
   PackagePlus,
+  Pencil,
   Plus,
+  Search,
   ShieldCheck,
   Tag,
+  TrendingUp,
 } from "lucide-react";
-import type { B2BWunderProduct } from "@/lib/wunder-demo";
+import type { B2BCatalogStats, B2BWunderProduct } from "@/lib/wunder-demo";
 import type {
   B2BDealerAccount,
   B2BOrderRecord,
   CustomXrefEntry,
+  ProductOverride,
 } from "./b2b-types";
 
 interface B2BAdminPanelProps {
+  stats: B2BCatalogStats;
   dealers: B2BDealerAccount[];
   orders: B2BOrderRecord[];
   customProducts: B2BWunderProduct[];
+  productOverrides: Record<string, ProductOverride>;
   onAddProduct: (product: B2BWunderProduct) => void;
+  onUpdateProductOverride: (slug: string, patch: ProductOverride) => void;
+  onBulkUpdateOverrides: (updates: Record<string, ProductOverride>) => void;
   onAddXref: (wunderCode: string, entry: CustomXrefEntry) => void;
   onUpdateOrderStatus: (
     orderId: string,
     status: B2BOrderRecord["status"]
   ) => void;
+  onViewOrderReceipt: (order: B2BOrderRecord) => void;
   onAddDealer: (dealer: B2BDealerAccount) => void;
   onUpdateDealerDiscount: (dealerId: string, discount: number) => void;
+  onUpdateDealerLimit: (dealerId: string, limit: number) => void;
 }
 
 function formatTRY(amount: number): string {
@@ -38,17 +49,37 @@ function formatTRY(amount: number): string {
   }).format(amount);
 }
 
+function slugifyCode(code: string): string {
+  return code.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 export function B2BAdminPanel({
+  stats,
   dealers,
   orders,
   customProducts,
+  productOverrides,
   onAddProduct,
+  onUpdateProductOverride,
+  onBulkUpdateOverrides,
   onAddXref,
   onUpdateOrderStatus,
+  onViewOrderReceipt,
   onAddDealer,
   onUpdateDealerDiscount,
+  onUpdateDealerLimit,
 }: B2BAdminPanelProps) {
-  const [tab, setTab] = useState<"catalog" | "orders" | "dealers">("catalog");
+  const [tab, setTab] = useState<"catalog" | "bulk" | "orders" | "dealers">(
+    "catalog"
+  );
+
+  // Edit existing product price/stock
+  const [editQuery, setEditQuery] = useState("");
+  const [editFound, setEditFound] = useState<B2BWunderProduct | null>(null);
+  const [editPrice, setEditPrice] = useState("");
+  const [editStock, setEditStock] = useState("");
+  const [editMsg, setEditMsg] = useState("");
+  const [searchingEdit, setSearchingEdit] = useState(false);
 
   // New Product form
   const [newCode, setNewCode] = useState("");
@@ -65,12 +96,26 @@ export function B2BAdminPanel({
   const [xrefCode, setXrefCode] = useState("");
   const [xrefMsg, setXrefMsg] = useState("");
 
+  // Bulk CSV / Excel paste
+  const [bulkText, setBulkText] = useState(
+    "WY 804; 295,00; 48\nWY 500; 340,00; 60\nWH 800; 410,00; 32"
+  );
+  const [bulkMsg, setBulkMsg] = useState("");
+
   // New Dealer form
   const [dName, setDName] = useState("");
   const [dUser, setDUser] = useState("");
   const [dCity, setDCity] = useState("");
   const [dDiscount, setDDiscount] = useState("50");
   const [dLimit, setDLimit] = useState("100000");
+
+  const kpis = useMemo(() => {
+    const pendingOrders = orders.filter((o) => o.status === "Hazırlanıyor").length;
+    const totalRevenue = orders.reduce((acc, o) => acc + o.total, 0);
+    const activeDealers = dealers.filter((d) => d.role === "dealer").length;
+    const overrideCount = Object.keys(productOverrides).length;
+    return { pendingOrders, totalRevenue, activeDealers, overrideCount };
+  }, [orders, dealers, productOverrides]);
 
   const catLabels: Record<B2BWunderProduct["category"], string> = {
     yag: "Yağ Filtresi",
@@ -79,13 +124,64 @@ export function B2BAdminPanel({
     yakit: "Yakıt Filtresi",
   };
 
+  async function handleFindForEdit(e: React.FormEvent) {
+    e.preventDefault();
+    const q = editQuery.trim();
+    if (!q) return;
+    setSearchingEdit(true);
+    setEditMsg("");
+    try {
+      const localHit = customProducts.find(
+        (p) => p.wunder_code.toLowerCase() === q.toLowerCase()
+      );
+      if (localHit) {
+        const ov = productOverrides[localHit.slug];
+        setEditFound(localHit);
+        setEditPrice(String(ov?.list_price ?? localHit.list_price));
+        setEditStock(String(ov?.stock_count ?? localHit.stock_count));
+        return;
+      }
+      const res = await fetch(
+        `/api/demo/wunder?action=search&q=${encodeURIComponent(q)}`
+      );
+      if (res.ok) {
+        const data = await res.json();
+        const first: B2BWunderProduct | undefined = (data.products ?? [])[0];
+        if (!first) {
+          setEditFound(null);
+          setEditMsg("Eşleşen ürün bulunamadı.");
+        } else {
+          const ov = productOverrides[first.slug];
+          setEditFound(first);
+          setEditPrice(String(ov?.list_price ?? first.list_price));
+          setEditStock(String(ov?.stock_count ?? first.stock_count));
+        }
+      }
+    } finally {
+      setSearchingEdit(false);
+    }
+  }
+
+  function handleSaveProductEdit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editFound) return;
+    const lp = Number(editPrice.replace(",", "."));
+    const stk = Number(editStock);
+    onUpdateProductOverride(editFound.slug, {
+      list_price: Number.isFinite(lp) && lp > 0 ? lp : editFound.list_price,
+      stock_count: Number.isFinite(stk) && stk >= 0 ? stk : editFound.stock_count,
+    });
+    setEditMsg(`${editFound.wunder_code} fiyat ve stoğu güncellendi.`);
+    setTimeout(() => setEditMsg(""), 3000);
+  }
+
   function handleCreateProduct(e: React.FormEvent) {
     e.preventDefault();
     const code = newCode.trim().toUpperCase();
     if (!code) return;
     const lp = Number(newPrice) || 450;
     const stk = Number(newStock) || 0;
-    const slug = code.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const slug = slugifyCode(code);
     const fallbackImgs: Record<B2BWunderProduct["category"], string> = {
       yag: "/images/demo/wunder/wy-800.png",
       hava: "/images/demo/wunder/wh-303.jpg",
@@ -123,6 +219,38 @@ export function B2BAdminPanel({
     setTimeout(() => setXrefMsg(""), 3000);
   }
 
+  function handleBulkApply(e: React.FormEvent) {
+    e.preventDefault();
+    const lines = bulkText
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const updates: Record<string, ProductOverride> = {};
+    let parsedCount = 0;
+    for (const line of lines) {
+      const parts = line.split(/[;\t|]+/).map((p) => p.trim());
+      if (parts.length < 2) continue;
+      const slug = slugifyCode(parts[0]);
+      if (!slug) continue;
+      const lp = Number((parts[1] ?? "").replace(/\./g, "").replace(",", "."));
+      const stk = parts[2] !== undefined ? Number(parts[2]) : undefined;
+      updates[slug] = {
+        ...(Number.isFinite(lp) && lp > 0 ? { list_price: lp } : {}),
+        ...(stk !== undefined && Number.isFinite(stk) && stk >= 0
+          ? { stock_count: stk }
+          : {}),
+      };
+      parsedCount += 1;
+    }
+    if (parsedCount === 0) {
+      setBulkMsg("Geçerli satır bulunamadı. Örnek format: WY 804; 295,00; 48");
+      return;
+    }
+    onBulkUpdateOverrides(updates);
+    setBulkMsg(`${parsedCount} ürünün fiyat/stok bilgisi güncellendi.`);
+    setTimeout(() => setBulkMsg(""), 4000);
+  }
+
   function handleCreateDealer(e: React.FormEvent) {
     e.preventDefault();
     if (!dName.trim() || !dUser.trim()) return;
@@ -143,6 +271,7 @@ export function B2BAdminPanel({
 
   return (
     <section className="space-y-5">
+      {/* Header + Nav */}
       <div className="flex flex-col justify-between gap-3 rounded-xl border border-brand-red/30 bg-card p-4 sm:flex-row sm:items-center sm:p-5">
         <div className="flex items-center gap-3">
           <div className="flex size-10 items-center justify-center rounded-xl bg-brand-red/10 text-brand-red">
@@ -153,7 +282,7 @@ export function B2BAdminPanel({
               GNR Otomotiv · Yönetici Paneli
             </h1>
             <p className="text-xs text-muted-foreground">
-              WUNDER ürün ekleme, OEM/rakip çapraz bağlama, bayi iskonto ve sipariş yönetimi
+              Fiyat/stok güncelleme, Excel toplu yükleme, OEM/rakip çapraz ve bayi yönetimi
             </p>
           </div>
         </div>
@@ -161,9 +290,10 @@ export function B2BAdminPanel({
         <div className="flex flex-wrap gap-1.5">
           {(
             [
-              ["catalog", "Ürün & Çapraz Ekle", PackagePlus],
+              ["catalog", "Ürün & Çapraz", PackagePlus],
+              ["bulk", "Toplu Fiyat/Stok", FileSpreadsheet],
               ["orders", `Siparişler (${orders.length})`, ClipboardList],
-              ["dealers", `Bayiler (${dealers.filter((d) => d.role === "dealer").length})`, Building2],
+              ["dealers", `Bayiler (${kpis.activeDealers})`, Building2],
             ] as const
           ).map(([id, label, Icon]) => (
             <button
@@ -183,9 +313,119 @@ export function B2BAdminPanel({
         </div>
       </div>
 
+      {/* KPI Strip */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="rounded-xl border border-border bg-card p-4">
+          <div className="text-xs text-muted-foreground">Toplam Ürün</div>
+          <div className="mt-1 font-jakarta text-xl font-extrabold text-foreground tabular-nums">
+            {(stats.totalProducts + customProducts.length).toLocaleString("tr-TR")}
+          </div>
+          <div className="text-xs text-muted-foreground">
+            {kpis.overrideCount > 0
+              ? `${kpis.overrideCount} güncellenmiş`
+              : `${stats.totalSearchCodes.toLocaleString("tr-TR")} çapraz kod`}
+          </div>
+        </div>
+        <div className="rounded-xl border border-border bg-card p-4">
+          <div className="text-xs text-muted-foreground">Aktif Bayi</div>
+          <div className="mt-1 font-jakarta text-xl font-extrabold text-foreground tabular-nums">
+            {kpis.activeDealers}
+          </div>
+          <div className="text-xs text-muted-foreground">Özel iskontolu</div>
+        </div>
+        <div className="rounded-xl border border-border bg-card p-4">
+          <div className="text-xs text-muted-foreground">Bekleyen Sipariş</div>
+          <div className="mt-1 font-jakarta text-xl font-extrabold text-brand-red tabular-nums">
+            {kpis.pendingOrders}
+          </div>
+          <div className="text-xs text-muted-foreground">Sevk bekliyor</div>
+        </div>
+        <div className="rounded-xl border border-border bg-card p-4">
+          <div className="flex items-center gap-1 text-xs text-muted-foreground">
+            <TrendingUp className="size-3.5 text-brand-red" aria-hidden="true" />
+            <span>Toplam Ciro</span>
+          </div>
+          <div className="mt-1 font-jakarta text-xl font-extrabold text-foreground tabular-nums">
+            {formatTRY(kpis.totalRevenue)}
+          </div>
+          <div className="text-xs text-muted-foreground">KDV dahil</div>
+        </div>
+      </div>
+
       {tab === "catalog" && (
-        <div className="grid gap-5 lg:grid-cols-2">
-          {/* Add New WUNDER Product */}
+        <div className="grid gap-5 lg:grid-cols-3">
+          {/* 1. Edit Existing Product Price & Stock */}
+          <div className="space-y-3 rounded-xl border border-border bg-card p-4 sm:p-5">
+            <div className="flex items-center gap-2 text-sm font-bold text-foreground">
+              <Pencil className="size-4 text-brand-red" aria-hidden="true" />
+              Mevcut Ürün Fiyat &amp; Stok Düzenle
+            </div>
+            <form onSubmit={handleFindForEdit} className="flex gap-2">
+              <input
+                type="text"
+                value={editQuery}
+                onChange={(e) => setEditQuery(e.target.value)}
+                placeholder="WUNDER veya OEM (ör. WY 804)"
+                className="min-h-10 flex-1 rounded-lg border border-input bg-background px-3 text-xs font-semibold"
+              />
+              <button
+                type="submit"
+                disabled={searchingEdit}
+                className="inline-flex min-h-10 items-center justify-center rounded-lg bg-foreground px-3 text-xs font-bold text-background"
+              >
+                <Search className="size-3.5" aria-hidden="true" />
+              </button>
+            </form>
+
+            {editFound && (
+              <form onSubmit={handleSaveProductEdit} className="space-y-2.5 border-t border-border pt-3">
+                <div className="text-xs font-bold text-foreground">
+                  {editFound.wunder_code}{" "}
+                  <span className="font-normal text-muted-foreground">
+                    · {editFound.category_label}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="mb-1 block text-xs text-muted-foreground">
+                      Liste Fiyatı (TL)
+                    </label>
+                    <input
+                      type="text"
+                      value={editPrice}
+                      onChange={(e) => setEditPrice(e.target.value)}
+                      className="min-h-9 w-full rounded-lg border border-input bg-background px-2.5 text-xs font-bold tabular-nums"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs text-muted-foreground">
+                      Stok Adedi
+                    </label>
+                    <input
+                      type="number"
+                      value={editStock}
+                      onChange={(e) => setEditStock(e.target.value)}
+                      className="min-h-9 w-full rounded-lg border border-input bg-background px-2.5 text-xs font-bold tabular-nums"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  className="min-h-9 w-full rounded-lg bg-brand-red text-xs font-bold text-white hover:opacity-90"
+                >
+                  Değişiklikleri Kaydet
+                </button>
+              </form>
+            )}
+
+            {editMsg && (
+              <p className="rounded-lg bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                {editMsg}
+              </p>
+            )}
+          </div>
+
+          {/* 2. Add New WUNDER Product */}
           <form
             onSubmit={handleCreateProduct}
             className="space-y-3 rounded-xl border border-border bg-card p-4 sm:p-5"
@@ -195,7 +435,7 @@ export function B2BAdminPanel({
               Yeni WUNDER Ürünü Ekle
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5">
               <div>
                 <label className="mb-1 block text-xs font-medium text-muted-foreground">
                   WUNDER Kodu
@@ -206,7 +446,7 @@ export function B2BAdminPanel({
                   value={newCode}
                   onChange={(e) => setNewCode(e.target.value)}
                   placeholder="ör. WY 999"
-                  className="min-h-10 w-full rounded-lg border border-input bg-background px-3 text-sm font-semibold"
+                  className="min-h-10 w-full rounded-lg border border-input bg-background px-3 text-xs font-semibold"
                 />
               </div>
               <div>
@@ -218,7 +458,7 @@ export function B2BAdminPanel({
                   onChange={(e) =>
                     setNewCat(e.target.value as B2BWunderProduct["category"])
                   }
-                  className="min-h-10 w-full rounded-lg border border-input bg-background px-2.5 text-sm font-medium"
+                  className="min-h-10 w-full rounded-lg border border-input bg-background px-2 text-xs font-medium"
                 >
                   <option value="yag">Yağ Filtresi</option>
                   <option value="hava">Hava Filtresi</option>
@@ -236,12 +476,12 @@ export function B2BAdminPanel({
                 type="text"
                 value={newSubtitle}
                 onChange={(e) => setNewSubtitle(e.target.value)}
-                placeholder="ör. RENAULT CLIO V 1.0 TCE YAĞ FİLTRESİ"
-                className="min-h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                placeholder="ör. RENAULT CLIO V 1.0 TCE YAĞ"
+                className="min-h-10 w-full rounded-lg border border-input bg-background px-3 text-xs"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5">
               <div>
                 <label className="mb-1 block text-xs font-medium text-muted-foreground">
                   Liste Fiyatı (TL)
@@ -251,7 +491,7 @@ export function B2BAdminPanel({
                   step="0.01"
                   value={newPrice}
                   onChange={(e) => setNewPrice(e.target.value)}
-                  className="min-h-10 w-full rounded-lg border border-input bg-background px-3 text-sm tabular-nums"
+                  className="min-h-10 w-full rounded-lg border border-input bg-background px-3 text-xs tabular-nums"
                 />
               </div>
               <div>
@@ -262,7 +502,7 @@ export function B2BAdminPanel({
                   type="number"
                   value={newStock}
                   onChange={(e) => setNewStock(e.target.value)}
-                  className="min-h-10 w-full rounded-lg border border-input bg-background px-3 text-sm tabular-nums"
+                  className="min-h-10 w-full rounded-lg border border-input bg-background px-3 text-xs tabular-nums"
                 />
               </div>
             </div>
@@ -279,31 +519,22 @@ export function B2BAdminPanel({
             >
               Kataloğa Ekle
             </button>
-
-            {customProducts.length > 0 && (
-              <div className="border-t border-border pt-3 text-xs text-muted-foreground">
-                Son eklenenler:{" "}
-                <span className="font-bold text-foreground">
-                  {customProducts.map((c) => c.wunder_code).join(", ")}
-                </span>
-              </div>
-            )}
           </form>
 
-          {/* Add OEM / Rival Cross Reference */}
+          {/* 3. Add OEM / Rival Cross Reference */}
           <form
             onSubmit={handleAddXrefSubmit}
             className="space-y-3 rounded-xl border border-border bg-card p-4 sm:p-5"
           >
             <div className="flex items-center gap-2 text-sm font-bold text-foreground">
               <Tag className="size-4 text-brand-red" aria-hidden="true" />
-              Mevcut Ürüne OEM / Rakip Kodu Ekle
+              OEM / Rakip Kodu Bağla
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5">
               <div>
                 <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                  Hedef WUNDER Kodu
+                  Hedef WUNDER
                 </label>
                 <input
                   type="text"
@@ -311,7 +542,7 @@ export function B2BAdminPanel({
                   value={xrefWunder}
                   onChange={(e) => setXrefWunder(e.target.value)}
                   placeholder="ör. WY 804"
-                  className="min-h-10 w-full rounded-lg border border-input bg-background px-3 text-sm font-semibold"
+                  className="min-h-10 w-full rounded-lg border border-input bg-background px-3 text-xs font-semibold"
                 />
               </div>
               <div>
@@ -323,7 +554,7 @@ export function B2BAdminPanel({
                   onChange={(e) =>
                     setXrefKind(e.target.value as "OEM" | "RAKIP")
                   }
-                  className="min-h-10 w-full rounded-lg border border-input bg-background px-2.5 text-sm font-medium"
+                  className="min-h-10 w-full rounded-lg border border-input bg-background px-2 text-xs font-medium"
                 >
                   <option value="RAKIP">Rakip / Muadil</option>
                   <option value="OEM">OEM Numarası</option>
@@ -331,7 +562,7 @@ export function B2BAdminPanel({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5">
               <div>
                 <label className="mb-1 block text-xs font-medium text-muted-foreground">
                   Marka / Üretici
@@ -341,8 +572,8 @@ export function B2BAdminPanel({
                   required
                   value={xrefBrand}
                   onChange={(e) => setXrefBrand(e.target.value)}
-                  placeholder="MANN / RENAULT / BOSCH"
-                  className="min-h-10 w-full rounded-lg border border-input bg-background px-3 text-sm font-semibold"
+                  placeholder="MANN / RENAULT"
+                  className="min-h-10 w-full rounded-lg border border-input bg-background px-3 text-xs font-semibold"
                 />
               </div>
               <div>
@@ -355,7 +586,7 @@ export function B2BAdminPanel({
                   value={xrefCode}
                   onChange={(e) => setXrefCode(e.target.value)}
                   placeholder="ör. HU10002Z"
-                  className="min-h-10 w-full rounded-lg border border-input bg-background px-3 font-mono text-sm font-semibold"
+                  className="min-h-10 w-full rounded-lg border border-input bg-background px-3 font-mono text-xs font-semibold"
                 />
               </div>
             </div>
@@ -374,6 +605,48 @@ export function B2BAdminPanel({
             </button>
           </form>
         </div>
+      )}
+
+      {tab === "bulk" && (
+        <form
+          onSubmit={handleBulkApply}
+          className="space-y-4 rounded-xl border border-border bg-card p-4 sm:p-5"
+        >
+          <div>
+            <h2 className="font-jakarta text-base font-extrabold text-foreground">
+              Toplu Fiyat &amp; Stok İçe Aktarım (Excel / CSV Yapıştır)
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              Muhasebe veya Excel dosyanızdan satırları{" "}
+              <span className="font-mono font-bold">
+                WUNDER Kodu ; Liste Fiyatı ; Stok Adedi
+              </span>{" "}
+              formatında yapıştırıp tek tıkla güncelleyin.
+            </p>
+          </div>
+
+          <textarea
+            rows={7}
+            value={bulkText}
+            onChange={(e) => setBulkText(e.target.value)}
+            className="w-full rounded-xl border border-input bg-background p-3 font-mono text-xs text-foreground"
+          />
+
+          {bulkMsg && (
+            <p className="rounded-lg bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              {bulkMsg}
+            </p>
+          )}
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              className="min-h-10 rounded-xl bg-brand-red px-6 text-xs font-bold text-white hover:opacity-90"
+            >
+              Fiyat &amp; Stokları Toplu Güncelle
+            </button>
+          </div>
+        </form>
       )}
 
       {tab === "orders" && (
@@ -401,7 +674,7 @@ export function B2BAdminPanel({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <select
                     value={ord.status}
                     onChange={(e) =>
@@ -416,6 +689,13 @@ export function B2BAdminPanel({
                     <option value="Kargoda">Kargoda</option>
                     <option value="Teslim Edildi">Teslim Edildi</option>
                   </select>
+                  <button
+                    type="button"
+                    onClick={() => onViewOrderReceipt(ord)}
+                    className="min-h-9 rounded-lg border border-border bg-background px-3 text-xs font-bold text-foreground hover:border-brand-red"
+                  >
+                    Fişi Gör
+                  </button>
                 </div>
               </div>
             ))}
@@ -439,26 +719,43 @@ export function B2BAdminPanel({
                         {d.companyName}
                       </div>
                       <div className="text-xs text-muted-foreground tabular-nums">
-                        @{d.username} · {d.city} · Limit:{" "}
-                        {formatTRY(d.creditLimit)}
+                        @{d.username} · {d.city}
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs text-muted-foreground">
-                        İskonto %
-                      </span>
-                      <input
-                        type="number"
-                        step="0.1"
-                        value={d.discountPercent}
-                        onChange={(e) =>
-                          onUpdateDealerDiscount(
-                            d.id,
-                            Number(e.target.value) || 0
-                          )
-                        }
-                        className="min-h-9 w-20 rounded-lg border border-input bg-background px-2 text-center text-xs font-bold tabular-nums"
-                      />
+                    <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs text-muted-foreground">
+                          Limit
+                        </span>
+                        <input
+                          type="number"
+                          value={d.creditLimit}
+                          onChange={(e) =>
+                            onUpdateDealerLimit(
+                              d.id,
+                              Number(e.target.value) || 0
+                            )
+                          }
+                          className="min-h-9 w-24 rounded-lg border border-input bg-background px-2 text-center text-xs font-bold tabular-nums"
+                        />
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs text-muted-foreground">
+                          İsk. %
+                        </span>
+                        <input
+                          type="number"
+                          step="0.1"
+                          value={d.discountPercent}
+                          onChange={(e) =>
+                            onUpdateDealerDiscount(
+                              d.id,
+                              Number(e.target.value) || 0
+                            )
+                          }
+                          className="min-h-9 w-20 rounded-lg border border-input bg-background px-2 text-center text-xs font-bold tabular-nums"
+                        />
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -499,7 +796,7 @@ export function B2BAdminPanel({
             </div>
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="mb-1 block text-[11px] text-muted-foreground">
+                <label className="mb-1 block text-xs text-muted-foreground">
                   İskonto (%)
                 </label>
                 <input
@@ -511,7 +808,7 @@ export function B2BAdminPanel({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[11px] text-muted-foreground">
+                <label className="mb-1 block text-xs text-muted-foreground">
                   Açık Hesap Limiti
                 </label>
                 <input
