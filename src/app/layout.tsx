@@ -23,8 +23,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 const siteUrl = "https://canpolatkaya.com";
-const gaId = process.env.NEXT_PUBLIC_GA_ID ?? "G-JLWJFQ732B";
-const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim() || "G-JLWJFQ732B";
+const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || undefined;
 
 export const viewport: Viewport = {
   width: "device-width",
