@@ -2,6 +2,9 @@
 // Only pairs that exist in BOTH src/lib/blog.ts and src/lib/blog-en.ts should be listed here
 // so hreflang alternates and language-switcher links never point to 404 pages.
 export const blogSlugPairs: [string, string][] = [
+  ["restoranlar-icin-komisyonsuz-online-siparis-ve-pos-mimarisi", "commission-free-online-ordering-and-pos-architecture-for-restaurants"],
+  ["e-ticaret-toplu-urun-cekme-ve-katalog-aktarimi-rehberi", "ecommerce-bulk-product-scraping-and-catalog-migration-guide"],
+  ["ozel-yazilim-mi-hazir-saas-mi-maliyet-karsilastirmasi", "custom-software-vs-off-the-shelf-saas-cost-guide"],
   ["e-ticaret-rakip-fiyat-takip-sistemi-rehberi", "ecommerce-competitor-price-tracking-system-guide"],
   ["isletmeler-icin-ai-otomasyon-ve-maliyet-rehberi", "ai-automation-and-roi-guide-for-businesses"],
   ["uretken-motor-optimizasyonu-geo-rehberi", "generative-engine-optimization-geo-guide"],

@@ -46,6 +46,188 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "restoranlar-icin-komisyonsuz-online-siparis-ve-pos-mimarisi",
+    title: "Restoranlar İçin Komisyonsuz Online Sipariş ve Masaüstü POS (Kasa) Mimarisi",
+    description: "Pazaryeri komisyonlarından kurtulmak isteyen restoran ve zincir şubeler için kendi domaininde çalışan multi-tenant sipariş sitesi, teslimat yarıçapı ve Tauri POS kasa entegrasyonu rehberi.",
+    publishedAt: "2026-12-01",
+    modifiedAt: "2026-12-01",
+    category: "Özel Yazılım",
+    readingTime: "6 dk",
+    serviceHref: "/hizmetler/ozel-yazilim-gelistirme",
+    serviceAnchor: "Restoran ve işletmenize özel yazılım geliştirme hizmetini inceleyin",
+    directAnswer: "Komisyonsuz restoran sipariş sistemi; restoranın kendi domaininde (örneğin pizzora.com.tr gibi) çalışan dijital menü ve sanal POS ödeme altyapısını, şube/teslimat yarıçapı kontrolünü ve mutfak/kasa (POS) ekranıyla gerçek zamanlı senkronize çalışan masaüstü uygulamasını tek mimaride birleştirir.",
+    keyTakeaways: [
+      "Komisyon Tasarrufu: Müdavim müşterileri pazaryerleri yerine kendi web sitenize yönlendirmek sipariş başına yüksek komisyon kaybını sıfırlar.",
+      "Teslimat Yarıçapı & Kurye Kuralı: Harita tabanlı yarıçap ve minimum sepet kontrolü ile kârsız uzak bölgelere sipariş düşmesi baştan engellenir.",
+      "Web + Kasa Senkronizasyonu: Web'den gelen sipariş kasiyerin tarayıcı sekmesinde kaybolmamalı, masaüstü POS uygulamasında sesli uyarıyla doğrudan düşmelidir.",
+      "Sadakat & Tekrar Sipariş: QR veya üyelik puanı (punch-card) kurgusu müşterinin ikinci siparişinde yine doğrudan sizin sitenizi seçmesini sağlar."
+    ],
+    sourcesCited: [
+      { name: "MyRestaurantBoss & Pizzora Case Study", url: "https://canpolatkaya.com/projeler/myrestaurantboss" },
+      { name: "Tauri v2 Desktop Architecture", url: "https://v2.tauri.app/" }
+    ],
+    sections: [
+      {
+        title: "1. Pazaryerlerine Bağımlılığın Gizli Maliyeti",
+        paragraphs: [
+          "Birçok restoran ve kafe yeni müşteri bulmak için yemek platformlarında yer alır; ancak aynı müşteriler sonraki siparişlerini de o platformlar üzerinden verdiğinde her siparişte %20-%35 bandında komisyon ödenmeye devam edilir.",
+          "Kendi markalı web sipariş sistemine sahip bir işletme ise ilk tanışmadan sonra müşteriyi QR sadakat puanı, ilk sipariş indirimi veya hızlı tek tıkla tekrar sipariş avantajıyla kendi domainine çekebilir."
+        ],
+        callout: {
+          type: "tip",
+          title: "Gerçek Saha Deneyimi (Pizzora & MyRestaurantBoss)",
+          text: "Geliştirdiğim MyRestaurantBoss multi-tenant çekirdeği üzerinde çalışan pizzora.com.tr örneğinde, müşteri kendi şube sayfasından siparişini verip puan kazanırken sipariş anında kasa yazılımına sesli uyarıyla düşer."
+        }
+      },
+      {
+        title: "2. Sağlam Bir Restoran Sipariş Sisteminde Olması Gereken 4 Katman",
+        paragraphs: [
+          "Sadece ürün listeleyen bir şablon site restoran operasyonunu taşımaz. Üretim ortamında çalışan sistem şu dört katmanı birlikte çözmelidir:"
+        ],
+        items: [
+          "Şube & Teslimat Yarıçapı Doğrulaması: Müşterinin adresini harita/koordinat bazlı kontrol edip yalnızca kurye sınırları içindeki siparişleri ve doğru minimum sepet tutarını kabul etmek.",
+          "Sanal POS & Otomatik İade Yönetimi: PayTR veya İyzico üzerinden güvenli 3D Secure tahsilat ve iptal durumunda panelden tek tıkla iade süreci.",
+          "Masaüstü Kasa (POS) & Mutfak Ekranı: Tarayıcı sekmelerinden bağımsız, F1-F6 klavye kısayollu ve sesli sipariş zilli yerel masaüstü uygulaması.",
+          "WhatsApp & Anlık Durum Bildirimi: Müşteriye sipariş onaylandığında veya yola çıktığında otomatik bilgilendirme akışı."
+        ]
+      },
+      {
+        title: "3. Tek Şubeden Çoklu Şubeye (Multi-Tenant) Ölçeklenme",
+        paragraphs: [
+          "Zincir veya franchise büyümeyi hedefleyen markalarda her şube için ayrı sistem kurmak bakım kâbusuna dönüşür. Hostname ve şube bazlı izole multi-tenant mimari sayesinde tüm şubeler tek veritabanı ve tek yönetim panelinden kendi çalışma saatlerini, stokta olmayan ürünlerini ve fiyatlarını yönetebilir."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Kasa yazılımı mevcut restoran operasyonumuzda internet kesilirse durur mu?",
+        answer: "Tauri tabanlı yerel masaüstü POS mimarisinde arayüz ve temel fiyat hesaplama yerel olarak çalışır; bağlantı geldiğinde sunucuyla senkronizasyon devam eder."
+      },
+      {
+        question: "Mevcut restoranımız için ne kadar sürede canlıya alınabilir?",
+        answer: "Tek şubeli bir markalı sipariş sitesi ve temel bildirim entegrasyonu 2-3 haftada; özel POS kasa ve çok şubeli yönetim modülleriyle tam ekosistem 4-6 haftada devreye alınabilir."
+      }
+    ]
+  },
+  {
+    slug: "e-ticaret-toplu-urun-cekme-ve-katalog-aktarimi-rehberi",
+    title: "E-Ticaret Siteleri İçin Toplu Ürün Çekme, Varyant Eşleme ve WooCommerce/Shopify Aktarımı",
+    description: "Tedarikçi XML'i olmayan veya binlerce ürünü manuel girmek istemeyen e-ticaret mağazaları için otomatik ürün veri çekme, görsel optimizasyonu ve WooCommerce/Shopify API aktarımı rehberi.",
+    publishedAt: "2026-12-01",
+    modifiedAt: "2026-12-01",
+    category: "Web Scraping",
+    readingTime: "5 dk",
+    serviceHref: "/hizmetler/e-ticaret-urun-veri-aktarimi",
+    serviceAnchor: "E-Ticaret toplu ürün ve katalog veri aktarımı hizmetini inceleyin",
+    directAnswer: "E-ticaret katalog aktarımı; tedarikçi sitelerinden ürün başlığı, SKU, beden/renk varyantları, teknik özellik tabloları ve yüksek çözünürlüklü görsellerin otomatik çekilip temizlendikten sonra WooCommerce, Shopify veya Ticimax gibi platformlara API ya da CSV/XML formatında hatasız yüklenmesidir.",
+    keyTakeaways: [
+      "Manuel Giriş Maliyeti: 2.000 ürünlü bir kataloğu elle girmek haftalar sürer ve beden/stok/fiyat hatalarına açıktır.",
+      "Varyant Standardizasyonu: Ham sitedeki dağınık beden (S/M/L, 38-42) ve renk seçenekleri hedef mağazanın taksonomisine göre normalize edilir.",
+      "Kâr Marjı & Kur Kuralı: Tedarikçi fiyatı çekilirken otomatik komisyon, KDV veya döviz kuru çarpanı uygulanabilir.",
+      "Periyodik Stok Senkronu: İlk aktarım sonrasında yalnızca stok ve fiyat alanlarını güncelleyen hafif zamanlanmış botlar çalıştırılabilir."
+    ],
+    sourcesCited: [
+      { name: "WooCommerce REST API Documentation", url: "https://woocommerce.github.io/woocommerce-rest-api-docs/" },
+      { name: "Shopify Admin GraphQL API", url: "https://shopify.dev/docs/api/admin-graphql" }
+    ],
+    sections: [
+      {
+        title: "1. Tedarikçiniz XML Vermiyorsa veya XML Bozuksa Ne Yapılır?",
+        paragraphs: [
+          "Yeni bir e-ticaret mağazası açarken ya da katalog genişletirken tedarikçilerin çoğu güncel XML sağlamaz; sağlayanların bazılarında ise görseller kırık, varyantlar eksik veya HTML açıklamaları bozuktur.",
+          "Bu noktada hedef tedarikçi portalından veya üretici kataloğundan doğrudan çalışan özel bir veri çekme ve temizleme hattı kurmak, aylarca sürecek manuel veri girişini birkaç güne indirir."
+        ]
+      },
+      {
+        title: "2. Ham Veriden Satışa Hazır Kataloğa Dönüşüm Adımları",
+        paragraphs: [
+          "Başarılı bir ürün aktarımı sadece metin kopyalamak değildir; hedef e-ticaret altyapısının kabul edeceği temiz bir veri sözleşmesi üretmektir:"
+        ],
+        items: [
+          "Görsel İndirme & WebP Optimizasyonu: Tedarikçi sunucusundaki hotlink korumalı görselleri indirip temiz isimlerle hedef mağazaya yükleme.",
+          "Varyant & Öznitelik Eşleme: Tek bir ana ürün altında renk/beden kombinasyonlarını ayrı SKU ve stok adetleriyle oluşturma.",
+          "HTML Temizliği & SEO Açıklaması: Kaynak sitedeki gereksiz CSS sınıflarını ve rakip marka izlerini temizleyip temiz ürün açıklaması üretme.",
+          "Fiyat & Stok Kuralları: Tedarikçi fiyatı üzerine kademeli kâr marjı ekleme ve stok 0 olduğunda ürünü otomatik taslağa çekme."
+        ]
+      },
+      {
+        title: "3. Tek Seferlik Aktarım mı, Sürekli Senkronizasyon mu?",
+        paragraphs: [
+          "Kendi deposundaki ürünleri yeni bir altyapıya (örneğin eski siteden Shopify/WooCommerce'e) taşıyan mağazalar için tek seferlik temiz aktarım yeterlidir. Dropshipping veya tedarikçi stoklu çalışan mağazalarda ise günde birkaç kez çalışan hafif stok/fiyat güncelleme servisi kurulur."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Aktarılan ürünlerin görselleri başka siteden link olarak mı çekilir?",
+        answer: "Hayır. Hotlink engeline takılmamak ve sayfa hızını korumak için görseller indirilir, optimize edilir ve doğrudan sizin mağazanızın medya kütüphanesine yüklenir."
+      },
+      {
+        question: "Giriş (login) gerektiren B2B bayilik portallarından da ürün çekilebilir mi?",
+        answer: "Yetkili bayisi olduğunuz ve erişim izniniz bulunan B2B portallarından kendi hesabınızla oturum açan kontrollü otomasyonlarla katalog verisi aktarılabilir."
+      }
+    ]
+  },
+  {
+    slug: "ozel-yazilim-mi-hazir-saas-mi-maliyet-karsilastirmasi",
+    title: "Özel Yazılım mı, Hazır SaaS / WordPress mi? İşletmeler İçin Maliyet ve Ölçek Rehberi",
+    description: "İşletmeniz için özel Next.js/API yazılımı mı yoksa hazır SaaS ve WordPress eklentileri mi daha mantıklı? Başlangıç bütçesi, aylık lisans tuzağı ve ölçeklenme açısından net karar rehberi.",
+    publishedAt: "2026-12-01",
+    modifiedAt: "2026-12-01",
+    category: "Next.js",
+    readingTime: "5 dk",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
+    serviceAnchor: "Next.js ve özel yazılım geliştirme hizmetlerini inceleyin",
+    directAnswer: "Standart bir tanıtım sitesi veya basit bir mağaza için hazır SaaS/WordPress daha hızlı ve ucuzdur. Ancak iş modeliniz özel fiyat kuralları, çoklu rol/şube, harici API/bot entegrasyonları veya yüksek performans gerektiriyorsa özel yazılım uzun vadede hem daha ucuz hem de tamamen size ait olur.",
+    keyTakeaways: [
+      "Hazır Araçların Doğru Yeri: İlk doğrulama (validation) veya standart içerik yayını için hazır çözümler mantıklıdır.",
+      "Eklenti & Lisans Tuzağı: İş büyüdükçe 10 farklı SaaS aboneliği ve eklenti çakışmaları özel yazılım maliyetini geçer.",
+      "Sahiplik & Esneklik: Özel yazılımda veritabanı şeması, kaynak kod ve hız optimizasyonu %100 sizin kontrolünüzdedir.",
+      "Hibrit Başlangıç: Tüm sistemi bir anda sıfırdan yazmak yerine önce darboğaz yaratan kritik modülü özel geliştirip mevcut sisteme bağlamak mümkündür."
+    ],
+    sourcesCited: [
+      { name: "Next.js App Router Architecture", url: "https://nextjs.org/docs" },
+      { name: "Core Web Vitals Performance Standards", url: "https://web.dev/articles/vitals" }
+    ],
+    sections: [
+      {
+        title: "1. Ne Zaman Hazır Çözüm Seçilmeli?",
+        paragraphs: [
+          "Her işletmenin ilk günden özel yazılıma ihtiyacı yoktur. Eğer ihtiyacınız yalnızca standart bir kurumsal tanıtım sayfası, klasik bir blog veya özel kural içermeyen küçük bir mağaza ise hazır sistemlerle 2 günde yayına çıkmak en akılcı yoldur.",
+          "İyi bir mühendis sizi gereksiz maliyete sokmak yerine önce mevcut araçlarla çözülüp çözülemeyeceğini söyler."
+        ]
+      },
+      {
+        title: "2. Hazır Sistemlerin Tıkandığı 4 Gerçek İşaret",
+        paragraphs: [
+          "Aşağıdaki dört durumdan en az ikisini yaşıyorsanız hazır SaaS veya eklenti yığını artık size zaman ve para kaybettiriyor demektir:"
+        ],
+        items: [
+          "Aylık Artan Lisans & İşlem Ücretleri: Kullanıcı, şube veya sipariş sayısı arttıkça aylık faturaların katlanması.",
+          "Kopyala-Yapıştır Operasyonları: Kullandığınız 3 farklı aracın birbiriyle konuşmaması yüzünden ekibin her gün Excel taşıması.",
+          "Yavaş Açılan Sayfalar & SEO Kaybı: Şişmiş eklentiler nedeniyle düşen Core Web Vitals puanları ve organik trafik kaybı.",
+          "Özel İş Kuralı İhtiyacı: Sektörünüze özel hesaplama, teklif akışı, bayi fiyatlandırması veya donanım/POS entegrasyonu gerekmesi."
+        ]
+      },
+      {
+        title: "3. Akıllı Yol: Modüler ve Aşamalı Özel Geliştirme",
+        paragraphs: [
+          "Özel yazılıma geçmek mutlaka aylarca süren dev bir bütçe gerektirmez. Önce en çok zaman kaybettiren veya doğrudan gelir getiren çekirdek modülü (örneğin özel fiyat hesaplayıcı, veri otomasyonu veya Next.js müşteri portalı) 2-4 haftalık bir sprintle canlıya alıp üzerine adım adım ekleme yapmak en güvenli stratejidir."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Özel yazılım yaptırdıktan sonra geliştiriciye bağımlı kalır mıyız?",
+        answer: "TypeScript, Next.js, Python/FastAPI ve PostgreSQL gibi yaygın standartlarla temiz ve dokümante edilmiş kod yazıldığında başka herhangi bir yetkin geliştirici projeyi kolayca devralabilir."
+      },
+      {
+        question: "Mevcut WordPress veya Excel düzenimizi bozmadan sadece bir kısmını özelleştirebilir miyiz?",
+        answer: "Evet. Mevcut sisteminize API veya webhook üzerinden bağlanan bağımsız mikroservisler veya yönetim panelleri geliştirerek geçiş riskini sıfıra indirebilirsiniz."
+      }
+    ]
+  },
+  {
     slug: "e-ticaret-rakip-fiyat-takip-sistemi-rehberi",
     title: "E-Ticaret İçin Rakip Fiyat ve Stok Takip Sistemi Nasıl Kurulur? (Mimari ve Maliyet Rehberi)",
     description: "Trendyol, Hepsiburada, Akakçe ve rakip e-ticaret sitelerinden otomatik fiyat ve stok verisi çekme, Buybox alarmı kurma ve kâr marjı koruyan scraper mimarisi rehberi.",

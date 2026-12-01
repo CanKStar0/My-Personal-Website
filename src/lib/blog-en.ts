@@ -2,6 +2,188 @@ import type { BlogPost } from "@/lib/blog";
 
 export const blogPostsEn: BlogPost[] = [
   {
+    slug: "commission-free-online-ordering-and-pos-architecture-for-restaurants",
+    title: "Commission-Free Online Ordering and Desktop POS Architecture for Restaurants",
+    description: "How restaurants and multi-branch chains eliminate marketplace commissions using a custom-domain multi-tenant storefront, delivery-radius validation, and a synchronized Tauri POS register.",
+    publishedAt: "2026-12-01",
+    modifiedAt: "2026-12-01",
+    category: "Custom Software",
+    readingTime: "6 min",
+    serviceHref: "/en/services/custom-software-development",
+    serviceAnchor: "Explore custom software development for your restaurant or business",
+    directAnswer: "A commission-free restaurant ordering architecture combines a custom-domain digital storefront (such as pizzora.com.tr), map-based delivery-radius validation, encrypted payment/refund processing, and a native desktop POS register that alerts cashiers and kitchen displays in real time.",
+    keyTakeaways: [
+      "Eliminate Repeat Commissions: Converting repeat marketplace diners to your own domain stops 20–35% per-order platform fees.",
+      "Delivery Radius Enforcement: Coordinate-based radius checks and dynamic minimum-cart rules prevent unprofitable out-of-zone deliveries.",
+      "Storefront-to-Register Sync: Orders should never get lost in a browser tab—native desktop POS software delivers instant audible alerts and kitchen tickets.",
+      "Built-In Loyalty Loops: QR punch-card rewards and member points give guests a direct reason to reorder from your own site."
+    ],
+    sourcesCited: [
+      { name: "MyRestaurantBoss & Pizzora Case Study", url: "https://canpolatkaya.com/en/projects/myrestaurantboss" },
+      { name: "Tauri v2 Desktop Architecture", url: "https://v2.tauri.app/" }
+    ],
+    sections: [
+      {
+        title: "1. The Hidden Cost of Marketplace Dependency",
+        paragraphs: [
+          "Third-party food delivery apps are useful for customer discovery, but paying 20–35% commission every time a loyal neighborhood regular reorders erodes restaurant profitability.",
+          "With a branded ordering storefront, restaurants keep customer relationships, run their own loyalty points, and route every repeat order directly to their own kitchen with zero marketplace cut."
+        ],
+        callout: {
+          type: "tip",
+          title: "Production Example (Pizzora & MyRestaurantBoss)",
+          text: "On pizzora.com.tr—powered by the multi-tenant MyRestaurantBoss core—customers order directly from their local branch, earn loyalty points, and trigger instant audible alerts on the cashier's desktop POS."
+        }
+      },
+      {
+        title: "2. Four Core Layers of a Production Ordering System",
+        paragraphs: [
+          "A template menu page is not enough for real dining operations. A production system requires four integrated layers:"
+        ],
+        items: [
+          "Branch & Delivery Radius Validation: Verifying delivery addresses against store coordinates and enforcing branch-specific minimum order rules.",
+          "Payment & Automated Refunds: Per-tenant encrypted checkout credentials (PayTR/Stripe/Iyzico) with one-click refund handling from the admin panel.",
+          "Native Desktop POS & Kitchen Display: A dedicated Tauri desktop app with F1–F6 cashier shortcuts, audible order bells, and offline pricing fallback.",
+          "WhatsApp & Status Notifications: Automated order confirmation and dispatch updates sent directly to customers."
+        ]
+      },
+      {
+        title: "3. Scaling from One Location to Multi-Branch Chains",
+        paragraphs: [
+          "Maintaining separate codebases for every branch quickly breaks down. Hostname-based multi-tenancy lets one core platform serve custom domains and branch storefronts while isolating menus, opening hours, and staff permissions per location."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Does the desktop POS stop working if restaurant Wi-Fi drops briefly?",
+        answer: "In a Tauri desktop POS architecture, the register UI and local pricing calculations continue operating locally and sync once connectivity resumes."
+      },
+      {
+        question: "How fast can a custom ordering system launch?",
+        answer: "A single-brand online ordering storefront typically launches in 2–3 weeks, while a full multi-branch ecosystem with desktop POS integration takes 4–6 weeks."
+      }
+    ]
+  },
+  {
+    slug: "ecommerce-bulk-product-scraping-and-catalog-migration-guide",
+    title: "E-Commerce Bulk Product Scraping, Variant Mapping & WooCommerce/Shopify Migration",
+    description: "How online stores automate supplier catalog extraction, variant normalization, image optimization, and WooCommerce/Shopify API imports without manual data entry.",
+    publishedAt: "2026-12-01",
+    modifiedAt: "2026-12-01",
+    category: "Web Scraping",
+    readingTime: "5 min",
+    serviceHref: "/en/services/ecommerce-product-data-extraction",
+    serviceAnchor: "Explore e-commerce product data extraction and migration services",
+    directAnswer: "Automated e-commerce catalog migration extracts product titles, SKUs, size/color variants, technical spec tables, and high-res images from supplier portals or legacy stores, normalizes them, and imports them cleanly into WooCommerce or Shopify via API.",
+    keyTakeaways: [
+      "Zero Manual Entry: Migrating 2,000+ SKUs manually takes weeks and introduces pricing and variant errors.",
+      "Variant Normalization: Inconsistent supplier attributes (sizes, colors, materials) are mapped to clean store taxonomies.",
+      "Margin & FX Rules: Markup tiers, VAT, and currency conversions are applied automatically during transformation.",
+      "Ongoing Stock Sync: After initial import, lightweight scheduled jobs keep inventory and prices synchronized."
+    ],
+    sourcesCited: [
+      { name: "WooCommerce REST API Documentation", url: "https://woocommerce.github.io/woocommerce-rest-api-docs/" },
+      { name: "Shopify Admin GraphQL API", url: "https://shopify.dev/docs/api/admin-graphql" }
+    ],
+    sections: [
+      {
+        title: "1. What If Your Supplier Has No XML Feed (or a Broken One)?",
+        paragraphs: [
+          "Many suppliers provide no product feed at all—or offer outdated spreadsheets with missing variants, broken image URLs, and messy HTML.",
+          "A custom extraction and transformation pipeline turns any supplier catalog or legacy storefront into a clean, API-ready dataset in days instead of months."
+        ]
+      },
+      {
+        title: "2. From Raw Pages to a Store-Ready Catalog",
+        paragraphs: [
+          "Production catalog migration handles far more than copying text:"
+        ],
+        items: [
+          "Image Downloading & WebP Optimization: Avoiding hotlink blocks by downloading, optimizing, and uploading product media directly to your store.",
+          "Variant & SKU Matrix Building: Combining size/color options under parent products with accurate per-variant SKUs and stock counts.",
+          "HTML Sanitization: Stripping source CSS classes and third-party branding from descriptions for clean storefront rendering.",
+          "Pricing & Stock Guardrails: Applying tiered profit margins and automatically drafting out-of-stock items."
+        ]
+      },
+      {
+        title: "3. One-Time Migration vs. Continuous Sync",
+        paragraphs: [
+          "Stores moving from a legacy platform to Shopify or WooCommerce only need a one-time clean migration. Stores operating with supplier inventory run scheduled sync workers several times a day to prevent overselling."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Are product images hotlinked from the source site?",
+        answer: "No. Images are downloaded, optimized, and uploaded directly into your own store's media storage so links never break."
+      },
+      {
+        question: "Can data be extracted from password-protected B2B dealer portals?",
+        answer: "Yes, for authorized dealer portals where you hold valid credentials, authenticated automation can sync your permitted catalog."
+      }
+    ]
+  },
+  {
+    slug: "custom-software-vs-off-the-shelf-saas-cost-guide",
+    title: "Custom Software vs. Off-the-Shelf SaaS or WordPress: A 2026 Cost & Scale Guide",
+    description: "When should a business invest in custom Next.js/API software instead of off-the-shelf SaaS or WordPress plugins? A practical breakdown of licensing traps, ownership, and ROI.",
+    publishedAt: "2026-12-01",
+    modifiedAt: "2026-12-01",
+    category: "Next.js",
+    readingTime: "5 min",
+    serviceHref: "/en/services/nextjs-development",
+    serviceAnchor: "Explore Next.js and custom web application development",
+    directAnswer: "Off-the-shelf SaaS or WordPress is the fastest choice for standard brochure sites and simple stores. Once your business requires custom pricing logic, multi-branch roles, automated data pipelines, or high Core Web Vitals performance, custom software delivers lower long-term cost and 100% ownership.",
+    keyTakeaways: [
+      "Where Templates Shine: Early MVP validation and standard content sites are best launched with existing tools.",
+      "The SaaS & Plugin Trap: Stacking 8–10 monthly subscriptions and conflicting plugins quickly costs more than a focused custom build.",
+      "Full Ownership: Custom software gives you 100% control over database schemas, source code, and speed.",
+      "Modular Adoption: You don't have to rewrite everything at once—start by building the single bottleneck module cleanly."
+    ],
+    sourcesCited: [
+      { name: "Next.js App Router Architecture", url: "https://nextjs.org/docs" },
+      { name: "Core Web Vitals Performance Standards", url: "https://web.dev/articles/vitals" }
+    ],
+    sections: [
+      {
+        title: "1. When Should You Stick with Off-the-Shelf Tools?",
+        paragraphs: [
+          "Not every business needs custom software on day one. If you only need a standard company site, blog, or basic checkout with zero custom rules, launching with an off-the-shelf tool in two days is the smartest move.",
+          "An honest engineer tells you when you don't need custom code before writing a single line."
+        ]
+      },
+      {
+        title: "2. Four Signs Off-the-Shelf Tools Are Holding You Back",
+        paragraphs: [
+          "If your team hits at least two of these bottlenecks, custom engineering usually pays for itself quickly:"
+        ],
+        items: [
+          "Escalating Per-Seat or Per-Order Fees: Monthly SaaS bills scaling faster than your profit margins.",
+          "Copy-Paste Glue Work: Staff manually moving CSVs and spreadsheets between disconnected tools every day.",
+          "Slow Load Times & Lost SEO: Bloated plugin stacks hurting Core Web Vitals and organic search rankings.",
+          "Proprietary Business Rules: Needing custom quote calculators, dealer pricing tiers, or POS/API integrations."
+        ]
+      },
+      {
+        title: "3. The Smart Path: Modular Custom Engineering",
+        paragraphs: [
+          "Going custom doesn't require a six-month rewrite. Shipping the highest-ROI module first—such as an automated data pipeline, custom customer portal, or Next.js storefront—in a 2–4 week sprint minimizes risk and proves value fast."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Will we be locked into one developer after a custom build?",
+        answer: "No. Building with mainstream standards like TypeScript, Next.js, Python/FastAPI, and PostgreSQL with clear documentation ensures any competent engineer can maintain it."
+      },
+      {
+        question: "Can custom modules integrate with our existing WordPress or ERP?",
+        answer: "Yes. Standalone APIs, admin dashboards, and automation workers can connect cleanly to your existing tools without disrupting daily operations."
+      }
+    ]
+  },
+  {
     slug: "ecommerce-competitor-price-tracking-system-guide",
     title: "How to Build an E-Commerce Competitor Price & Stock Tracking System (Architecture & Cost Guide)",
     description: "Technical architecture and ROI guide for automated competitor price monitoring, Buybox alerts, proxy rotation, and margin-safe ERP/WooCommerce/Shopify synchronization.",
