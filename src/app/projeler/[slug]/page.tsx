@@ -91,7 +91,10 @@ const PROJECTS_DATA: ProjectData[] = [
       {
         titleKey: translations.projectDetail.myrestaurantbossFeature2Title,
         descKey: translations.projectDetail.myrestaurantbossFeature2Desc,
-        imagePath: "/images/myrestaurantboss-2.png",
+        imagePath: {
+          tr: "/images/myrestaurantboss-2.png",
+          en: "/images/myrestaurantboss-2-en.png",
+        },
       },
       {
         titleKey: translations.projectDetail.myrestaurantbossFeature3Title,
@@ -101,7 +104,10 @@ const PROJECTS_DATA: ProjectData[] = [
       {
         titleKey: translations.projectDetail.myrestaurantbossFeature4Title,
         descKey: translations.projectDetail.myrestaurantbossFeature4Desc,
-        imagePath: "/images/myrestaurantboss-4.png",
+        imagePath: {
+          tr: "/images/myrestaurantboss-4.png",
+          en: "/images/myrestaurantboss-4-en.png",
+        },
       },
     ],
     caseStudy: {

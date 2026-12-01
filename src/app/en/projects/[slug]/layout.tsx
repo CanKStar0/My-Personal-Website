@@ -7,7 +7,7 @@ const projects: Record<string, { title: string; description: string; image: stri
   "myrestaurantboss": {
     title: "MyRestaurantBoss - Multi-Tenant Restaurant SaaS & Tauri POS Ecosystem",
     description: "Hostname-based multi-tenant restaurant SaaS platform (myrestaurantboss.com), custom-domain storefront (pizzora.com.tr), PayTR/WhatsApp automation, and Tauri v2 desktop POS software.",
-    image: "/images/myrestaurantboss-cover.png",
+    image: "/images/myrestaurantboss-cover-en.png",
     category: "BusinessApplication",
   },
   "fethiyespor": {

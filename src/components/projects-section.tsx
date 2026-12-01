@@ -29,7 +29,10 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.myrestaurantbossDesc,
       technologies: ["Next.js 16", "Fastify 5", "Multi-Tenant SaaS", "Tauri v2 + Rust POS", "PostgreSQL & Drizzle", "PayTR Refunds", "WhatsApp Baileys", "Better-Auth"],
       slug: "myrestaurantboss",
-      imagePath: "/images/myrestaurantboss-cover.png",
+      imagePath: {
+        tr: "/images/myrestaurantboss-cover.png",
+        en: "/images/myrestaurantboss-cover-en.png",
+      },
     },
     {
       titleKey: translations.projects.fethiyesporTitle,
