@@ -57,6 +57,78 @@ const VALID_DELIVERIES = new Set<DeliveryId>(["database", "api", "dashboard"]);
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_MESSAGE_LENGTH = 3000;
 
+interface QuickStarter {
+  service: string;
+  label: { tr: string; en: string };
+  template: { tr: string; en: string };
+}
+
+const QUICK_STARTERS: QuickStarter[] = [
+  {
+    service: "web-scraping",
+    label: { tr: "Web Scraping / Veri", en: "Web Scraping / Data" },
+    template: {
+      tr: "Hedef site(ler): \nToplanacak veriler: \nGüncelleme sıklığı / çıktı formatı (JSON, CSV, DB): ",
+      en: "Target website(s): \nData fields needed: \nUpdate frequency / output format (JSON, CSV, DB): ",
+    },
+  },
+  {
+    service: "yapay-zeka-otomasyon",
+    label: { tr: "AI / LLM Otomasyon", en: "AI / LLM Automation" },
+    template: {
+      tr: "Otomatize edilecek süreç: \nKullanılacak veri veya doküman kaynakları: \nHedeflenen çıktı / entegrasyon: ",
+      en: "Workflow to automate: \nData or document sources: \nExpected output / integration: ",
+    },
+  },
+  {
+    service: "nextjs-gelistirme",
+    label: { tr: "Next.js Web / SaaS", en: "Next.js Web / SaaS" },
+    template: {
+      tr: "Projenin amacı ve hedef kitlesi: \nTemel sayfalar / modüller (üyelik, ödeme, panel vb.): \nVarsa tasarım veya referans linki: ",
+      en: "Project goal & audience: \nCore pages / modules (auth, payments, dashboard, etc.): \nDesign or reference URL (if any): ",
+    },
+  },
+  {
+    service: "api-gelistirme",
+    label: { tr: "API & Entegrasyon", en: "API & Integration" },
+    template: {
+      tr: "Bağlanacak sistemler / servisler: \nBeklenen veri akışı veya webhook ihtiyacı: \nTahmini trafik / ölçek: ",
+      en: "Systems / APIs to connect: \nRequired data flow or webhooks: \nExpected traffic / scale: ",
+    },
+  },
+];
+
+const SERVICE_MESSAGE_PLACEHOLDERS: Record<string, { tr: string; en: string }> = {
+  "web-scraping": {
+    tr: "Örn: Hedef site sayısı, çekilecek alanlar, anti-bot/login durumu ve verinin aktarılacağı format (PostgreSQL, Google Sheets, API)...",
+    en: "e.g. Target site count, fields to extract, login/anti-bot constraints, and destination format (PostgreSQL, Sheets, API)...",
+  },
+  "rakip-fiyat-takip-sistemi": {
+    tr: "Örn: Takip edilecek rakip sayısı, ürün/SKU hacmi, fiyat/stok değişiminde bildirim veya panel beklentiniz...",
+    en: "e.g. Number of competitors, SKU volume, and alert or dashboard requirements for price/stock changes...",
+  },
+  "e-ticaret-urun-veri-aktarimi": {
+    tr: "Örn: Kaynak ve hedef platform (Shopify, WooCommerce, İkas vb.), ürün/varyant sayısı ve görsel/kategori eşleştirme ihtiyacı...",
+    en: "e.g. Source and target platforms (Shopify, WooCommerce, etc.), SKU/variant count, and media/category mapping needs...",
+  },
+  "yapay-zeka-otomasyon": {
+    tr: "Örn: Otomatize etmek istediğiniz iş akışı, doküman/veri kaynakları ve tercih ettiğiniz LLM veya entegrasyon kanalları...",
+    en: "e.g. Workflow you want to automate, document/data sources, and preferred LLM or integration channels...",
+  },
+  "api-gelistirme": {
+    tr: "Örn: Entegre edilecek sistemler, kimlik doğrulama/webhook gereksinimleri ve beklenen istek hacmi...",
+    en: "e.g. Systems to integrate, auth/webhook requirements, and expected request volume...",
+  },
+  "nextjs-gelistirme": {
+    tr: "Örn: Temel ekranlar, kullanıcı rolleri, çoklu dil/SEO veya ödeme entegrasyonu gibi öncelikli modüller...",
+    en: "e.g. Key screens, user roles, multi-language/SEO, or payment integration priorities...",
+  },
+  "ozel-yazilim-gelistirme": {
+    tr: "Hedefinizi, veri çekilecek/entegre edilecek sistemleri veya çözmek istediğiniz darboğazı kısaca yazın...",
+    en: "Briefly describe your goal, target websites/APIs, or workflow bottlenecks...",
+  },
+};
+
 export function ContactIntake({ locale }: ContactIntakeProps) {
   const searchParams = useSearchParams();
   const paramKey = searchParams.toString();
@@ -158,6 +230,25 @@ function ContactIntakeForm({
       setDelivery(undefined);
     }
   };
+
+  const applyQuickStarter = (starter: QuickStarter) => {
+    handleServiceChange(starter.service);
+    const trimmed = message.trim();
+    const isExistingStarter = QUICK_STARTERS.some(
+      (item) => item.template.tr.trim() === trimmed || item.template.en.trim() === trimmed
+    );
+    if (!trimmed || isExistingStarter) {
+      const nextTemplate = isEn ? starter.template.en : starter.template.tr;
+      setMessage(nextTemplate);
+      clearErrorIfResolved("message", nextTemplate);
+    }
+    messageRef.current?.focus();
+  };
+
+  const messagePlaceholder =
+    (SERVICE_MESSAGE_PLACEHOLDERS[service] ?? SERVICE_MESSAGE_PLACEHOLDERS["ozel-yazilim-gelistirme"])[
+      locale
+    ];
 
   const validateSingleField = (field: ValidatedField, value: string): string | undefined => {
     const trimmed = value.trim();
@@ -561,6 +652,32 @@ function ContactIntakeForm({
       </div>
 
       <div className="mt-6 space-y-5">
+        {/* Quick Brief Starters */}
+        <div>
+          <p className="text-xs font-medium text-muted-foreground">
+            {isEn ? "Quick project templates:" : "Hızlı başlangıç şablonları:"}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {QUICK_STARTERS.map((starter) => {
+              const isSelected = service === starter.service;
+              return (
+                <button
+                  key={starter.service}
+                  type="button"
+                  onClick={() => applyQuickStarter(starter)}
+                  className={`inline-flex min-h-9 items-center rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                    isSelected
+                      ? "border-brand-red bg-brand-red/10 text-foreground"
+                      : "border-border bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground"
+                  }`}
+                >
+                  {isEn ? starter.label.en : starter.label.tr}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Name & Email */}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -806,11 +923,7 @@ function ContactIntakeForm({
                 ? `${formId}-message-hint ${formId}-message-error`
                 : `${formId}-message-hint`
             }
-            placeholder={
-              isEn
-                ? "Briefly describe your goal, target websites/APIs, or workflow bottlenecks..."
-                : "Hedefinizi, veri çekilecek/entegre edilecek sistemleri veya çözmek istediğiniz darboğazı kısaca yazın..."
-            }
+            placeholder={messagePlaceholder}
             className="mt-1.5 w-full rounded-xl border border-input bg-background px-3.5 py-3 text-sm leading-relaxed text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red aria-[invalid=true]:border-destructive"
           />
           <p id={`${formId}-message-hint`} className="mt-1 text-xs text-muted-foreground">

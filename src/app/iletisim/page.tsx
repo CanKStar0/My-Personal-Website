@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, Clock, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Clock, Copy, Mail, MapPin, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContactIntake } from "@/components/contact-intake";
@@ -123,12 +123,7 @@ export default function IletisimPage() {
           <div className="mt-4 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
             {/* Left Editorial & Direct Channels Column */}
             <div className="lg:col-span-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/5 px-3.5 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
-                <span>{t(translations.contact.availabilityLabel)}</span>
-              </div>
-
-              <h1 className="mt-5 font-jakarta text-3xl font-extrabold tracking-tight text-foreground text-balance sm:text-4xl md:text-5xl">
+              <h1 className="mt-1 font-jakarta text-3xl font-extrabold tracking-tight text-foreground text-balance sm:text-4xl md:text-5xl">
                 {t(translations.contact.heading)}
               </h1>
 
@@ -162,9 +157,27 @@ export default function IletisimPage() {
                   </button>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <Clock className="size-3.5 shrink-0" aria-hidden="true" />
-                  <span>{t(translations.contact.responseTimeLabel)}</span>
+                <div className="space-y-2 pt-1 text-xs text-muted-foreground">
+                  <div className="flex items-center gap-2">
+                    <Clock className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{t(translations.contact.responseTimeLabel)}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      {isEn
+                        ? "Fethiye, Turkey (GMT+3) — Remote Worldwide"
+                        : "Fethiye, Muğla (GMT+3) — Türkiye & Global Remote"}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      {isEn
+                        ? "Direct developer collaboration • NDA & invoiced delivery"
+                        : "Aracı yok, doğrudan geliştiriciyle iletişim • NDA & faturalı teslimat"}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap gap-4 pt-2 text-sm font-medium">

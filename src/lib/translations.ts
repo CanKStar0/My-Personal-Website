@@ -112,7 +112,6 @@ export const translations = {
     } as TranslationValue,
     toast: { tr: "E-posta adresi panoya kopyalandı.", en: "Email address copied to clipboard." } as TranslationValue,
     briefCopiedToast: { tr: "Proje özeti panoya kopyalandı.", en: "Project brief copied to clipboard." } as TranslationValue,
-    availabilityLabel: { tr: "Yeni freelance projeler için müsait", en: "Available for new freelance projects" } as TranslationValue,
     responseTimeLabel: { tr: "Ortalama yanıt süresi: 24 saat içi", en: "Typical response time: within 24 hours" } as TranslationValue,
   },
 

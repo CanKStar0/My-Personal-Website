@@ -64,10 +64,10 @@ export type BudgetOption = (typeof BUDGET_OPTIONS)[number];
 export type TimelineOption = (typeof TIMELINE_OPTIONS)[number];
 
 const budgetLabels: Record<BudgetOption, { tr: string; en: string }> = {
-  under_1k: { tr: "$1.000 altı / Küçük MVP", en: "Under $1,000 / Lean MVP" },
-  "1k_3k": { tr: "$1.000 - $3.000", en: "$1,000 - $3,000" },
-  "3k_7k": { tr: "$3.000 - $7.000", en: "$3,000 - $7,000" },
-  "7k_plus": { tr: "$7.000+ / Kapsamlı Sistem", en: "$7,000+ / Full System" },
+  under_1k: { tr: "35.000 TL altı / Küçük MVP", en: "Under $1,000 / Lean MVP" },
+  "1k_3k": { tr: "35.000 - 100.000 TL", en: "$1,000 - $3,000" },
+  "3k_7k": { tr: "100.000 - 250.000 TL", en: "$3,000 - $7,000" },
+  "7k_plus": { tr: "250.000 TL+ / Kapsamlı Sistem", en: "$7,000+ / Full System" },
   undecided: { tr: "Kapsam sonrası netleşecek", en: "To be scoped together" },
 };
 
