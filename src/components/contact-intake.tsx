@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
+  AlertCircle,
   ArrowUpRight,
   Check,
   CheckCircle2,
@@ -11,7 +12,6 @@ import {
   Mail,
   RotateCcw,
   Send,
-  AlertCircle,
 } from "lucide-react";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
@@ -50,8 +50,12 @@ type SubmitState =
     }
   | { status: "error"; message: string; mailtoUrl: string };
 
+type ValidatedField = "name" | "email" | "message";
+
 const VALID_COMPLEXITIES = new Set<ComplexityId>(["standard", "advanced", "enterprise"]);
 const VALID_DELIVERIES = new Set<DeliveryId>(["database", "api", "dashboard"]);
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_MESSAGE_LENGTH = 3000;
 
 export function ContactIntake({ locale }: ContactIntakeProps) {
   const searchParams = useSearchParams();
@@ -86,6 +90,10 @@ function ContactIntakeForm({
 }: ContactIntakeFormProps) {
   const isEn = locale === "en";
   const formId = useId();
+
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   const initialService =
     serviceParam && serviceConfigs[serviceParam]
@@ -151,6 +159,50 @@ function ContactIntakeForm({
     }
   };
 
+  const validateSingleField = (field: ValidatedField, value: string): string | undefined => {
+    const trimmed = value.trim();
+    if (field === "name" && trimmed.length < 2) {
+      return isEn
+        ? "Please enter at least 2 characters."
+        : "Lütfen en az 2 karakter girin.";
+    }
+    if (field === "email" && !EMAIL_PATTERN.test(trimmed)) {
+      return isEn
+        ? "Please enter a valid email address."
+        : "Lütfen geçerli bir e-posta adresi girin.";
+    }
+    if (field === "message" && trimmed.length < 15) {
+      return isEn
+        ? "Please describe your project in at least 15 characters."
+        : "Lütfen projenizi en az 15 karakterle özetleyin.";
+    }
+    return undefined;
+  };
+
+  const handleFieldBlur = (field: ValidatedField, value: string) => {
+    const err = validateSingleField(field, value);
+    setFieldErrors((prev) => {
+      if (!err) {
+        if (!(field in prev)) return prev;
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      }
+      return { ...prev, [field]: err };
+    });
+  };
+
+  const clearErrorIfResolved = (field: ValidatedField, value: string) => {
+    if (!(field in fieldErrors)) return;
+    if (!validateSingleField(field, value)) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  };
+
   const buildFallbackMailto = () => {
     return buildContactBriefText({
       name: name.trim() || (isEn ? "Prospective Client" : "Potansiyel Müşteri"),
@@ -170,22 +222,23 @@ function ContactIntakeForm({
 
   const validateLocally = (): Record<string, string> => {
     const errors: Record<string, string> = {};
-    if (name.trim().length < 2) {
-      errors.name = isEn
-        ? "Please enter at least 2 characters."
-        : "Lütfen en az 2 karakter girin.";
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      errors.email = isEn
-        ? "Please enter a valid email address."
-        : "Lütfen geçerli bir e-posta adresi girin.";
-    }
-    if (message.trim().length < 15) {
-      errors.message = isEn
-        ? "Please describe your project in at least 15 characters."
-        : "Lütfen projenizi en az 15 karakterle özetleyin.";
-    }
+    const nameErr = validateSingleField("name", name);
+    const emailErr = validateSingleField("email", email);
+    const messageErr = validateSingleField("message", message);
+    if (nameErr) errors.name = nameErr;
+    if (emailErr) errors.email = emailErr;
+    if (messageErr) errors.message = messageErr;
     return errors;
+  };
+
+  const focusFirstInvalidField = (errors: Record<string, string>) => {
+    if (errors.name) {
+      nameRef.current?.focus();
+    } else if (errors.email) {
+      emailRef.current?.focus();
+    } else if (errors.message) {
+      messageRef.current?.focus();
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -194,6 +247,7 @@ function ContactIntakeForm({
     const localErrors = validateLocally();
     if (Object.keys(localErrors).length > 0) {
       setFieldErrors(localErrors);
+      focusFirstInvalidField(localErrors);
       return;
     }
 
@@ -232,6 +286,7 @@ function ContactIntakeForm({
           }
           setFieldErrors(serverErrors);
           setSubmitState({ status: "idle" });
+          focusFirstInvalidField(serverErrors);
           return;
         }
 
@@ -288,19 +343,29 @@ function ContactIntakeForm({
     }
   };
 
-  const resetForm = () => {
+  const resetForm = (clearInputs = false) => {
     setSubmitState({ status: "idle" });
     setFieldErrors({});
+    if (clearInputs) {
+      setName("");
+      setEmail("");
+      setCompany("");
+      setMessage("");
+    }
   };
 
   if (submitState.status === "success") {
     const isDirectDispatched = submitState.delivery === "dispatched";
 
     return (
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+      <div
+        role="status"
+        aria-live="polite"
+        className="rounded-2xl border border-border bg-card p-6 sm:p-8"
+      >
         <div className="flex items-start gap-3">
           <CheckCircle2
-            className="mt-0.5 size-6 shrink-0 text-emerald-600 dark:text-emerald-400"
+            className="mt-0.5 size-6 shrink-0 text-success"
             aria-hidden="true"
           />
           <div>
@@ -316,8 +381,8 @@ function ContactIntakeForm({
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground text-pretty">
               {isDirectDispatched
                 ? isEn
-                  ? "Thank you. I have received your scope details and will respond within 24 hours."
-                  : "Teşekkürler. Kapsam detaylarınız bana ulaştı; 24 saat içinde teknik değerlendirmeyle dönüş yapacağım."
+                  ? "Thank you. Your scope details have been delivered directly to my inbox and I will respond within 24 hours."
+                  : "Teşekkürler. Kapsam detaylarınız doğrudan e-posta kutuma ulaştı; 24 saat içinde teknik değerlendirmeyle dönüş yapacağım."
                 : isEn
                   ? "Direct email delivery is the fastest channel right now. Open your mail app with this pre-filled brief or copy it to send from any client."
                   : "Özetiniz yapılandırıldı. Aşağıdaki butonla e-posta uygulamanızda tek tıkla gönderebilir veya metni kopyalayıp istediğiniz kanaldan iletebilirsiniz."}
@@ -335,15 +400,17 @@ function ContactIntakeForm({
         )}
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <a
-            href={submitState.mailtoUrl}
-            onClick={() => trackEvent("contact_email_click", { location: "brief_summary" })}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-red px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-          >
-            <Mail className="size-4" aria-hidden="true" />
-            <span>{isEn ? "Open in Email App" : "E-posta Uygulamasında Aç"}</span>
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
+          {!isDirectDispatched && (
+            <a
+              href={submitState.mailtoUrl}
+              onClick={() => trackEvent("contact_email_click", { location: "brief_summary" })}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-red px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              <span>{isEn ? "Open in Email App" : "E-posta Uygulamasında Aç"}</span>
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          )}
 
           {submitState.summaryText && (
             <button
@@ -352,7 +419,7 @@ function ContactIntakeForm({
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
             >
               {copiedBrief ? (
-                <Check className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <Check className="size-4 text-success" aria-hidden="true" />
               ) : (
                 <Copy className="size-4" aria-hidden="true" />
               )}
@@ -370,12 +437,31 @@ function ContactIntakeForm({
 
           <button
             type="button"
-            onClick={resetForm}
+            onClick={() => resetForm(isDirectDispatched)}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <RotateCcw className="size-4" aria-hidden="true" />
-            <span>{isEn ? "Edit Brief" : "Bilgileri Düzenle"}</span>
+            <span>
+              {isDirectDispatched
+                ? isEn
+                  ? "Send Another Brief"
+                  : "Yeni Mesaj Gönder"
+                : isEn
+                  ? "Edit Brief"
+                  : "Bilgileri Düzenle"}
+            </span>
           </button>
+
+          {isDirectDispatched && (
+            <a
+              href={submitState.mailtoUrl}
+              onClick={() => trackEvent("contact_email_click", { location: "brief_summary" })}
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 px-2 py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Mail className="size-3.5" aria-hidden="true" />
+              <span>{isEn ? "Also open in Email App" : "E-posta uygulamasında da aç"}</span>
+            </a>
+          )}
         </div>
       </div>
     );
@@ -383,6 +469,8 @@ function ContactIntakeForm({
 
   return (
     <form
+      method="POST"
+      action="/api/contact"
       onSubmit={handleSubmit}
       noValidate
       className="rounded-2xl border border-border bg-card p-6 sm:p-8"
@@ -480,23 +568,38 @@ function ContactIntakeForm({
               htmlFor={`${formId}-name`}
               className="block text-sm font-medium text-foreground"
             >
-              {isEn ? "Full Name" : "Ad Soyad"} <span className="text-brand-red">*</span>
+              {isEn ? "Full Name" : "Ad Soyad"}{" "}
+              <span className="text-brand-red" aria-hidden="true">
+                *
+              </span>
             </label>
             <input
+              ref={nameRef}
               id={`${formId}-name`}
               name="name"
               type="text"
               autoComplete="name"
+              enterKeyHint="next"
+              minLength={2}
+              maxLength={100}
               required
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value);
+                clearErrorIfResolved("name", e.target.value);
+              }}
+              onBlur={(e) => handleFieldBlur("name", e.target.value)}
               aria-invalid={Boolean(fieldErrors.name)}
               aria-describedby={fieldErrors.name ? `${formId}-name-error` : undefined}
               placeholder={isEn ? "Jane Doe" : "Ahmet Yılmaz"}
-              className="mt-1.5 w-full min-h-11 rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+              className="mt-1.5 w-full min-h-11 rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red aria-[invalid=true]:border-destructive"
             />
             {fieldErrors.name && (
-              <p id={`${formId}-name-error`} className="mt-1.5 text-xs text-destructive">
+              <p
+                id={`${formId}-name-error`}
+                aria-live="polite"
+                className="mt-1.5 text-xs text-destructive"
+              >
                 {fieldErrors.name}
               </p>
             )}
@@ -507,23 +610,41 @@ function ContactIntakeForm({
               htmlFor={`${formId}-email`}
               className="block text-sm font-medium text-foreground"
             >
-              {isEn ? "Email Address" : "E-posta Adresi"} <span className="text-brand-red">*</span>
+              {isEn ? "Email Address" : "E-posta Adresi"}{" "}
+              <span className="text-brand-red" aria-hidden="true">
+                *
+              </span>
             </label>
             <input
+              ref={emailRef}
               id={`${formId}-email`}
               name="email"
               type="email"
+              inputMode="email"
               autoComplete="email"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              enterKeyHint="next"
+              maxLength={160}
               required
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                clearErrorIfResolved("email", e.target.value);
+              }}
+              onBlur={(e) => handleFieldBlur("email", e.target.value)}
               aria-invalid={Boolean(fieldErrors.email)}
               aria-describedby={fieldErrors.email ? `${formId}-email-error` : undefined}
               placeholder="name@company.com"
-              className="mt-1.5 w-full min-h-11 rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+              className="mt-1.5 w-full min-h-11 rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red aria-[invalid=true]:border-destructive"
             />
             {fieldErrors.email && (
-              <p id={`${formId}-email-error`} className="mt-1.5 text-xs text-destructive">
+              <p
+                id={`${formId}-email-error`}
+                aria-live="polite"
+                className="mt-1.5 text-xs text-destructive"
+              >
                 {fieldErrors.email}
               </p>
             )}
@@ -544,6 +665,8 @@ function ContactIntakeForm({
               name="company"
               type="text"
               autoComplete="organization"
+              enterKeyHint="next"
+              maxLength={120}
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               placeholder={isEn ? "Acme Commerce" : "Örn: Kaya E-Ticaret"}
@@ -574,7 +697,7 @@ function ContactIntakeForm({
           </div>
         </div>
 
-        {/* Budget Range */}
+        {/* Budget Range (Semantic Radio Group) */}
         <fieldset>
           <legend className="text-sm font-medium text-foreground">
             {isEn ? "Estimated Budget" : "Tahmini Bütçe Aralığı"}
@@ -582,26 +705,34 @@ function ContactIntakeForm({
           <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {BUDGET_OPTIONS.map((option) => {
               const active = budgetRange === option;
+              const optionId = `${formId}-budget-${option}`;
               return (
-                <button
+                <label
                   key={option}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setBudgetRange(option)}
-                  className={`min-h-11 rounded-xl border px-3 py-2 text-left text-xs font-medium transition-colors tabular-nums ${
+                  htmlFor={optionId}
+                  className={`flex min-h-11 cursor-pointer items-center rounded-xl border px-3 py-2 text-left text-xs font-medium transition-colors tabular-nums has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-red has-[:focus-visible]:ring-offset-2 ${
                     active
                       ? "border-brand-red bg-brand-red/10 text-foreground"
                       : "border-border bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground"
                   }`}
                 >
-                  {getBudgetLabel(option, locale)}
-                </button>
+                  <input
+                    id={optionId}
+                    type="radio"
+                    name="budgetRange"
+                    value={option}
+                    checked={active}
+                    onChange={() => setBudgetRange(option)}
+                    className="sr-only"
+                  />
+                  <span>{getBudgetLabel(option, locale)}</span>
+                </label>
               );
             })}
           </div>
         </fieldset>
 
-        {/* Timeline */}
+        {/* Timeline (Semantic Radio Group) */}
         <fieldset>
           <legend className="text-sm font-medium text-foreground">
             {isEn ? "Target Start" : "Hedeflenen Başlangıç"}
@@ -609,20 +740,28 @@ function ContactIntakeForm({
           <div className="mt-2 grid gap-2 sm:grid-cols-3">
             {TIMELINE_OPTIONS.map((option) => {
               const active = timeline === option;
+              const optionId = `${formId}-timeline-${option}`;
               return (
-                <button
+                <label
                   key={option}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setTimeline(option)}
-                  className={`min-h-11 rounded-xl border px-3 py-2 text-left text-xs font-medium transition-colors ${
+                  htmlFor={optionId}
+                  className={`flex min-h-11 cursor-pointer items-center rounded-xl border px-3 py-2 text-left text-xs font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-red has-[:focus-visible]:ring-offset-2 ${
                     active
                       ? "border-brand-red bg-brand-red/10 text-foreground"
                       : "border-border bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground"
                   }`}
                 >
-                  {getTimelineLabel(option, locale)}
-                </button>
+                  <input
+                    id={optionId}
+                    type="radio"
+                    name="timeline"
+                    value={option}
+                    checked={active}
+                    onChange={() => setTimeline(option)}
+                    className="sr-only"
+                  />
+                  <span>{getTimelineLabel(option, locale)}</span>
+                </label>
               );
             })}
           </div>
@@ -630,30 +769,59 @@ function ContactIntakeForm({
 
         {/* Message */}
         <div>
-          <label
-            htmlFor={`${formId}-message`}
-            className="block text-sm font-medium text-foreground"
-          >
-            {isEn ? "Project Details" : "Proje Detayları"} <span className="text-brand-red">*</span>
-          </label>
+          <div className="flex items-baseline justify-between gap-2">
+            <label
+              htmlFor={`${formId}-message`}
+              className="block text-sm font-medium text-foreground"
+            >
+              {isEn ? "Project Details" : "Proje Detayları"}{" "}
+              <span className="text-brand-red" aria-hidden="true">
+                *
+              </span>
+            </label>
+            <span
+              className="text-xs text-muted-foreground tabular-nums"
+              aria-hidden="true"
+            >
+              {message.length} / {MAX_MESSAGE_LENGTH}
+            </span>
+          </div>
           <textarea
+            ref={messageRef}
             id={`${formId}-message`}
             name="message"
             rows={4}
+            minLength={15}
+            maxLength={MAX_MESSAGE_LENGTH}
             required
             value={message}
-            onChange={(e) => setMessage(e.target.value)}
+            onChange={(e) => {
+              setMessage(e.target.value);
+              clearErrorIfResolved("message", e.target.value);
+            }}
+            onBlur={(e) => handleFieldBlur("message", e.target.value)}
             aria-invalid={Boolean(fieldErrors.message)}
-            aria-describedby={fieldErrors.message ? `${formId}-message-error` : undefined}
+            aria-describedby={
+              fieldErrors.message
+                ? `${formId}-message-hint ${formId}-message-error`
+                : `${formId}-message-hint`
+            }
             placeholder={
               isEn
                 ? "Briefly describe your goal, target websites/APIs, or workflow bottlenecks..."
                 : "Hedefinizi, veri çekilecek/entegre edilecek sistemleri veya çözmek istediğiniz darboğazı kısaca yazın..."
             }
-            className="mt-1.5 w-full rounded-xl border border-input bg-background px-3.5 py-3 text-sm leading-relaxed text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+            className="mt-1.5 w-full rounded-xl border border-input bg-background px-3.5 py-3 text-sm leading-relaxed text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red aria-[invalid=true]:border-destructive"
           />
+          <p id={`${formId}-message-hint`} className="mt-1 text-xs text-muted-foreground">
+            {isEn ? "Minimum 15 characters." : "En az 15 karakter."}
+          </p>
           {fieldErrors.message && (
-            <p id={`${formId}-message-error`} className="mt-1.5 text-xs text-destructive">
+            <p
+              id={`${formId}-message-error`}
+              aria-live="polite"
+              className="mt-1 text-xs text-destructive"
+            >
               {fieldErrors.message}
             </p>
           )}
@@ -669,7 +837,7 @@ function ContactIntakeForm({
             {submitState.status === "submitting" ? (
               <>
                 <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                <span>{isEn ? "Preparing Brief..." : "Proje Özeti Hazırlanıyor..."}</span>
+                <span>{isEn ? "Sending Brief..." : "Proje Özeti Gönderiliyor..."}</span>
               </>
             ) : (
               <>
