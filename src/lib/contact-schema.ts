@@ -8,10 +8,11 @@ import {
 } from "@/lib/calculator-configs";
 
 export const BUDGET_OPTIONS = [
-  "under_1k",
-  "1k_3k",
-  "3k_7k",
-  "7k_plus",
+  "micro",
+  "starter",
+  "standard",
+  "advanced",
+  "enterprise",
   "undecided",
 ] as const;
 
@@ -63,12 +64,70 @@ export type ContactBriefDTO = z.infer<typeof ContactBriefSchema>;
 export type BudgetOption = (typeof BUDGET_OPTIONS)[number];
 export type TimelineOption = (typeof TIMELINE_OPTIONS)[number];
 
-const budgetLabels: Record<BudgetOption, { tr: string; en: string }> = {
-  under_1k: { tr: "35.000 TL altı / Küçük MVP", en: "Under $1,000 / Lean MVP" },
-  "1k_3k": { tr: "35.000 - 100.000 TL", en: "$1,000 - $3,000" },
-  "3k_7k": { tr: "100.000 - 250.000 TL", en: "$3,000 - $7,000" },
-  "7k_plus": { tr: "250.000 TL+ / Kapsamlı Sistem", en: "$7,000+ / Full System" },
-  undecided: { tr: "Kapsam sonrası netleşecek", en: "To be scoped together" },
+type ServiceBudgetMap = Record<BudgetOption, { tr: string; en: string }>;
+
+const UNDECIDED_BUDGET_LABEL = {
+  tr: "Kapsam sonrası netleşecek",
+  en: "To be scoped together",
+} as const;
+
+const serviceBudgetLabels: Record<string, ServiceBudgetMap> = {
+  "web-scraping": {
+    micro: { tr: "0 - 2.500 TL", en: "$0 - $150" },
+    starter: { tr: "2.500 - 6.000 TL", en: "$150 - $350" },
+    standard: { tr: "6.000 - 12.000 TL", en: "$350 - $700" },
+    advanced: { tr: "12.000 - 25.000 TL", en: "$700 - $1,400" },
+    enterprise: { tr: "25.000 TL+ / Sürekli Pipeline", en: "$1,400+ / Scale Pipeline" },
+    undecided: UNDECIDED_BUDGET_LABEL,
+  },
+  "rakip-fiyat-takip-sistemi": {
+    micro: { tr: "0 - 4.000 TL", en: "$0 - $250" },
+    starter: { tr: "4.000 - 8.000 TL", en: "$250 - $450" },
+    standard: { tr: "8.000 - 16.000 TL", en: "$450 - $900" },
+    advanced: { tr: "16.000 - 30.000 TL", en: "$900 - $1,700" },
+    enterprise: { tr: "30.000 TL+ / Çoklu Pazar Yeri", en: "$1,700+ / Multi-Marketplace" },
+    undecided: UNDECIDED_BUDGET_LABEL,
+  },
+  "e-ticaret-urun-veri-aktarimi": {
+    micro: { tr: "0 - 2.500 TL", en: "$0 - $150" },
+    starter: { tr: "2.500 - 5.000 TL", en: "$150 - $300" },
+    standard: { tr: "5.000 - 10.000 TL", en: "$300 - $600" },
+    advanced: { tr: "10.000 - 20.000 TL", en: "$600 - $1,200" },
+    enterprise: { tr: "20.000 TL+ / Çoklu Tedarikçi", en: "$1,200+ / Multi-Supplier" },
+    undecided: UNDECIDED_BUDGET_LABEL,
+  },
+  "yapay-zeka-otomasyon": {
+    micro: { tr: "0 - 10.000 TL", en: "$0 - $600" },
+    starter: { tr: "10.000 - 20.000 TL", en: "$600 - $1,150" },
+    standard: { tr: "20.000 - 40.000 TL", en: "$1,150 - $2,300" },
+    advanced: { tr: "40.000 - 75.000 TL", en: "$2,300 - $4,300" },
+    enterprise: { tr: "75.000 TL+ / Özel RAG & Agent", en: "$4,300+ / Custom RAG & Agent" },
+    undecided: UNDECIDED_BUDGET_LABEL,
+  },
+  "api-gelistirme": {
+    micro: { tr: "0 - 7.500 TL", en: "$0 - $450" },
+    starter: { tr: "7.500 - 15.000 TL", en: "$450 - $850" },
+    standard: { tr: "15.000 - 30.000 TL", en: "$850 - $1,700" },
+    advanced: { tr: "30.000 - 60.000 TL", en: "$1,700 - $3,400" },
+    enterprise: { tr: "60.000 TL+ / Yüksek Hacimli API", en: "$3,400+ / High-Throughput API" },
+    undecided: UNDECIDED_BUDGET_LABEL,
+  },
+  "nextjs-gelistirme": {
+    micro: { tr: "0 - 12.000 TL", en: "$0 - $700" },
+    starter: { tr: "12.000 - 25.000 TL", en: "$700 - $1,400" },
+    standard: { tr: "25.000 - 50.000 TL", en: "$1,400 - $2,850" },
+    advanced: { tr: "50.000 - 90.000 TL", en: "$2,850 - $5,200" },
+    enterprise: { tr: "90.000 TL+ / Tam Kapsamlı SaaS", en: "$5,200+ / Full-Scale SaaS" },
+    undecided: UNDECIDED_BUDGET_LABEL,
+  },
+  "ozel-yazilim-gelistirme": {
+    micro: { tr: "0 - 15.000 TL", en: "$0 - $850" },
+    starter: { tr: "15.000 - 30.000 TL", en: "$850 - $1,700" },
+    standard: { tr: "30.000 - 60.000 TL", en: "$1,700 - $3,400" },
+    advanced: { tr: "60.000 - 110.000 TL", en: "$3,400 - $6,300" },
+    enterprise: { tr: "110.000 TL+ / Uçtan Uca Sistem", en: "$6,300+ / End-to-End System" },
+    undecided: UNDECIDED_BUDGET_LABEL,
+  },
 };
 
 const timelineLabels: Record<TimelineOption, { tr: string; en: string }> = {
@@ -83,8 +142,11 @@ const complexityLabels: Record<ComplexityId, { tr: string; en: string }> = {
   enterprise: { tr: "Kurumsal / Yüksek Ölçek", en: "Enterprise / High Scale" },
 };
 
-export function getBudgetLabel(option: BudgetOption, locale: "tr" | "en") {
-  return budgetLabels[option][locale];
+export function getBudgetLabel(option: BudgetOption, locale: "tr" | "en", service?: string) {
+  const map =
+    (service ? serviceBudgetLabels[service] : undefined) ??
+    serviceBudgetLabels["ozel-yazilim-gelistirme"];
+  return map[option][locale];
 }
 
 export function getTimelineLabel(option: TimelineOption, locale: "tr" | "en") {
@@ -150,8 +212,8 @@ export function buildContactBriefText(data: ContactBriefDTO): {
     ...(scope.deliveryTitle ? [isEn ? `Delivery Layer: ${scope.deliveryTitle}` : `Teslimat Katmanı: ${scope.deliveryTitle}`] : []),
     ...(scope.estimatedTimeline ? [isEn ? `Estimated Window: ${scope.estimatedTimeline}` : `Tahmini Süre: ${scope.estimatedTimeline}`] : []),
     isEn
-      ? `Budget Range: ${getBudgetLabel(data.budgetRange, "en")}`
-      : `Bütçe Aralığı: ${getBudgetLabel(data.budgetRange, "tr")}`,
+      ? `Budget Range: ${getBudgetLabel(data.budgetRange, "en", data.service)}`
+      : `Bütçe Aralığı: ${getBudgetLabel(data.budgetRange, "tr", data.service)}`,
     isEn
       ? `Target Start: ${getTimelineLabel(data.timeline, "en")}`
       : `Başlangıç Zamanı: ${getTimelineLabel(data.timeline, "tr")}`,

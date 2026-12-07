@@ -69,7 +69,7 @@ function buildContactBriefHtml(data: ContactBriefDTO, referenceId: string, subje
     ...(scope.complexityTitle ? [["Karmaşıklık", scope.complexityTitle] as [string, string]] : []),
     ...(scope.deliveryTitle ? [["Teslimat", scope.deliveryTitle] as [string, string]] : []),
     ...(scope.estimatedTimeline ? [["Tahmini Süre", scope.estimatedTimeline] as [string, string]] : []),
-    ["Bütçe Aralığı", getBudgetLabel(data.budgetRange, data.locale)],
+    ["Bütçe Aralığı", getBudgetLabel(data.budgetRange, data.locale, data.service)],
     ["Hedef Başlangıç", getTimelineLabel(data.timeline, data.locale)],
   ];
 

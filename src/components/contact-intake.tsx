@@ -191,7 +191,7 @@ function ContactIntakeForm({
   const [method, setMethod] = useState(methodParam);
   const [complexity, setComplexity] = useState<ComplexityId | undefined>(initialComplexity);
   const [delivery, setDelivery] = useState<DeliveryId | undefined>(initialDelivery);
-  const [budgetRange, setBudgetRange] = useState<BudgetOption>("1k_3k");
+  const [budgetRange, setBudgetRange] = useState<BudgetOption>("standard");
   const [timeline, setTimeline] = useState<TimelineOption>("this_month");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
@@ -817,7 +817,10 @@ function ContactIntakeForm({
         {/* Budget Range (Semantic Radio Group) */}
         <fieldset>
           <legend className="text-sm font-medium text-foreground">
-            {isEn ? "Estimated Budget" : "Tahmini Bütçe Aralığı"}
+            {isEn ? "Estimated Budget" : "Tahmini Bütçe Aralığı"}{" "}
+            <span className="text-xs font-normal text-muted-foreground">
+              ({isEn ? "for selected service" : "seçili hizmete göre"})
+            </span>
           </legend>
           <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {BUDGET_OPTIONS.map((option) => {
@@ -842,7 +845,7 @@ function ContactIntakeForm({
                     onChange={() => setBudgetRange(option)}
                     className="sr-only"
                   />
-                  <span>{getBudgetLabel(option, locale)}</span>
+                  <span>{getBudgetLabel(option, locale, service)}</span>
                 </label>
               );
             })}
