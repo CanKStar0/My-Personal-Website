@@ -14,6 +14,7 @@ import {
   Send,
 } from "lucide-react";
 import { toast } from "sonner";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { trackEvent } from "@/lib/analytics";
 import {
   BUDGET_OPTIONS,
@@ -793,24 +794,26 @@ function ContactIntakeForm({
 
           <div>
             <label
+              id={`${formId}-service-label`}
               htmlFor={`${formId}-service`}
               className="block text-sm font-medium text-foreground"
             >
               {isEn ? "Primary Service" : "Hizmet Alanı"}
             </label>
-            <select
+            <CustomSelect
               id={`${formId}-service`}
               name="service"
               value={service}
-              onChange={(e) => handleServiceChange(e.target.value)}
-              className="mt-1.5 w-full min-h-11 rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
-            >
-              {serviceOptions.map((item) => (
-                <option key={item.slug} value={item.slug}>
-                  {isEn ? item.serviceNameEN : item.serviceNameTR}
-                </option>
-              ))}
-            </select>
+              onChange={handleServiceChange}
+              ariaLabelledBy={`${formId}-service-label`}
+              options={serviceOptions.map((item) => ({
+                value: item.slug,
+                label: isEn ? item.serviceNameEN : item.serviceNameTR,
+              }))}
+              className="mt-1.5"
+              buttonClassName="min-h-11 rounded-xl px-3.5 py-2.5 text-sm"
+              menuClassName="text-sm"
+            />
           </div>
         </div>
 

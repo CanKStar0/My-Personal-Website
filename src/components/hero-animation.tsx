@@ -59,13 +59,16 @@ export function HeroAnimation() {
       {/* Noble Red Background Glow */}
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
+        animate={{ opacity: 0.14, scale: 1 }}
         transition={{
           delay: lineDelay + lineSweepDuration - 0.2,
           duration: 1.2,
           ease: "easeOut",
         }}
-        className="absolute -z-10 h-64 w-64 md:h-80 md:w-80 rounded-full bg-brand-red/10 blur-[85px] dark:bg-brand-red/15"
+        style={{
+          background: "radial-gradient(circle, var(--brand-red) 0%, transparent 70%)",
+        }}
+        className="pointer-events-none absolute -z-10 h-72 w-72 md:h-96 md:w-96 rounded-full"
       />
 
       <div className="relative flex flex-col items-center justify-center w-full max-w-5xl mx-auto pt-8">
@@ -80,7 +83,7 @@ export function HeroAnimation() {
           <Link
             href={locale === "en" ? "/en/contact" : "/iletisim"}
             onClick={() => trackEvent("hero_availability_click", { location: "hero" })}
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/5 px-3.5 py-1.5 text-[11px] sm:text-xs font-medium text-emerald-700 dark:text-emerald-400 backdrop-blur-sm transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/10"
+            className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/5 px-3.5 py-1.5 text-[11px] sm:text-xs font-medium text-emerald-700 dark:text-emerald-400 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/10"
           >
             <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
             <span>{t(translations.hero.availability)}</span>

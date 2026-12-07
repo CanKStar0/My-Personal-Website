@@ -15,6 +15,7 @@ export function SiteEffects() {
 
   useEffect(() => {
     if (isDemoRoute) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
     const enable = () => setEnabled(true);
     const idleWindow = window as Window & {
@@ -39,16 +40,19 @@ export function SiteEffects() {
 
   return (
     <SplashCursor
-      DENSITY_DISSIPATION={1.5}
+      SIM_RESOLUTION={96}
+      DYE_RESOLUTION={512}
+      DENSITY_DISSIPATION={1.8}
       PRESSURE={0.2}
-      PRESSURE_ITERATIONS={14}
-      CURL={10}
+      PRESSURE_ITERATIONS={8}
+      CURL={8}
       SPLAT_RADIUS={0.22}
       SPLAT_FORCE={5500}
+      SHADING={false}
       COLOR_UPDATE_SPEED={11}
-      DYE_RESOLUTION={1024}
-      MAX_DEVICE_PIXEL_RATIO={1.5}
-      IDLE_FPS={30}
+      MAX_DEVICE_PIXEL_RATIO={1}
+      IDLE_FPS={20}
+      IDLE_TIMEOUT={4000}
       COLOR="#9e0a2b"
     />
   );

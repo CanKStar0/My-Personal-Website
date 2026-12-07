@@ -13,6 +13,7 @@ import {
   Tag,
   TrendingUp,
 } from "lucide-react";
+import { CustomSelect } from "@/components/ui/custom-select";
 import type { B2BCatalogStats, B2BWunderProduct } from "@/lib/wunder-demo";
 import type {
   B2BDealerAccount,
@@ -450,21 +451,27 @@ export function B2BAdminPanel({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-muted-foreground">
+                <label
+                  id="b2b-new-cat-label"
+                  htmlFor="b2b-new-cat"
+                  className="mb-1 block text-xs font-medium text-muted-foreground"
+                >
                   Filtre Tipi
                 </label>
-                <select
+                <CustomSelect
+                  id="b2b-new-cat"
                   value={newCat}
-                  onChange={(e) =>
-                    setNewCat(e.target.value as B2BWunderProduct["category"])
-                  }
-                  className="min-h-10 w-full rounded-lg border border-input bg-background px-2 text-xs font-medium"
-                >
-                  <option value="yag">Yağ Filtresi</option>
-                  <option value="hava">Hava Filtresi</option>
-                  <option value="kabin">Polen Filtresi</option>
-                  <option value="yakit">Yakıt Filtresi</option>
-                </select>
+                  onChange={setNewCat}
+                  ariaLabelledBy="b2b-new-cat-label"
+                  options={[
+                    { value: "yag", label: "Yağ Filtresi" },
+                    { value: "hava", label: "Hava Filtresi" },
+                    { value: "kabin", label: "Polen Filtresi" },
+                    { value: "yakit", label: "Yakıt Filtresi" },
+                  ]}
+                  buttonClassName="min-h-10 rounded-lg px-2.5 text-xs font-medium"
+                  menuClassName="text-xs"
+                />
               </div>
             </div>
 
@@ -546,19 +553,25 @@ export function B2BAdminPanel({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-muted-foreground">
+                <label
+                  id="b2b-xref-kind-label"
+                  htmlFor="b2b-xref-kind"
+                  className="mb-1 block text-xs font-medium text-muted-foreground"
+                >
                   Referans Tipi
                 </label>
-                <select
+                <CustomSelect
+                  id="b2b-xref-kind"
                   value={xrefKind}
-                  onChange={(e) =>
-                    setXrefKind(e.target.value as "OEM" | "RAKIP")
-                  }
-                  className="min-h-10 w-full rounded-lg border border-input bg-background px-2 text-xs font-medium"
-                >
-                  <option value="RAKIP">Rakip / Muadil</option>
-                  <option value="OEM">OEM Numarası</option>
-                </select>
+                  onChange={setXrefKind}
+                  ariaLabelledBy="b2b-xref-kind-label"
+                  options={[
+                    { value: "RAKIP", label: "Rakip / Muadil" },
+                    { value: "OEM", label: "OEM Numarası" },
+                  ]}
+                  buttonClassName="min-h-10 rounded-lg px-2.5 text-xs font-medium"
+                  menuClassName="text-xs"
+                />
               </div>
             </div>
 
@@ -675,20 +688,22 @@ export function B2BAdminPanel({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <select
+                  <CustomSelect
                     value={ord.status}
-                    onChange={(e) =>
-                      onUpdateOrderStatus(
-                        ord.id,
-                        e.target.value as B2BOrderRecord["status"]
-                      )
+                    onChange={(nextStatus) =>
+                      onUpdateOrderStatus(ord.id, nextStatus)
                     }
-                    className="min-h-9 rounded-lg border border-input bg-background px-2.5 text-xs font-bold text-foreground"
-                  >
-                    <option value="Hazırlanıyor">Hazırlanıyor</option>
-                    <option value="Kargoda">Kargoda</option>
-                    <option value="Teslim Edildi">Teslim Edildi</option>
-                  </select>
+                    ariaLabel={`Sipariş ${ord.id} durumu`}
+                    options={[
+                      { value: "Hazırlanıyor", label: "Hazırlanıyor" },
+                      { value: "Kargoda", label: "Kargoda" },
+                      { value: "Teslim Edildi", label: "Teslim Edildi" },
+                    ]}
+                    className="min-w-[140px]"
+                    buttonClassName="min-h-9 rounded-lg px-2.5 text-xs font-bold"
+                    menuClassName="text-xs"
+                    align="right"
+                  />
                   <button
                     type="button"
                     onClick={() => onViewOrderReceipt(ord)}
