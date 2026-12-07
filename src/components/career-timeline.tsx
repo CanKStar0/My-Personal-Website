@@ -17,8 +17,8 @@ export function CareerTimeline({ locale = "tr" }: CareerTimelineProps) {
       period: isEn ? "2025 — Present" : "2025 — Günümüz",
       title: isEn ? "Independent Software Engineer & Consultant" : "Freelance Full-Stack Developer & Otomasyon Danışmanı",
       organization: isEn ? "Canpolat Kaya Tech & Automation" : "Bağımsız Projeler & Özel Yazılım",
-      badge: isEn ? "Available for Projects" : "Yeni Projelere Açık",
-      badgeType: "active" as const,
+      badge: "",
+      badgeType: "none" as const,
       icon: Code2,
       description: isEn
         ? "Full-time independent engineering partner delivering stealth web scraping pipelines, custom AI automation workflows, scalable APIs, and production Next.js applications."
@@ -107,15 +107,6 @@ export function CareerTimeline({ locale = "tr" }: CareerTimelineProps) {
 
                   <div className="flex items-center gap-2">
                     {/* Badge */}
-                    {item.badgeType === "active" && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                        <span className="relative flex h-2 w-2">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                        </span>
-                        {item.badge}
-                      </span>
-                    )}
                     {item.badgeType === "honor" && (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-600 dark:text-amber-400 border border-amber-500/30 shadow-[0_0_10px_rgba(245,158,11,0.15)]">
                         <Award className="h-3.5 w-3.5 text-amber-500" />

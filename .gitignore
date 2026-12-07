@@ -46,3 +46,6 @@ next-env.d.ts
 .agent/
 .agents/
 .codex/
+
+.vercel
+.env*
