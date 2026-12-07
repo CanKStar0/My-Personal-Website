@@ -2,6 +2,12 @@
 // Only pairs that exist in BOTH src/lib/blog.ts and src/lib/blog-en.ts should be listed here
 // so hreflang alternates and language-switcher links never point to 404 pages.
 export const blogSlugPairs: [string, string][] = [
+  ["e-ticaret-sepet-terk-etme-ve-donusum-artirma-rehberi", "ecommerce-checkout-conversion-and-speed-guide"],
+  ["restoranlar-pazaryeri-komisyonlarini-nasil-azaltir", "how-restaurants-reduce-delivery-marketplace-commissions"],
+  ["kobilerde-zaman-calan-manuel-isler-ve-otomasyon-rehberi", "eliminating-repetitive-manual-tasks-in-smbs-guide"],
+  ["whatsapp-ai-siparis-ve-musteri-otomasyonu-rehberi", "whatsapp-ai-order-and-customer-automation-guide"],
+  ["kurumsal-api-entegrasyonu-erp-odeme-kargo-rehberi", "enterprise-api-integration-erp-payment-shipping-guide"],
+  ["dayanikli-web-scraping-mimarisi-ve-is-kullanim-senaryolari", "resilient-web-scraping-architecture-and-business-use-cases"],
   ["restoranlar-icin-komisyonsuz-online-siparis-ve-pos-mimarisi", "commission-free-online-ordering-and-pos-architecture-for-restaurants"],
   ["e-ticaret-toplu-urun-cekme-ve-katalog-aktarimi-rehberi", "ecommerce-bulk-product-scraping-and-catalog-migration-guide"],
   ["ozel-yazilim-mi-hazir-saas-mi-maliyet-karsilastirmasi", "custom-software-vs-off-the-shelf-saas-cost-guide"],

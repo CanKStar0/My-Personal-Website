@@ -46,6 +46,362 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "e-ticaret-sepet-terk-etme-ve-donusum-artirma-rehberi",
+    title: "E-Ticaret Sitelerinde Sepet Terk Etme Oranını Düşüren 5 Kritik İyileştirme",
+    description: "Reklam bütçenizi artırmadan mevcut ziyaretçilerden daha fazla sipariş almak için sayfa açılış hızı, mobil ödeme deneyimi ve güven unsurları rehberi.",
+    publishedAt: "2026-12-07",
+    modifiedAt: "2026-12-07",
+    category: "E-Ticaret & Büyüme",
+    readingTime: "5 dk",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
+    serviceAnchor: "Yüksek hızlı ve dönüşüm odaklı e-ticaret & web geliştirme hizmetini inceleyin",
+    directAnswer: "E-ticaret sitelerinde reklam maliyetini artırmadan ciroyu yükseltmenin en hızlı yolu; mobil açılış süresini 2 saniyenin altına indirmek, üyeliksiz hızlı sipariş imkânı sunmak, kargo/teslimat şartlarını sepet öncesinde netleştirmek ve ödeme adımındaki gereksiz form alanlarını kaldırmaktır.",
+    keyTakeaways: [
+      "Hız = Ciro: Mobilde 3 saniyeden geç açılan ürün sayfaları, reklama tıklayan müşterilerin önemli bir kısmını daha ürünü görmeden kaybettirir.",
+      "Sürpriz Kargo Maliyeti: Sepet aşamasında aniden çıkan yüksek kargo veya hizmet bedeli sepet terk etmenin bir numaralı sebebidir.",
+      "Üyeliksiz Sipariş: İlk kez alışveriş yapan müşteriyi uzun kayıt formlarıyla yormak yerine tek ekranda adres ve ödeme adımı sunulmalıdır.",
+      "Stok & Teslimat Netliği: 'Bugün kargoda' veya 'Tahmini teslimat' bilgisi satın alma kararını doğrudan hızlandırır."
+    ],
+    sourcesCited: [
+      { name: "Web.dev: Why Speed Matters for E-Commerce", url: "https://web.dev/articles/vitals" }
+    ],
+    sections: [
+      {
+        title: "1. Reklam Verip Satış Alamamanın En Yaygın Nedeni",
+        paragraphs: [
+          "Birçok mağaza sahibi Meta veya Google reklamlarına bütçe ayırıp siteye trafik çekiyor; ancak ziyaretçilerin büyük bölümü sepete bile eklemeden siteden çıkıyor.",
+          "Sorun çoğu zaman üründe veya fiyatta değil, özellikle mobil cihazlarda yavaş açılan görsellerde, karmaşık kategori filtrelerinde ve güvensiz görünen ödeme adımlarındadır."
+        ]
+      },
+      {
+        title: "2. Satışları Doğrudan Etkileyen 5 Pratik İyileştirme",
+        paragraphs: [
+          "Mevcut trafiğinizden daha fazla sipariş çıkarmak için öncelik vermeniz gereken beş temel nokta vardır:"
+        ],
+        items: [
+          "Mobil Açılış Hızı: Ağır eklentilerden arındırılmış, görselleri optimize edilmiş hızlı sayfalar müşteriyi sitede tutar.",
+          "Şeffaf Kargo & Alt Limit Bilgisi: Ücretsiz kargo sınırını ürün ve sepet ekranında net göstermek sürpriz terkleri önler.",
+          "Tek Sayfada Ödeme (One-Page Checkout): Gereksiz TC/fatura/ikinci telefon gibi zorunlu alanları sadeleştirmek dönüşümü artırır.",
+          "Akıllı Arama & Varyant Seçimi: Müşterinin aradığı bedeni veya modeli 2 saniyede bulabilmesi.",
+          "Terk Edilen Sepet Hatırlatması: Ödeme adımında kalan müşteriye nazik bir e-posta veya WhatsApp hatırlatması göndermek."
+        ]
+      },
+      {
+        title: "3. Mevcut Altyapınızı Değiştirmeden Nerelerden Başlanabilir?",
+        paragraphs: [
+          "İlk aşamada hız testi ve ödeme hunisi analizi yapılarak en çok müşteri kaybedilen adım tespit edilir. Çoğu işletmede yalnızca arayüz sadeleştirmesi ve hız optimizasyonu ile reklam dönüşümlerinde belirgin artış sağlanır."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Sitemiz yavaş ama tüm ürünlerimizi sıfırdan taşımak zorunda mıyız?",
+        answer: "Hayır. Mevcut ürün kataloğunuz ve sipariş verileriniz korunarak daha hızlı bir vitrine veya optimize edilmiş bir altyapıya kesintisiz geçiş yapılabilir."
+      },
+      {
+        question: "Bu iyileştirmelerin etkisi ne kadar sürede görülür?",
+        answer: "Hız ve ödeme adımı iyileştirmeleri canlıya alındığı günden itibaren hemen çıkma oranı ve sepet tamamlama verilerinde ölçülmeye başlar."
+      }
+    ]
+  },
+  {
+    slug: "restoranlar-pazaryeri-komisyonlarini-nasil-azaltir",
+    title: "Restoran ve Kafe İşletmeleri Pazaryeri Komisyonlarını Nasıl Azaltabilir?",
+    description: "Yemek platformlarındaki yüksek komisyonlara karşı restoranların kendi web sitesi, QR sadakat puanı ve tekrar sipariş alışkanlığıyla kârlılığını koruma rehberi.",
+    publishedAt: "2026-12-07",
+    modifiedAt: "2026-12-07",
+    category: "İşletme Rehberi",
+    readingTime: "5 dk",
+    serviceHref: "/hizmetler/ozel-yazilim-gelistirme",
+    serviceAnchor: "Restoranınıza özel komisyonsuz sipariş sistemi çözümlerini inceleyin",
+    directAnswer: "Restoranlar yemek pazaryerlerini yalnızca ilk müşteri kazanımı için kullanıp, paketlerin içine koyacakları QR puan kartları ve kendi web sitelerine özel fiyat/puan avantajlarıyla müdavim müşterilerini kendi domainlerine çekerek ödedikleri komisyonu ciddi oranda azaltabilir.",
+    keyTakeaways: [
+      "İlk Sipariş vs Müdavim Müşteri: Aynı mahalleden haftada 2 kez sipariş veren müşteriye her seferinde %30 komisyon ödemek sürdürülebilir değildir.",
+      "Paket İçi QR Stratejisi: Her paket siparişe 'Kendi sitemizden ilk siparişte 200 TL / %15 puan kazan' kartı eklemek dönüşüm sağlar.",
+      "Kendi Müşteri Veriniz: Pazaryerleri müşteri verisini sizinle paylaşmaz; kendi sitenizde ise müşterilerinize özel kampanya ve WhatsApp duyurusu yapabilirsiniz.",
+      "Kurye Bölge Kontrolü: Kendi sitenizde yalnızca kârlı teslimat yarıçapınızı belirleyerek zarar eden uzak siparişleri engelleyebilirsiniz."
+    ],
+    sourcesCited: [
+      { name: "MyRestaurantBoss & Pizzora Canlı Vaka Çalışması", url: "https://canpolatkaya.com/projeler/myrestaurantboss" }
+    ],
+    sections: [
+      {
+        title: "1. Problem: Ciro Var Ama Kasada Kâr Kalmıyor",
+        paragraphs: [
+          "Gün sonunda mutfak tam kapasite çalışıp yüzlerce paket çıkarsa bile, ay sonu yemek platformlarından gelen komisyon ve reklam kesintileri restoran kârının büyük bölümünü eritir.",
+          "Pazaryerlerinden tamamen çıkmak yerine, sizin lezzetinizden memnun kalan müşteriyi bir sonraki siparişinde doğrudan kendi işletmenizin web sitesine yönlendirmek en akılcı çıkış yoludur."
+        ]
+      },
+      {
+        title: "2. Müşteriyi Kendi Sitenize Çeken 4 Adımlı Yöntem",
+        paragraphs: [
+          "Müşterinin telefonundan 30 saniyede sipariş verebildiği bir sistem kurduğunuzda şu dört adım hızla sonuç verir:"
+        ],
+        items: [
+          "Sadakat Puanı Avantajı: Pazaryerinde puan birikmezken, kendi sitenizden verilen her siparişte biriken hediye puan sunmak.",
+          "Paket İçi Davet Kartı: Kutulara eklenen küçük bir QR kod ile müşteriyi doğrudan menü sayfanıza indirmek.",
+          "Şubeye Özel Kampanyalar: Yalnızca kendi sitenizde geçerli ikili menü veya içecek hediyesi tanımlamak.",
+          "Anlık Kasa & Mutfak Bildirimi: Web'den gelen siparişin kasiyerin ekranına sesli uyarıyla anında düşmesini sağlamak."
+        ]
+      },
+      {
+        title: "3. Kendi Sisteminizin Sahibi Olmanın Uzun Vadeli Getirisi",
+        paragraphs: [
+          "Kendi domaininizde çalışan bir sipariş ve sadakat altyapısı kurduğunuzda, her şube açılışında veya yeni menü lansmanında müşteri kitlenize aracısız ve komisyonsuz ulaşabilirsiniz."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Müşteriler pazaryeri uygulaması varken web sitemizden sipariş verir mi?",
+        answer: "Kendi sitenizde puan birikimi, özel ikili menü veya daha avantajlı fiyat sunduğunuzda özellikle müdavim müşterilerin büyük bölümü kısa sürede doğrudan web sitenize geçer."
+      },
+      {
+        question: "Kendi kuryemiz var ama uzak mahallelere sipariş gitmesin istiyoruz, mümkün mü?",
+        answer: "Evet. Harita üzerinden belirlediğiniz kilometre yarıçapı ve minimum sepet tutarı dışındaki adresler otomatik olarak filtrelenir."
+      }
+    ]
+  },
+  {
+    slug: "kobilerde-zaman-calan-manuel-isler-ve-otomasyon-rehberi",
+    title: "KOBİ'lerde Günde 2 Saat Çalan Manuel İşler ve Otomasyonla Geri Kazanma Yolları",
+    description: "Fatura/sipariş verisi girmek, rakip fiyatları tek tek kontrol etmek ve aynı müşteri sorularını yanıtlamak gibi tekrarlayan işleri yazılımla nasıl otomatize edebilirsiniz?",
+    publishedAt: "2026-12-07",
+    modifiedAt: "2026-12-07",
+    category: "İşletme Otomasyonu",
+    readingTime: "5 dk",
+    serviceHref: "/hizmetler/yapay-zeka-otomasyon",
+    serviceAnchor: "İşletmenize özel zaman kazandıran otomasyon çözümlerini inceleyin",
+    directAnswer: "KOBİ'lerde en çok zaman kaybettiren işler; bir yerden kopyalayıp Excel'e veri taşımak, tedarikçi/rakip fiyatlarını elle kontrol etmek, PDF faturaları tek tek girmek ve WhatsApp/form taleplerini manuel yanıtlamaktır. Bu işler küçük ve hedefli otomasyonlarla dakikalar içinde sıfır hatayla yürütülür.",
+    keyTakeaways: [
+      "Kopyala-Yapıştır Tuzakları: Ekibiniz her gün farklı iki program arasında veri taşıyorsa orada mutlaka otomatize edilecek bir fırsat vardır.",
+      "Hatasız İşlem: Manuel veri girişinde yaşanan fiyat, stok veya tarih hataları otomasyonla ortadan kalkar.",
+      "Küçük Başlangıç: Tüm şirketi bir anda değiştirmek yerine yalnızca haftada 10 saat alan tek bir işi otomatize ederek başlamak yeterlidir.",
+      "Ölçülebilir Kazanç: Otomasyon maliyetini genellikle ilk 1-2 ayda kazandırdığı personel saati ve önlediği hatalarla çıkarır."
+    ],
+    sourcesCited: [
+      { name: "İşletmeler İçin AI Otomasyon & Maliyet Rehberi", url: "https://canpolatkaya.com/blog/isletmeler-icin-ai-otomasyon-ve-maliyet-rehberi" }
+    ],
+    sections: [
+      {
+        title: "1. Görünmeyen Maliyet: Tekrarlayan Günlük İşler",
+        paragraphs: [
+          "Bir işletmede her gün 2 saat kopyala-yapıştır, fiyat kontrolü veya talep tasnifi yapılması ayda yaklaşık 45-50 saatlik nitelikli iş gücü kaybı anlamına gelir.",
+          "Bu süreyi yeni müşteri bulmaya veya hizmeti iyileştirmeye ayırmak yerine, ekip her gün aynı mekanik adımları tekrarlamak zorunda kalır."
+        ]
+      },
+      {
+        title: "2. İşletmelerde En Hızlı Kazanç Sağlayan 4 Otomasyon Alanı",
+        paragraphs: [
+          "Sektörden bağımsız olarak pek çok işletmede hemen devreye alınabilen dört temel iyileştirme öne çıkar:"
+        ],
+        items: [
+          "Otomatik Fiyat & Stok Kontrolü: Rakip veya tedarikçi fiyatlarını her sabah sizin yerinize kontrol edip yalnızca değişenleri Telegram/e-posta ile bildiren sistem.",
+          "Fatura & Belge Okuma: E-posta veya WhatsApp ile gelen PDF teklif/faturaları okuyup doğrudan Google Sheets veya muhasebe tablosuna işleyen akış.",
+          "Müşteri Talep Ön Elemesi: Web formundan veya WhatsApp'tan gelen soruları sınıflandırıp ilgili kişiye özetle ileten asistan.",
+          "Otomatik Günlük Raporlar: Gün sonunda toplam satış, bekleyen sipariş ve kritik stok özetini tek mesajda yöneticinin telefonuna gönderen sistem."
+        ]
+      },
+      {
+        title: "3. Mevcut Düzeninizi Bozmadan Kurulum",
+        paragraphs: [
+          "Otomasyon için kullandığınız Excel, Google Sheets, WhatsApp veya e-ticaret panelini terk etmeniz gerekmez. Kurulan sistem sizin mevcut araçlarınıza bağlanarak arka planda sessizce çalışır."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Personelimizin yeni ve karmaşık bir program öğrenmesi gerekir mi?",
+        answer: "Hayır. Otomasyonlar zaten kullandığınız Google Sheets, WhatsApp, Telegram veya mevcut yönetim panelinize veri aktaracak şekilde tasarlanır."
+      },
+      {
+        question: "İlk otomasyon projesi ne kadar sürede teslim edilir?",
+        answer: "Tek bir iş akışını çözen odaklı bir otomasyon genellikle 1-2 hafta içinde test edilip canlı kullanıma alınır."
+      }
+    ]
+  },
+  {
+    slug: "whatsapp-ai-siparis-ve-musteri-otomasyonu-rehberi",
+    title: "WhatsApp İşletme Otomasyonu: Yapay Zekâ ile Sipariş, Randevu ve Ön Eleme Sistemi Kurulumu",
+    description: "E-ticaret, restoran ve hizmet işletmeleri için WhatsApp üzerinden otomatik talep toplama, randevu planlama, sipariş bildirimi ve CRM/Google Sheets senkronizasyonu rehberi.",
+    publishedAt: "2026-12-07",
+    modifiedAt: "2026-12-07",
+    category: "Yapay Zeka",
+    readingTime: "6 dk",
+    serviceHref: "/hizmetler/yapay-zeka-otomasyon",
+    serviceAnchor: "İşletmeniz için özel AI ve WhatsApp otomasyon hizmetini inceleyin",
+    directAnswer: "WhatsApp yapay zekâ otomasyonu; müşterilerden gelen doğal dil mesajlarını yapılandırılmış JSON verisine dönüştürerek stok, fiyat veya randevu uygunluğunu kontrol eden, gerektiğinde ekip üyesine özet aktaran ve tüm kayıtları CRM ya da Google Sheets'e işleyen kontrollü bir mesajlaşma hattıdır.",
+    keyTakeaways: [
+      "Serbest Sohbet Yerine Yapılandırılmış Akış: Müşteriyi sonsuz chatbot menülerine hapsetmeden doğal mesajdan ad, ürün/hizmet, tarih ve lokasyon çıkarılır.",
+      "Sipariş & Randevu Bildirimleri: Müşteri mesaj atmadan önce de web sipariş onayı, kurye çıkışı veya servis durumu otomatik WhatsApp bildirimi olarak gönderilebilir.",
+      "İnsan Devri (Handoff): Karmaşık pazarlık veya özel şikâyet algılandığında bot susar ve konuşma özetini doğrudan yetkili personele aktarır.",
+      "Resmi & Hibrit Mimari: İşletmenin hacmine ve uyumluluk ihtiyacına göre Meta WhatsApp Cloud API veya kontrollü oturum/daemon altyapısı seçilir."
+    ],
+    sourcesCited: [
+      { name: "WhatsApp Business Platform Cloud API", url: "https://developers.facebook.com/docs/whatsapp/cloud-api" },
+      { name: "MyRestaurantBoss WhatsApp Dispatch Architecture", url: "https://canpolatkaya.com/projeler/myrestaurantboss" }
+    ],
+    sections: [
+      {
+        title: "1. İşletmeler WhatsApp'ta Neden Müşteri Kaybediyor?",
+        paragraphs: [
+          "Türkiye'de ve Avrupa'da birçok işletmeye ilk müşteri teması e-posta değil WhatsApp üzerinden gelir. Ancak mesajlara akşam geç saatte veya yoğunlukta 3 saat sonra dönüldüğünde müşteri çoktan rakibe yazmış olur.",
+          "Klasik '1'e basın, 2'ye basın' menü botları ise kullanıcıyı sıkar. Modern LLM destekli bir otomasyon, müşterinin 'Yarın saat 14:00 için iki kişilik randevu alabilir miyim?' cümlesini doğrudan anlayıp takvim uygunluğunu kontrol edebilir."
+        ]
+      },
+      {
+        title: "2. Üretim Ortamında Çalışan 3 Temel WhatsApp Otomasyon Modeli",
+        paragraphs: [
+          "Gerçek müşteri projelerinde en hızlı geri dönüş sağlayan üç WhatsApp entegrasyon senaryosu şunlardır:"
+        ],
+        items: [
+          "Otomatik Sipariş & Durum Bildirimi: Web sitesinden (örneğin e-ticaret veya restoran vitrininden) düşen siparişlerde müşteriye anında onay ve kargo/kurye bildirimi göndermek.",
+          "Yapay Zekâ Ön Eleme & Teklif Toplama: Gelen mesajdan bütçe, ürün kodu veya hizmet türünü çıkarıp Google Sheets / CRM'e temiz satır olarak kaydetmek.",
+          "Takvim & Randevu Senkronizasyonu: Müsait saatleri veritabanından okuyup müşteriye 2-3 alternatif sunmak ve onaylanan randevuyu takvime işlemek."
+        ],
+        callout: {
+          type: "tip",
+          title: "Halüsinasyon Önlemi",
+          text: "Fiyat ve stok bilgisi asla LLM'in hafızasından verilmemelidir; yapay zekâ yalnızca müşterinin niyetini anlar, gerçek fiyat ve stok her zaman veritabanı/API sorgusundan okunur."
+        }
+      },
+      {
+        title: "3. Maliyet ve Devreye Alma Süresi",
+        paragraphs: [
+          "Tek bir iş akışına (örneğin sipariş bildirimi veya lead ön eleme) odaklanan bir WhatsApp otomasyonu genellikle 1-2 haftada canlıya alınır. Mesaj hacmine göre aylık AI maliyeti küçük modellerle birkaç dolar seviyesinde tutulur."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Bot müşteriye yanlış fiyat veya olmayan bir stok söyleyebilir mi?",
+        answer: "Hayır. Doğru mimaride fiyat, stok ve randevu saatleri doğrudan sizin veritabanınızdan veya API'nizden okunur; yapay zekâ sadece mesajı anlama ve yanıtı düzgün cümleye dökme görevini üstlenir."
+      },
+      {
+        question: "İstediğimiz zaman araya girip müşteriye kendimiz yazabilir miyiz?",
+        answer: "Evet. İnsan devralma (human takeover) kuralı sayesinde personel sohbete yazdığı anda bot o konuşma için otomatik olarak duraklatılır."
+      }
+    ]
+  },
+  {
+    slug: "kurumsal-api-entegrasyonu-erp-odeme-kargo-rehberi",
+    title: "Özel REST API Geliştirme ve Sistem Entegrasyonu: ERP, Ödeme ve Kargo Bağlantıları",
+    description: "Birbiriyle konuşmayan muhasebe, ERP, İyzico/PayTR ödeme sistemleri ve kargo firmalarını tek bir güvenli FastAPI/Node.js katmanıyla birbirine bağlama rehberi.",
+    publishedAt: "2026-12-07",
+    modifiedAt: "2026-12-07",
+    category: "API Geliştirme",
+    readingTime: "6 dk",
+    serviceHref: "/hizmetler/api-gelistirme",
+    serviceAnchor: "API geliştirme ve sistem entegrasyonu hizmetini inceleyin",
+    directAnswer: "Sistem entegrasyonu ve özel REST API geliştirme; ödeme sağlayıcıları (PayTR, İyzico, Stripe), ERP/muhasebe yazılımları, kargo API'leri ve web/mobil arayüzler arasında idempotent, şeması doğrulanmış ve hata toleranslı bir veri köprüsü kurmaktır.",
+    keyTakeaways: [
+      "Idempotency (Tekrar Koruması): Ödeme ve fatura webhook'larında aynı isteğin iki kez işlenmesini önleyen benzersiz işlem anahtarları zorunludur.",
+      "Kuyruk & Yeniden Deneme: Harici bir ERP veya kargo API'si yavaşladığında kullanıcıyı bekletmek yerine Redis/BullMQ kuyruğunda güvenli retry uygulanır.",
+      "Sözleşme Doğrulama: Gelen ve giden tüm JSON yükleri Zod veya Pydantic ile doğrulanarak sessiz veri bozulmaları engellenir.",
+      "İzlenebilirlik: Her entegrasyon adımı yapılandırılmış log ve hata alarmıyla takip edilir."
+    ],
+    sourcesCited: [
+      { name: "FastAPI Production Architecture", url: "https://fastapi.tiangolo.com/" },
+      { name: "Zod Schema Validation", url: "https://zod.dev/" }
+    ],
+    sections: [
+      {
+        title: "1. Dağınık Araçlar Ne Zaman Operasyonel Darboğaza Dönüşür?",
+        paragraphs: [
+          "İşletmeler büyüdükçe web sitesi ayrı, ödeme sistemi ayrı, kargo paneli ayrı ve stok/muhasebe yazılımı ayrı çalışmaya başlar. Personel günün önemli bir kısmını bir panelden CSV indirip diğerine yüklemekle geçirir.",
+          "Özel bir entegrasyon API'si bu manuel taşımayı tamamen ortadan kaldırır: sipariş ödendiği anda stok düşer, fatura taslağı oluşur ve kargo barkodu otomatik üretilir."
+        ]
+      },
+      {
+        title: "2. Üretim Kalitesinde Bir Entegrasyon API'sinin 4 Kuralı",
+        paragraphs: [
+          "İki API'yi birbirine bağlamak yalnızca bir `fetch` isteği yazmak değildir. Gerçek trafikte sistemin çökmemesi için dört temel kural uygulanmalıdır:"
+        ],
+        items: [
+          "İmzalı Webhook & Idempotency: PayTR, İyzico veya Stripe callback'lerinde HMAC imza doğrulaması ve aynı siparişin iki kez onaylanmasını engelleyen işlem kilidi.",
+          "Zaman Aşımı & Devre Kesici: Yavaşlayan üçüncü parti servislerin tüm uygulamanızı kilitlememesi için kesin timeout sınırları.",
+          "Şifreli Kimlik Saklama: API anahtarları ve müşteri mağaza şifrelerinin veritabanında şifrelenerek saklanması.",
+          "Açık Dokümantasyon (OpenAPI / Swagger): Projenin sizden sonraki ekipler tarafından da kolayca devralınabilmesi."
+        ]
+      },
+      {
+        title: "3. Mevcut Altyapınızı Sıfırlamadan Entegrasyon",
+        paragraphs: [
+          "Çalışan web sitenizi veya ERP'nizi çöpe atmanıza gerek yoktur. Mevcut sistemlerinizin arasına yerleşen hafif bir Node.js veya Python/FastAPI ara katmanı ile tüm akışlar kesintisiz biçimde birbirine bağlanabilir."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Eski bir muhasebe veya masaüstü ERP yazılımına API bağlanabilir mi?",
+        answer: "Eğer yazılımın REST/SOAP API'si veya kontrollü veritabanı/dosya dışa aktarım desteği varsa ara entegrasyon servisi ile modern web ve e-ticaret sistemlerinize bağlanabilir."
+      },
+      {
+        question: "Ödeme veya kargo servisi geçici olarak çökerse sipariş kaybolur mu?",
+        answer: "Hayır. Kuyruk (Redis/BullMQ) ve işlem günlüğü mimarisi sayesinde bekleyen görevler servis geri geldiğinde otomatik olarak yeniden denenir."
+      }
+    ]
+  },
+  {
+    slug: "dayanikli-web-scraping-mimarisi-ve-is-kullanim-senaryolari",
+    title: "Dayanıklı Web Scraping Mimarisi: İşletmeler İçin Yasal, Ölçeklenebilir Veri Toplama Rehberi",
+    description: "Dinamik JavaScript sitelerinden, pazaryerlerinden ve sektörel dizinlerden kesintisiz veri çekme; Playwright havuzu, şema doğrulama ve iş kullanım senaryoları.",
+    publishedAt: "2026-12-07",
+    modifiedAt: "2026-12-07",
+    category: "Web Scraping",
+    readingTime: "6 dk",
+    serviceHref: "/hizmetler/web-scraping",
+    serviceAnchor: "Profesyonel web scraping ve veri toplama hizmetini inceleyin",
+    directAnswer: "Dayanıklı web scraping mimarisi; hedef sitenin yapısına göre hafif HTTP istemcileri veya Playwright tarayıcı havuzu kullanan, hız sınırlamalarına ve yasal/etik kurallara uyan, çekilen veriyi Pydantic/Zod şemasıyla doğrulayıp temiz JSON, CSV veya veritabanına aktaran otomatik veri boru hattıdır.",
+    keyTakeaways: [
+      "Her İşe Tarayıcı Açılmaz: JSON API veya statik HTML dönen kaynaklarda hafif HTTP istemcileri 10 kat daha hızlı ve düşük maliyetlidir.",
+      "Şema Doğrulama Şarttır: Hedef sitede bir CSS sınıfı değiştiğinde veritabanına boş veya bozuk kayıt yazılmasını şema kontrolü önler.",
+      "Tekilleştirme & İndeksleme: Aynı kaydın defalarca yazılmaması için içerik hash'i ve benzersiz kaynak anahtarları kullanılır.",
+      "İş Değeri: Rakip fiyat analizi, emlak/ilan takibi, sektörel haber istihbaratı ve B2B potansiyel müşteri dizinleri en yüksek getiriyi sağlar."
+    ],
+    sourcesCited: [
+      { name: "Playwright Documentation", url: "https://playwright.dev/docs/intro" },
+      { name: "Haber Portalı TR (150+ Kaynak DaaS Vaka Çalışması)", url: "https://canpolatkaya.com/projeler/haber-portali" }
+    ],
+    sections: [
+      {
+        title: "1. Basit Scriptler Neden 3 Gün Sonra Bozulur?",
+        paragraphs: [
+          "Pek çok kişi tek dosyalık bir Python scripti yazıp veri çekmeyi dener; ancak bir hafta sonra hedef site sayfa yapısını değiştirir, hız sınırı uygular veya script sessizce hatalı veri toplamaya başlar.",
+          "Üretim ortamında çalışan bir veri toplama sistemi; izole ayrıştırıcılar, yeniden deneme (retry) kuyrukları ve hata alarmı olmadan sürdürülemez."
+        ]
+      },
+      {
+        title: "2. Hangi Teknoloji Nerede Kullanılır?",
+        paragraphs: [
+          "Maliyet ve hız dengesini korumak için projeye göre doğru katman seçilmelidir:"
+        ],
+        items: [
+          "Statik HTML & Gizli JSON Uçları: Tarayıcı motoru açmadan doğrudan HTTP/TLS istemcisiyle milisaniyeler içinde veri çekme.",
+          "Dinamik SPA & JavaScript Siteleri: Sonsuz kaydırma (infinite scroll) veya dinamik render gerektiren sayfalarda kontrollü Playwright tarayıcı havuzu.",
+          "Veri Temizleme & LLM Zenginleştirme: Çekilen ham metinleri kategorize etme, özetleme veya standart formatlara dönüştürme.",
+          "Teslimat Katmanı: PostgreSQL/MongoDB veritabanı, Google Sheets, webhook veya size özel REST API."
+        ]
+      },
+      {
+        title: "3. Gerçek Ölçek Örneği: 150+ Kaynaktan Kesintisiz Akış",
+        paragraphs: [
+          "Geliştirdiğim Haber Portalı TR (DaaS) ve Fethiyespor otonom spor veri motoru projelerinde olduğu gibi; birden fazla kaynaktan gelen veriler kendi kendini iyileştiren (self-healing) worker'lar üzerinden temizlenip saniyeler içinde son kullanıcıya veya harici API'lere sunulabilir."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Toplanan verileri kendi sitemizde veya Excel/Google Sheets'te kullanabilir miyiz?",
+        answer: "Evet. Çekilen veriler ihtiyacınıza göre doğrudan Google Sheets tablosuna, CSV/Excel çıktısına, PostgreSQL/MongoDB veritabanına veya özel API endpoint'ine aktarılır."
+      },
+      {
+        question: "Hangi sıklıkla veri güncellemesi yapılabilir?",
+        answer: "Hedef kaynağın yapısına ve projenin ihtiyacına göre 15 dakikada bir, saatlik veya günlük otomatik zamanlanmış görevler kurulabilir."
+      }
+    ]
+  },
+  {
     slug: "restoranlar-icin-komisyonsuz-online-siparis-ve-pos-mimarisi",
     title: "Restoranlar İçin Komisyonsuz Online Sipariş ve Masaüstü POS (Kasa) Mimarisi",
     description: "Pazaryeri komisyonlarından kurtulmak isteyen restoran ve zincir şubeler için kendi domaininde çalışan multi-tenant sipariş sitesi, teslimat yarıçapı ve Tauri POS kasa entegrasyonu rehberi.",

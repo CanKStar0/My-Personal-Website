@@ -2,6 +2,362 @@ import type { BlogPost } from "@/lib/blog";
 
 export const blogPostsEn: BlogPost[] = [
   {
+    slug: "ecommerce-checkout-conversion-and-speed-guide",
+    title: "5 Fixes That Reduce E-Commerce Cart Abandonment Without Spending More on Ads",
+    description: "How online store owners convert more existing traffic into paid orders through mobile speed, transparent shipping rules, guest checkout, and distraction-free payment flows.",
+    publishedAt: "2026-12-07",
+    modifiedAt: "2026-12-07",
+    category: "E-Commerce & Growth",
+    readingTime: "5 min",
+    serviceHref: "/en/services/nextjs-development",
+    serviceAnchor: "Explore fast, conversion-focused e-commerce and web development",
+    directAnswer: "The fastest way to grow e-commerce revenue without raising ad spend is cutting mobile page load below 2 seconds, enabling guest checkout, showing shipping costs before the cart page, and removing unnecessary form fields at payment.",
+    keyTakeaways: [
+      "Speed Drives Orders: Product pages taking over 3 seconds on mobile lose ad clicks before shoppers even see the product.",
+      "No Surprise Shipping Fees: Unexpected delivery charges revealed only at the final step are the #1 cause of cart abandonment.",
+      "Guest Checkout First: Forcing first-time buyers through account registration kills conversion; keep address and payment on one clean screen.",
+      "Clear Stock & Delivery Dates: Visible dispatch windows build immediate buyer confidence."
+    ],
+    sourcesCited: [
+      { name: "Web.dev: Why Speed Matters for E-Commerce", url: "https://web.dev/articles/vitals" }
+    ],
+    sections: [
+      {
+        title: "1. Why Paid Ad Clicks Don't Turn Into Orders",
+        paragraphs: [
+          "Many store owners invest heavily in Meta and Google Ads, generate steady traffic, and still watch most visitors leave before reaching checkout.",
+          "In most cases, the product and pricing are fine—the drop-off comes from slow mobile pages, clunky category filters, and multi-step checkout friction."
+        ]
+      },
+      {
+        title: "2. Five High-Impact Storefront Improvements",
+        paragraphs: [
+          "Prioritize these five changes to convert more of the traffic you already pay for:"
+        ],
+        items: [
+          "Fast Mobile Load Times: Lean product pages with optimized images keep ad-clickers engaged.",
+          "Upfront Shipping & Free-Delivery Thresholds: Showing delivery fees clearly on product and cart views prevents last-second drop-offs.",
+          "Streamlined Single-Screen Checkout: Removing non-essential fields speeds up mobile completion.",
+          "Instant Search & Variant Selection: Letting shoppers find their exact size or model in two seconds.",
+          "Automated Cart Recovery: Following up gently via email or WhatsApp when shoppers stall at payment."
+        ]
+      },
+      {
+        title: "3. Improving Results Without Rebuilding Everything",
+        paragraphs: [
+          "You don't always need a full replatform on day one. Auditing load speed and checkout drop-off points first often unlocks immediate conversion gains while keeping your existing catalog intact."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "If our current store is slow, do we lose our product catalog during an upgrade?",
+        answer: "No. Existing products, variants, and customer orders can be migrated cleanly into a faster storefront without losing catalog data."
+      },
+      {
+        question: "How quickly do speed and checkout fixes show results?",
+        answer: "Improvements in bounce rate and checkout completion are measurable immediately once the updated storefront goes live."
+      }
+    ]
+  },
+  {
+    slug: "how-restaurants-reduce-delivery-marketplace-commissions",
+    title: "How Restaurants and Cafes Cut Food Delivery Marketplace Commissions",
+    description: "How local restaurants use third-party apps only for discovery while converting repeat diners to their own branded ordering website and loyalty program.",
+    publishedAt: "2026-12-07",
+    modifiedAt: "2026-12-07",
+    category: "Business Guide",
+    readingTime: "5 min",
+    serviceHref: "/en/services/custom-software-development",
+    serviceAnchor: "Explore custom commission-free ordering solutions for restaurants",
+    directAnswer: "Restaurants cut marketplace fees by treating delivery apps as a discovery channel and converting repeat neighborhood customers to their own branded ordering site via package QR cards, member loyalty points, and direct specials.",
+    keyTakeaways: [
+      "Discovery vs. Repeat Orders: Paying 25–35% commission every week on loyal regulars destroys restaurant margins.",
+      "In-Box QR Cards: Slipping a small QR card ('Earn loyalty points on your next direct order') inside delivery bags converts repeat diners.",
+      "Own Your Customer List: Marketplaces keep guest data; your own storefront lets you run direct loyalty perks and seasonal promos.",
+      "Delivery Zone Control: Enforce profitable delivery radii and minimum order rules on your own site."
+    ],
+    sourcesCited: [
+      { name: "MyRestaurantBoss & Pizzora Live Case Study", url: "https://canpolatkaya.com/en/projects/myrestaurantboss" }
+    ],
+    sections: [
+      {
+        title: "1. Busy Kitchens, Thin Margins",
+        paragraphs: [
+          "Even when a restaurant runs at full capacity all evening, monthly marketplace commissions and sponsored listing fees often consume most of the net profit.",
+          "You don't have to leave delivery apps overnight—instead, convert customers who already love your food to order directly from your own website next time."
+        ]
+      },
+      {
+        title: "2. Four Practical Steps to Shift Repeat Orders Direct",
+        paragraphs: [
+          "Once you have a fast, mobile-friendly ordering site, four simple habits drive steady direct orders:"
+        ],
+        items: [
+          "Loyalty Points on Direct Orders: Reward guests with redeemable points every time they order on your website.",
+          "Bag Insert QR Codes: A simple printed card directing diners straight to your menu.",
+          "Website-Only Combos: Exclusive bundles or free drinks available only on direct orders.",
+          "Instant Kitchen & Register Alerts: Routing web orders straight to the cashier's POS screen so nothing is missed."
+        ]
+      },
+      {
+        title: "3. Long-Term Value of Owning Your Channel",
+        paragraphs: [
+          "Owning your ordering site and customer loyalty base means every new branch or menu launch reaches your regulars with zero per-order commission."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Will regulars actually switch from delivery apps to our website?",
+        answer: "When your site loads fast on mobile and offers clear loyalty points or exclusive bundles, repeat local customers consistently shift to direct ordering."
+      },
+      {
+        question: "Can we restrict deliveries to our own courier radius?",
+        answer: "Yes. Map-based radius checks and branch minimum-order rules automatically filter out unprofitable distant addresses."
+      }
+    ]
+  },
+  {
+    slug: "eliminating-repetitive-manual-tasks-in-smbs-guide",
+    title: "4 Repetitive Manual Tasks Costing SMBs 2 Hours a Day (And How to Automate Them)",
+    description: "Practical ways growing businesses automate invoice/PDF data entry, competitor price checks, daily reporting, and WhatsApp lead triage without changing their daily tools.",
+    publishedAt: "2026-12-07",
+    modifiedAt: "2026-12-07",
+    category: "Business Automation",
+    readingTime: "5 min",
+    serviceHref: "/en/services/ai-automation",
+    serviceAnchor: "Explore time-saving business automation solutions",
+    directAnswer: "The biggest daily time drains in SMBs are copying data into spreadsheets, checking supplier or competitor prices manually, typing PDF invoices into accounting sheets, and answering the same WhatsApp questions—all of which can be automated around your existing tools.",
+    keyTakeaways: [
+      "Spot the Copy-Paste Loops: Whenever staff move data manually between two tools every day, that workflow is ready for automation.",
+      "Eliminate Human Errors: Automated extraction prevents typos in prices, SKUs, and customer phone numbers.",
+      "Start with One Bottleneck: Automate the single task costing 10+ hours a week rather than overhauling the entire company at once.",
+      "Fast Payback: Focused automations typically pay for themselves in saved staff hours within the first 1–2 months."
+    ],
+    sourcesCited: [
+      { name: "AI Automation & ROI Guide for Businesses", url: "https://canpolatkaya.com/en/blog/ai-automation-and-roi-guide-for-businesses" }
+    ],
+    sections: [
+      {
+        title: "1. The Hidden Cost of Daily Busywork",
+        paragraphs: [
+          "Spending just two hours a day on manual price checks, spreadsheet updates, and message triage costs a team roughly 45–50 hours every month.",
+          "Instead of focusing on sales and customer service, skilled staff get stuck repeating mechanical steps."
+        ]
+      },
+      {
+        title: "2. Four Quick-Win Automations for Any Business",
+        paragraphs: [
+          "Across e-commerce, hospitality, and service companies, four practical automations deliver the fastest relief:"
+        ],
+        items: [
+          "Automated Price & Stock Alerts: Checking competitor or supplier prices automatically and messaging you only when key changes happen.",
+          "Invoice & PDF Extraction: Reading incoming PDF quotes or invoices and logging clean rows straight into Google Sheets or your ERP.",
+          "WhatsApp & Form Lead Triage: Capturing customer requirements and routing structured summaries to the right person.",
+          "Daily Executive Summaries: Sending end-of-day sales, pending orders, and low-stock alerts in one concise message."
+        ]
+      },
+      {
+        title: "3. Works With the Tools You Already Use",
+        paragraphs: [
+          "You don't need to abandon Google Sheets, Excel, WhatsApp, or your current store admin. Automations plug into your existing workflow quietly in the background."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Will our staff need to learn complex new software?",
+        answer: "No. Outputs are delivered straight into the tools your team already uses every day—like Google Sheets, email, Telegram, or WhatsApp."
+      },
+      {
+        question: "How long does it take to launch a first automation?",
+        answer: "A focused single-workflow automation typically goes live within 1–2 weeks."
+      }
+    ]
+  },
+  {
+    slug: "whatsapp-ai-order-and-customer-automation-guide",
+    title: "WhatsApp Business Automation: AI Order, Booking & Lead Qualification Workflows",
+    description: "How e-commerce stores, restaurants, and service businesses automate WhatsApp lead triage, appointment booking, order notifications, and CRM/Google Sheets sync.",
+    publishedAt: "2026-12-07",
+    modifiedAt: "2026-12-07",
+    category: "AI Automation",
+    readingTime: "6 min",
+    serviceHref: "/en/services/ai-automation",
+    serviceAnchor: "Explore custom AI and WhatsApp automation services",
+    directAnswer: "WhatsApp AI automation converts incoming natural-language customer messages into structured JSON, checks real-time database availability or order status, syncs qualified leads into Google Sheets or your CRM, and hands off edge cases to human staff with a concise summary.",
+    keyTakeaways: [
+      "Structured Intent Over Rigid Menus: Extract customer name, product/service, date, and location from natural sentences without frustrating 'press 1, press 2' trees.",
+      "Proactive Order Alerts: Automatically dispatch order confirmation and delivery updates from your web storefront straight to WhatsApp.",
+      "Clean Human Handoff: Whenever negotiation or an edge-case issue is detected, the bot pauses and routes the conversation summary to your team.",
+      "Right-Sized Architecture: Choose between Meta WhatsApp Cloud API or controlled session daemons depending on volume and compliance needs."
+    ],
+    sourcesCited: [
+      { name: "WhatsApp Business Platform Cloud API", url: "https://developers.facebook.com/docs/whatsapp/cloud-api" },
+      { name: "MyRestaurantBoss WhatsApp Dispatch Architecture", url: "https://canpolatkaya.com/en/projects/myrestaurantboss" }
+    ],
+    sections: [
+      {
+        title: "1. Why Businesses Lose Leads on WhatsApp",
+        paragraphs: [
+          "For many local and B2B service businesses, the first customer inquiry arrives on WhatsApp rather than email. Replying three hours later during peak operations often means the customer has already booked a competitor.",
+          "Rigid menu chatbots frustrate buyers, whereas an LLM-backed intake workflow can parse 'Can I book two spots tomorrow at 2 PM?' and check live calendar slots immediately."
+        ]
+      },
+      {
+        title: "2. Three High-ROI WhatsApp Automation Patterns",
+        paragraphs: [
+          "Across client deployments, three practical patterns consistently deliver the fastest payback:"
+        ],
+        items: [
+          "Order & Dispatch Notifications: Sending instant confirmation and courier/shipping updates when orders arrive from your storefront.",
+          "AI Lead Triage & CRM Sync: Extracting budget, product SKU, or service scope from messages and logging clean rows into Google Sheets or HubSpot.",
+          "Appointment Scheduling: Reading available slots from your database, offering 2–3 clear times, and confirming bookings automatically."
+        ],
+        callout: {
+          type: "tip",
+          title: "Zero-Hallucination Guardrail",
+          text: "Prices, stock counts, and open time slots must never come from LLM memory—the model parses intent while verified database/API queries supply the facts."
+        }
+      },
+      {
+        title: "3. Rollout Timeline & Ongoing Cost",
+        paragraphs: [
+          "A focused single-workflow WhatsApp automation typically ships in 1–2 weeks. Using fast classification models keeps monthly AI token costs to just a few dollars for most SMBs."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Can the AI quote an incorrect price or out-of-stock item?",
+        answer: "No. In a properly engineered pipeline, all pricing, stock, and slot checks are queried deterministically from your database or API; the AI only handles language parsing and formatting."
+      },
+      {
+        question: "Can our team jump into a conversation manually at any time?",
+        answer: "Yes. Human-takeover rules automatically pause the bot for that thread the moment a staff member sends a manual reply."
+      }
+    ]
+  },
+  {
+    slug: "enterprise-api-integration-erp-payment-shipping-guide",
+    title: "Custom REST API Development & System Integration: ERP, Payment & Shipping Pipelines",
+    description: "How to connect disconnected accounting, ERP, Stripe/PayTR/Iyzico payment gateways, and shipping providers through a resilient FastAPI or Node.js integration layer.",
+    publishedAt: "2026-12-07",
+    modifiedAt: "2026-12-07",
+    category: "API Development",
+    readingTime: "6 min",
+    serviceHref: "/en/services/api-development",
+    serviceAnchor: "Explore custom REST API and system integration services",
+    directAnswer: "Custom REST API development and system integration builds an idempotent, schema-validated bridge between payment gateways (Stripe, PayTR, Iyzico), ERP/accounting software, shipping carriers, and your web or mobile apps so data flows automatically without manual CSV exports.",
+    keyTakeaways: [
+      "Idempotency Keys: Prevent duplicate charges, double invoices, or repeated order creation on webhook retries.",
+      "Queues & Retry Workers: Offload slow external ERP or carrier calls to Redis/BullMQ queues instead of blocking user checkouts.",
+      "Strict DTO Validation: Validate every incoming and outgoing JSON payload with Zod or Pydantic to catch breaking vendor changes early.",
+      "Full Observability: Track every sync step with structured logs and instant failure alerts."
+    ],
+    sourcesCited: [
+      { name: "FastAPI Production Architecture", url: "https://fastapi.tiangolo.com/" },
+      { name: "Zod Schema Validation", url: "https://zod.dev/" }
+    ],
+    sections: [
+      {
+        title: "1. When Disconnected Tools Become an Operational Bottleneck",
+        paragraphs: [
+          "As companies grow, they end up with separate tools for web checkout, payments, shipping labels, and ERP inventory. Staff spend hours every day exporting CSVs from one dashboard and uploading them into another.",
+          "A dedicated integration API eliminates manual handoffs: the moment an order clears payment, inventory updates, invoice drafts generate, and shipping labels are requested automatically."
+        ]
+      },
+      {
+        title: "2. Four Engineering Rules for Production Integrations",
+        paragraphs: [
+          "Connecting two systems reliably takes more than a basic HTTP call. Production bridges enforce four safeguards:"
+        ],
+        items: [
+          "Signed Webhooks & Idempotency: Verifying HMAC signatures on Stripe/PayTR/Iyzico callbacks with atomic locks to prevent duplicate processing.",
+          "Timeouts & Circuit Breakers: Strict request timeouts so a slow third-party API never freezes your storefront.",
+          "Encrypted Credential Storage: Storing per-tenant API keys and secrets encrypted at rest.",
+          "Clean OpenAPI Contracts: Documented endpoints so internal teams can extend or maintain the integration easily."
+        ]
+      },
+      {
+        title: "3. Integrating Without Rewriting Your Existing Stack",
+        paragraphs: [
+          "You don't need to replace your working storefront or ERP. A lightweight Node.js or Python/FastAPI middleware layer sits cleanly between existing systems and bridges them reliably."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Can you integrate legacy desktop ERP or accounting software?",
+        answer: "As long as the software exposes a REST/SOAP API or supports controlled database/file exchange, an integration adapter can connect it to your modern web stack."
+      },
+      {
+        question: "What happens if a shipping or payment API has a temporary outage?",
+        answer: "Background queues (Redis/BullMQ) and audit logs hold pending jobs and automatically retry once the upstream provider recovers, preventing lost orders."
+      }
+    ]
+  },
+  {
+    slug: "resilient-web-scraping-architecture-and-business-use-cases",
+    title: "Resilient Web Scraping Architecture: Scalable Data Pipelines & Business Use Cases",
+    description: "How to extract reliable structured data from dynamic JavaScript sites, marketplaces, and directories using Playwright pools, schema validation, and clean delivery pipelines.",
+    publishedAt: "2026-12-07",
+    modifiedAt: "2026-12-07",
+    category: "Web Scraping",
+    readingTime: "6 min",
+    serviceHref: "/en/services/web-scraping",
+    serviceAnchor: "Explore professional web scraping and data pipeline services",
+    directAnswer: "A resilient web scraping architecture selects lightweight HTTP clients or Playwright browser pools based on the target site, respects rate limits, validates every extracted record with Pydantic/Zod schemas, and delivers deduplicated data straight to your database, Google Sheets, or REST API.",
+    keyTakeaways: [
+      "Don't Launch Browsers Unnecessarily: Lightweight HTTP clients run 10x faster and cheaper on static HTML or JSON endpoints.",
+      "Schema Validation Prevents Silent Corruption: Whenever a target layout changes, strict schema checks block bad writes and trigger alerts.",
+      "Deduplication & Hashing: Content hashes and unique source keys prevent duplicate rows across recurring runs.",
+      "High-ROI Use Cases: Competitor price monitoring, real-estate/listing tracking, industry news intelligence, and B2B directory aggregation."
+    ],
+    sourcesCited: [
+      { name: "Playwright Documentation", url: "https://playwright.dev/docs/intro" },
+      { name: "Haber Portali TR (150+ Source DaaS Case Study)", url: "https://canpolatkaya.com/en/projects/haber-portali" }
+    ],
+    sections: [
+      {
+        title: "1. Why Quick One-Off Scripts Break Within Days",
+        paragraphs: [
+          "Many teams start with a single ad-hoc script, only to watch it fail a week later when a site updates a CSS class, throttles requests, or silently outputs empty fields.",
+          "Production scraping requires isolated domain parsers, retry queues, schema validation, and failure alerts."
+        ]
+      },
+      {
+        title: "2. Choosing the Right Extraction Layer",
+        paragraphs: [
+          "Matching the tool to the target keeps infrastructure lean and reliable:"
+        ],
+        items: [
+          "Static HTML & JSON Endpoints: Fast HTTP/TLS clients extracting structured payloads in milliseconds without browser overhead.",
+          "Dynamic SPAs & Infinite Scroll: Managed Playwright browser pools for client-rendered interfaces.",
+          "Enrichment & Normalization: Cleaning HTML, standardizing currencies/units, and optional LLM categorization.",
+          "Flexible Delivery: PostgreSQL/MongoDB sync, Google Sheets, webhooks, or custom REST APIs."
+        ]
+      },
+      {
+        title: "3. Real-World Scale: 150+ Concurrent Sources",
+        paragraphs: [
+          "As demonstrated in Haber Portali TR (DaaS) and the Fethiyespor autonomous sports data engine, self-healing multi-worker pipelines can continuously ingest, deduplicate, and serve thousands of records with minimal storage overhead."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Can extracted data be delivered straight into Google Sheets or our database?",
+        answer: "Yes. Pipelines can output to Google Sheets, CSV/Excel, PostgreSQL, MongoDB, or your own REST API endpoint."
+      },
+      {
+        question: "How frequently can data be refreshed?",
+        answer: "Depending on the target source and requirements, scheduled workers can refresh data every 15 minutes, hourly, or daily."
+      }
+    ]
+  },
+  {
     slug: "commission-free-online-ordering-and-pos-architecture-for-restaurants",
     title: "Commission-Free Online Ordering and Desktop POS Architecture for Restaurants",
     description: "How restaurants and multi-branch chains eliminate marketplace commissions using a custom-domain multi-tenant storefront, delivery-radius validation, and a synchronized Tauri POS register.",
