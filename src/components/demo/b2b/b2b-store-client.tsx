@@ -561,10 +561,10 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
               className="flex min-w-0 items-center gap-2 text-left"
             >
               <span className="truncate font-jakarta text-base font-black tracking-tight text-brand-red sm:text-lg">
-                GNR Otomotiv
+                Canpolat B2B
               </span>
               <span className="hidden text-xs font-semibold text-muted-foreground sm:inline">
-                · Bayi Portalı
+                · Oto Filtre Demo Portalı
               </span>
             </button>
 
@@ -918,11 +918,11 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
             <section className="space-y-4">
               <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-semibold text-muted-foreground tabular-nums">
                 <span className="text-foreground">
-                  {stats.totalProducts.toLocaleString("tr-TR")} WUNDER Ürünü
+                  {stats.totalProducts.toLocaleString("tr-TR")} Filtre Ürünü
                 </span>
                 <span>·</span>
                 <span>
-                  {stats.totalSearchCodes.toLocaleString("tr-TR")} OEM &amp; Rakip Çapraz Kodu
+                  {stats.totalSearchCodes.toLocaleString("tr-TR")} OEM &amp; Çapraz Kod
                 </span>
                 <span>·</span>
                 <span>
@@ -1289,7 +1289,7 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
         </section>
 
         <footer className="flex flex-col justify-between gap-2 border-t border-border pt-4 text-xs text-muted-foreground sm:flex-row">
-          <span>© 2026 GNR Otomotiv · Tüm hakları saklıdır.</span>
+          <span>© 2026 Canpolat Kaya · B2B Oto Filtre &amp; Veri Demosu</span>
           <span>Fiyatlara KDV dahil değildir · Stok bilgileri anlık güncellenir</span>
         </footer>
       </main>

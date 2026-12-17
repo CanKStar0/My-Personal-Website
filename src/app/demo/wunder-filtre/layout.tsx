@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "GNR Otomotiv | B2B Filtre Sipariş Portalı",
+    absolute: "Oto Filtre & Yedek Parça | Canlı B2B Katalog & Araç Seçici Demo",
   },
   description:
-    "GNR Otomotiv yetkili bayi B2B WUNDER filtre kataloğu, araç filtre arama ve online sipariş sistemi.",
+    "172+ araç markası, 21.517 araç, 108.140 MANN eşleşmesi ve 222.000+ OEM/çapraz kod içeren canlı B2B oto filtre katalog ve araç seçici demosu.",
   robots: { index: false, follow: false },
 };
 
