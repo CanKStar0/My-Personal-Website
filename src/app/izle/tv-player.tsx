@@ -159,12 +159,18 @@ export function TvPlayer() {
           <h1 className="truncate text-base sm:text-lg font-semibold text-white">{paramTitle}</h1>
         </div>
 
-        <form onSubmit={handleLoadUrl} className="flex flex-1 max-w-xl items-center gap-2">
+        <form onSubmit={handleLoadUrl} className="flex flex-1 max-w-2xl items-center gap-2">
+          <a
+            href="http://192.168.1.5:8787/?play=Recep_Ivedik_8_TV.mp4"
+            className="shrink-0 rounded-lg bg-emerald-500 px-3.5 py-2 text-sm font-bold text-zinc-950 hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+          >
+            Recep İvedik 8 (Ev TV Aç)
+          </a>
           <input
             type="url"
             value={inputUrl}
             onChange={(e) => setInputUrl(e.target.value)}
-            placeholder="https://...trycloudflare.com/Recep_Ivedik_8_TV.mp4"
+            placeholder="https://... veya ev sunucusu"
             className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-amber-400 focus:outline-none"
           />
           <button
