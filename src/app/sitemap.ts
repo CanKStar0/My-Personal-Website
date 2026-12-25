@@ -5,6 +5,7 @@ import { services } from "@/lib/services";
 import { servicesEn } from "@/lib/services-en";
 import { SITE_CONTENT_UPDATED_AT, SITE_URL } from "@/lib/site";
 import { alternatePathFor, getLocalizedPath } from "@/lib/i18n";
+import { PROJECTS_SEO } from "@/lib/projects-seo";
 
 function absoluteUrl(path: string) {
   return path === "/" ? SITE_URL : new URL(path, SITE_URL).toString();
@@ -196,217 +197,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Project items
-  const projectRoutes: MetadataRoute.Sitemap = [
-    {
-      url: absoluteUrl("/projeler/myrestaurantboss"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "weekly",
-      priority: 0.9,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/myrestaurantboss"),
-          en: absoluteUrl("/en/projects/myrestaurantboss"),
-          "x-default": absoluteUrl("/projeler/myrestaurantboss"),
-        },
+  // Project items (auto-generated from SSOT src/lib/projects-seo.ts)
+  const projectRoutes: MetadataRoute.Sitemap = PROJECTS_SEO.flatMap((project) => {
+    const trUrl = absoluteUrl(`/projeler/${project.slug}`);
+    const enUrl = absoluteUrl(`/en/projects/${project.slug}`);
+    const alternates = {
+      languages: {
+        tr: trUrl,
+        en: enUrl,
+        "x-default": trUrl,
       },
-    },
-    {
-      url: absoluteUrl("/en/projects/myrestaurantboss"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "weekly",
-      priority: 0.9,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/myrestaurantboss"),
-          en: absoluteUrl("/en/projects/myrestaurantboss"),
-          "x-default": absoluteUrl("/projeler/myrestaurantboss"),
-        },
+    };
+    return [
+      {
+        url: trUrl,
+        lastModified: SITE_CONTENT_UPDATED_AT,
+        changeFrequency: project.sitemapChangeFreq,
+        priority: project.sitemapPriority,
+        alternates,
       },
-    },
-    {
-      url: absoluteUrl("/projeler/fethiyespor"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "weekly",
-      priority: 0.9,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/fethiyespor"),
-          en: absoluteUrl("/en/projects/fethiyespor"),
-          "x-default": absoluteUrl("/projeler/fethiyespor"),
-        },
+      {
+        url: enUrl,
+        lastModified: SITE_CONTENT_UPDATED_AT,
+        changeFrequency: project.sitemapChangeFreq,
+        priority: project.sitemapPriority,
+        alternates,
       },
-    },
-    {
-      url: absoluteUrl("/en/projects/fethiyespor"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "weekly",
-      priority: 0.9,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/fethiyespor"),
-          en: absoluteUrl("/en/projects/fethiyespor"),
-          "x-default": absoluteUrl("/projeler/fethiyespor"),
-        },
-      },
-    },
-    {
-      url: absoluteUrl("/projeler/mybusinessboss"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "monthly",
-      priority: 0.8,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/mybusinessboss"),
-          en: absoluteUrl("/en/projects/mybusinessboss"),
-          "x-default": absoluteUrl("/projeler/mybusinessboss"),
-        },
-      },
-    },
-    {
-      url: absoluteUrl("/en/projects/mybusinessboss"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "monthly",
-      priority: 0.8,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/mybusinessboss"),
-          en: absoluteUrl("/en/projects/mybusinessboss"),
-          "x-default": absoluteUrl("/projeler/mybusinessboss"),
-        },
-      },
-    },
-    {
-      url: absoluteUrl("/projeler/haber-portali"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "monthly",
-      priority: 0.8,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/haber-portali"),
-          en: absoluteUrl("/en/projects/haber-portali"),
-          "x-default": absoluteUrl("/projeler/haber-portali"),
-        },
-      },
-    },
-    {
-      url: absoluteUrl("/en/projects/haber-portali"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "monthly",
-      priority: 0.8,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/haber-portali"),
-          en: absoluteUrl("/en/projects/haber-portali"),
-          "x-default": absoluteUrl("/projeler/haber-portali"),
-        },
-      },
-    },
-    {
-      url: absoluteUrl("/projeler/bist-ai"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "monthly",
-      priority: 0.8,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/bist-ai"),
-          en: absoluteUrl("/en/projects/bist-ai"),
-          "x-default": absoluteUrl("/projeler/bist-ai"),
-        },
-      },
-    },
-    {
-      url: absoluteUrl("/en/projects/bist-ai"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "monthly",
-      priority: 0.8,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/bist-ai"),
-          en: absoluteUrl("/en/projects/bist-ai"),
-          "x-default": absoluteUrl("/projeler/bist-ai"),
-        },
-      },
-    },
-    {
-      url: absoluteUrl("/projeler/free-api"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "weekly",
-      priority: 0.9,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/free-api"),
-          en: absoluteUrl("/en/projects/free-api"),
-          "x-default": absoluteUrl("/projeler/free-api"),
-        },
-      },
-    },
-    {
-      url: absoluteUrl("/en/projects/free-api"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "weekly",
-      priority: 0.9,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/free-api"),
-          en: absoluteUrl("/en/projects/free-api"),
-          "x-default": absoluteUrl("/projeler/free-api"),
-        },
-      },
-    },
-    {
-      url: absoluteUrl("/projeler/fiyat-takip-motoru"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "weekly",
-      priority: 0.9,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/fiyat-takip-motoru"),
-          en: absoluteUrl("/en/projects/fiyat-takip-motoru"),
-          "x-default": absoluteUrl("/projeler/fiyat-takip-motoru"),
-        },
-      },
-    },
-    {
-      url: absoluteUrl("/en/projects/fiyat-takip-motoru"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "weekly",
-      priority: 0.9,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/fiyat-takip-motoru"),
-          en: absoluteUrl("/en/projects/fiyat-takip-motoru"),
-          "x-default": absoluteUrl("/projeler/fiyat-takip-motoru"),
-        },
-      },
-    },
-    {
-      url: absoluteUrl("/projeler/b2b-istihbarat-motoru"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "weekly",
-      priority: 0.9,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/b2b-istihbarat-motoru"),
-          en: absoluteUrl("/en/projects/b2b-istihbarat-motoru"),
-          "x-default": absoluteUrl("/projeler/b2b-istihbarat-motoru"),
-        },
-      },
-    },
-    {
-      url: absoluteUrl("/en/projects/b2b-istihbarat-motoru"),
-      lastModified: SITE_CONTENT_UPDATED_AT,
-      changeFrequency: "weekly",
-      priority: 0.9,
-      alternates: {
-        languages: {
-          tr: absoluteUrl("/projeler/b2b-istihbarat-motoru"),
-          en: absoluteUrl("/en/projects/b2b-istihbarat-motoru"),
-          "x-default": absoluteUrl("/projeler/b2b-istihbarat-motoru"),
-        },
-      },
-    },
-  ];
+    ];
+  });
 
   // Service items (TR & EN with reciprocal alternates)
   const serviceRoutes: MetadataRoute.Sitemap = services.map((s) => {

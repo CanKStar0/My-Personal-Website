@@ -4,13 +4,15 @@ import { Navbar } from "@/components/navbar";
 import Image from "next/image";
 import { notFound, useParams } from "next/navigation";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { ArrowLeft, ExternalLink, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowLeft, ExternalLink, ArrowRight, Sparkles, BookOpen, Target, AlertCircle, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/components/language-context";
 import { translations } from "@/lib/translations";
 import { trackEvent } from "@/lib/analytics";
 import { SiteFooter } from "@/components/site-footer";
+import { FAQAccordion } from "@/components/faq-accordion";
 import { getLocalizedPath, localizedServicePath } from "@/lib/i18n";
+import { PROJECT_SEO_MAP, getRelatedBlogGuides } from "@/lib/projects-seo";
 import {
   ProjectEngineeringCaseStudy,
   MY_RESTAURANT_BOSS_ENGINEERING_DATA,
@@ -807,6 +809,9 @@ export default function ProjeDetayPage() {
     notFound();
   }
 
+  const seoEntry = PROJECT_SEO_MAP[project.slug];
+  const relatedGuides = getRelatedBlogGuides(project.slug, locale);
+
   return (
     <>
       <Navbar />
@@ -824,7 +829,7 @@ export default function ProjeDetayPage() {
         </div>
 
         {/* Hero Section */}
-        <ScrollReveal className="max-w-4xl mx-auto px-4 sm:px-6 text-center mb-10 sm:mb-16">
+        <ScrollReveal className="max-w-4xl mx-auto px-4 sm:px-6 text-center mb-10 sm:mb-14">
           <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-jakarta text-foreground mb-3 sm:mb-4 leading-tight">
             {t(project.titleKey)}
           </h1>
@@ -832,6 +837,52 @@ export default function ProjeDetayPage() {
             {t(project.summaryKey)}
           </p>
         </ScrollReveal>
+
+        {/* GEO Quick-Answer & Executive Summary (Auto-generated from SSOT) */}
+        {seoEntry && (
+          <ScrollReveal className="max-w-5xl mx-auto px-4 sm:px-6 mb-10 sm:mb-16">
+            <section
+              aria-label={t({ tr: "Hızlı proje özeti", en: "Executive project summary" })}
+              className="rounded-2xl sm:rounded-3xl border border-zinc-200/70 dark:border-zinc-800/70 bg-[#FAF9F6] dark:bg-zinc-950/80 p-5 sm:p-7 shadow-xs"
+            >
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-red dark:text-rose-400">
+                    <Target className="w-3.5 h-3.5" />
+                    {t({ tr: "Kimler İçin?", en: "Who Is It For?" })}
+                  </div>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {seoEntry.geoSummary.targetAudience[locale]}
+                  </p>
+                </div>
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                    <AlertCircle className="w-3.5 h-3.5" />
+                    {t({ tr: "Çözülen Problem", en: "Core Problem" })}
+                  </div>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {seoEntry.geoSummary.coreProblem[locale]}
+                  </p>
+                </div>
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    {t({ tr: "Somut Sonuç", en: "Measured Outcome" })}
+                  </div>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {seoEntry.geoSummary.keyOutcome[locale]}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4 pt-4 border-t border-zinc-200/60 dark:border-zinc-800/60 text-xs sm:text-sm text-foreground/90 font-medium leading-relaxed">
+                <span className="text-brand-red dark:text-rose-400 font-bold mr-2">
+                  {t({ tr: "Kısa Özet:", en: "TL;DR:" })}
+                </span>
+                {seoEntry.geoSummary.citationFact[locale]}
+              </div>
+            </section>
+          </ScrollReveal>
+        )}
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12 sm:space-y-16">
 
@@ -962,6 +1013,51 @@ export default function ProjeDetayPage() {
               {project.relatedServices.map((service) => <Link key={service.href} href={localizedServicePath(service.href.split("/").pop()!, locale)} className="rounded-full border border-brand-red/30 px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-foreground hover:bg-brand-red hover:text-white transition-colors">{t(service.label)}</Link>)}
             </div>
           </ScrollReveal>
+
+          {/* Related Technical Guides (SEO Topic Cluster Internal Links) */}
+          {relatedGuides.length > 0 && (
+            <ScrollReveal className="rounded-2xl sm:rounded-3xl border border-zinc-200/70 dark:border-zinc-800/70 bg-card/40 p-5 sm:p-7">
+              <div className="flex items-center gap-2.5 mb-2">
+                <BookOpen className="w-5 h-5 text-brand-red dark:text-rose-400" />
+                <h2 className="text-lg sm:text-xl font-bold font-jakarta text-foreground">
+                  {t({ tr: "İlgili Teknik Rehberler", en: "Related Technical Guides" })}
+                </h2>
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground mb-4">
+                {t({
+                  tr: "Bu projede uygulanan mimari desenleri ve mühendislik kararlarını derinlemesine inceleyin.",
+                  en: "Dive deeper into the architecture patterns and engineering trade-offs used in this project.",
+                })}
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+                {relatedGuides.map((guide) => (
+                  <Link
+                    key={guide.href}
+                    href={guide.href}
+                    className="group flex flex-col justify-between rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 bg-background/70 p-4 transition-all duration-200 hover:border-brand-red/40 hover:-translate-y-0.5"
+                  >
+                    <span className="text-xs sm:text-sm font-semibold text-foreground group-hover:text-brand-red transition-colors leading-snug">
+                      {guide.title}
+                    </span>
+                    <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground group-hover:text-brand-red">
+                      {t({ tr: "Rehberi Oku", en: "Read Guide" })}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </ScrollReveal>
+          )}
+
+          {/* Visible FAQ Accordion (Paired with FAQPage JSON-LD) */}
+          {seoEntry && seoEntry.faqs[locale].length > 0 && (
+            <ScrollReveal>
+              <FAQAccordion
+                faqs={seoEntry.faqs[locale]}
+                title={t({ tr: "Proje Hakkında Sıkça Sorulan Sorular", en: "Frequently Asked Questions" })}
+              />
+            </ScrollReveal>
+          )}
 
           {/* Action Links */}
           <ScrollReveal className="pt-8 sm:pt-12 border-t border-zinc-200/40 dark:border-zinc-800/40 flex flex-col sm:flex-row gap-3 sm:gap-4">

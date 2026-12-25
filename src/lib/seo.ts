@@ -10,6 +10,7 @@ type MetadataInput = {
   type?: "website" | "article";
   locale?: "tr" | "en";
   alternatePath?: string;
+  keywords?: string[];
 };
 
 export function createMetadata({
@@ -20,6 +21,7 @@ export function createMetadata({
   type = "website",
   locale = "tr",
   alternatePath,
+  keywords,
 }: MetadataInput): Metadata {
   const url = new URL(path, SITE_URL).toString();
   const resolvedAlternatePath = alternatePath ?? alternatePathFor(path);
@@ -30,6 +32,7 @@ export function createMetadata({
   return {
     title: { absolute: `${title} | ${SITE_NAME}` },
     description,
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: {
       canonical: url,
       ...(trUrl && enUrl ? { languages: { tr: trUrl, en: enUrl, "x-default": trUrl } } : {}),

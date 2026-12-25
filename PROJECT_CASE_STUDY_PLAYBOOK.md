@@ -105,11 +105,23 @@ public/images/
 
 ---
 
-## 📂 5. Güncellenecek Kod Dosyaları Listesi (Code Injection Points)
+## 📂 5. Güncellenecek Kod Dosyaları Listesi (Code Injection Points — Otomatik SEO + GEO SSOT)
 
-Yeni bir proje eklendiğinde AI şu 4 dosyayı günceller:
+Yeni bir proje eklendiğinde AI şu **5 dosyayı** günceller. **Kritik Kural:** SEO, GEO, JSON-LD (`SoftwareApplication` + `BreadcrumbList` + `FAQPage` + `CollectionPage/ItemList`), `sitemap.xml`, `i18n` çift yönlü hreflang rotaları, `llms.txt`, `llms-full.txt`, GEO Kısa Özet kutusu, görünür SSS akordeonu ve ilgili blog iç linkleri **tek merkezi kaynak olan `src/lib/projects-seo.ts`** dosyasından otomatik türetilir. Layout, sitemap, i18n veya llms rotalarına manuel tekrar yazılmaz.
 
-### 1. `src/lib/translations.ts`
+### 1. `src/lib/projects-seo.ts` (Tek Gerçek Kaynak — Otomatik SEO + GEO Motoru)
+`PROJECTS_SEO` dizisine 1 adet `ProjectSeoEntry` objesi eklenir:
+- `slug`, `schemaCategory`, `subCategory (tr/en)`, `sitemapPriority`, `sitemapChangeFreq`, `liveUrl?`, `image (tr/en)`
+- `seoTitle (tr/en)`, `seoDescription (tr/en)`, `keywords (tr/en)`, `featureList (tr/en)`, `softwareRequirements`
+- `geoSummary`: `targetAudience`, `coreProblem`, `keyOutcome`, `citationFact` (`tr/en`)
+- `faqs`: 3–4 adet yüksek arama niyetli soru-cevap (`tr/en`) — hem sayfada akordeon hem `FAQPage` JSON-LD olarak otomatik basılır
+- `relatedBlogSlugs`: `src/lib/blog-slug-map.ts` içindeki doğrulanmış 3 Türkçe blog slug'ı (EN eşleşmesi `BLOG_GUIDE_CATALOG` üzerinden otomatik bağlanır)
+- `llmsName`, `llmsSummary`, `llmsTech`, `llmsBenchmarks`
+
+> ✅ **Bu tek obje eklendiğinde otomatik güncellenen 8 sistem:**
+> `src/app/projeler/[slug]/layout.tsx`, `src/app/en/projects/[slug]/layout.tsx`, `src/app/projeler/layout.tsx`, `src/app/en/projects/layout.tsx`, `src/lib/i18n.ts`, `src/app/sitemap.ts`, `src/app/llms.txt/route.ts`, `src/app/llms-full.txt/route.ts`.
+
+### 2. `src/lib/translations.ts`
 `translations.projects` altına yeni projenin başlık ve özet anahtarları eklenir:
 ```typescript
 <slug>Title: {
@@ -122,14 +134,15 @@ Yeni bir proje eklendiğinde AI şu 4 dosyayı günceller:
 },
 ```
 
-### 2. `src/components/projects-section.tsx`
-`projects` dizisine yeni proje objesi eklenir:
+### 3. `src/components/projects-section.tsx`
+`projects` dizisine yeni proje objesi (`categories: ["saas" | "bots" | "data"]` etiketiyle birlikte) eklenir:
 ```typescript
 {
   titleKey: translations.projects.<slug>Title,
   descriptionKey: translations.projects.<slug>Desc,
   technologies: ["Tech 1", "Tech 2", ...],
   slug: "<slug>",
+  categories: ["bots"],
   imagePath: {
     tr: "/images/<slug>-cover.png",
     en: "/images/<slug>-cover-en.png",
@@ -137,13 +150,14 @@ Yeni bir proje eklendiğinde AI şu 4 dosyayı günceller:
 }
 ```
 
-### 3. `src/components/project-engineering-case-study.tsx`
+### 4. `src/components/project-engineering-case-study.tsx`
 `<SLUG>_ENGINEERING_DATA: EngineeringCaseStudyData` objesi oluşturulur (5 Metrics, 5 Architecture Steps, 3-4 War Stories).
 
-### 4. `src/app/projeler/[slug]/page.tsx`
+### 5. `src/app/projeler/[slug]/page.tsx`
 - Dosya başındaki import listesine yeni oluşturulan `<SLUG>_ENGINEERING_DATA` eklenir.
-- `PROJECTS_DATA: Record<string, ProjectData>` haritasına yeni projenin tüm detayları (`features`, `caseStudy`, `techStack`, `relatedServices`) eklenir.
-- `engineeringDataMap` içine `<slug>: <SLUG>_ENGINEERING_DATA` atanır.
+- `PROJECTS_DATA` dizisine yeni projenin tüm detayları (`features`, `caseStudy`, `techStack`, `relatedServices`) eklenir.
+- `ProjectEngineeringCaseStudy` eşleştirme zincirine yeni slug bağlanır.
+- GEO Kısa Özet kartı, İlgili Teknik Rehberler ve SSS Akordeonu `PROJECT_SEO_MAP[project.slug]` üzerinden **otomatik render edilir**.
 
 ---
 

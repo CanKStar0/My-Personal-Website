@@ -1,7 +1,8 @@
 import type { Locale } from "@/lib/translations";
 import { blogSlugPairs } from "@/lib/blog-slug-map";
+import { PROJECT_ROUTE_PAIRS } from "@/lib/projects-seo";
 
-const routePairs = [
+const routePairs: [string, string][] = [
   ["/", "/en"],
   ["/hakkimda", "/en/about"],
   ["/hizmetler", "/en/services"],
@@ -13,20 +14,13 @@ const routePairs = [
   ["/hizmetler/rakip-fiyat-takip-sistemi", "/en/services/competitor-price-tracking"],
   ["/hizmetler/e-ticaret-urun-veri-aktarimi", "/en/services/ecommerce-product-data-extraction"],
   ["/projeler", "/en/projects"],
-  ["/projeler/myrestaurantboss", "/en/projects/myrestaurantboss"],
-  ["/projeler/fethiyespor", "/en/projects/fethiyespor"],
-  ["/projeler/mybusinessboss", "/en/projects/mybusinessboss"],
-  ["/projeler/free-api", "/en/projects/free-api"],
-  ["/projeler/haber-portali", "/en/projects/haber-portali"],
-  ["/projeler/bist-ai", "/en/projects/bist-ai"],
-  ["/projeler/fiyat-takip-motoru", "/en/projects/fiyat-takip-motoru"],
-  ["/projeler/b2b-istihbarat-motoru", "/en/projects/b2b-istihbarat-motoru"],
+  ...PROJECT_ROUTE_PAIRS,
   ["/blog", "/en/blog"],
   ["/iletisim", "/en/contact"],
   ["/gizlilik", "/en/privacy"],
   ["/gizli-repo", "/en/private-repository"],
   ["/canli-yok", "/en/demo-unavailable"],
-] as const;
+];
 
 export const localizedRoutePairs = routePairs.map(([tr, en]) => ({ tr, en }));
 
