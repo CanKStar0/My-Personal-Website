@@ -122,4 +122,8 @@ export const blogSlugPairs: [string, string][] = [
   ["ai-otomasyon-nedir", "what-is-ai-automation"],
   ["rest-api-nedir", "what-is-rest-api"],
   ["next-js-nedir", "what-is-nextjs-and-app-router"],
+  [
+    "tecdoc-alternatifi-oto-filtre-oem-capraz-kod-ve-arac-uyumluluk-veritabani",
+    "tecdoc-alternative-automotive-filter-oem-cross-reference-fitment-database",
+  ],
 ];

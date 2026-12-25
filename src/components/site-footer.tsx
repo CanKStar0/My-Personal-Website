@@ -10,6 +10,7 @@ export function SiteFooter() {
     ? [
         ["Services", "/en/services"],
         ["Projects", "/en/projects"],
+        ["Demos", "/en/demos"],
         ["Blog", "/en/blog"],
         ["Contact", "/en/contact"],
         [t(translations.footer.privacy), "/en/privacy"],
@@ -17,6 +18,7 @@ export function SiteFooter() {
     : [
         ["Hizmetler", "/hizmetler"],
         ["Projeler", "/projeler"],
+        ["Demolar", "/demolar"],
         ["Blog", "/blog"],
         ["İletişim", "/iletisim"],
         [t(translations.footer.privacy), "/gizlilik"],

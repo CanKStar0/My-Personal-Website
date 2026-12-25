@@ -9,6 +9,7 @@ export const translations = {
     about: { tr: "Hakkımda", en: "About" } as TranslationValue,
     services: { tr: "Hizmetler", en: "Services" } as TranslationValue,
     blog: { tr: "Blog", en: "Blog" } as TranslationValue,
+    demos: { tr: "Demolar", en: "Demos" } as TranslationValue,
     tools: { tr: "Araçlar", en: "Tools" } as TranslationValue,
     projects: { tr: "Projeler", en: "Projects" } as TranslationValue,
     contact: { tr: "İletişim", en: "Contact" } as TranslationValue,

@@ -4,6 +4,7 @@ import { servicesEn } from "@/lib/services-en";
 import { blogPosts } from "@/lib/blog";
 import { blogPostsEn } from "@/lib/blog-en";
 import { PROJECTS_SEO } from "@/lib/projects-seo";
+import { LIVE_DEMOS, OTO_FILTRE_FAQS } from "@/lib/demos";
 
 export const dynamic = "force-static";
 
@@ -73,6 +74,19 @@ ${PROJECTS_SEO.map(
 ${p.llmsBenchmarks.map((b) => `  - ${b}`).join("\n")}
 - Key Q&A:
 ${p.faqs.en.map((f) => `  - **Q: ${f.question}** A: ${f.answer}`).join("\n")}`
+).join("\n\n")}
+
+---
+
+## 3.5 Ready-to-Use B2B Datasets & Live Demos (Hub: ${SITE_URL}/demolar | EN: ${SITE_URL}/en/demos)
+${LIVE_DEMOS.map(
+  (d) => `### ${d.title.tr} / ${d.title.en}
+- Live Showcase URL: ${SITE_URL}${d.href}
+- Sample CSV Export: ${SITE_URL}${d.sampleDownloadHref ?? d.href}
+- Delivery Formats: ${d.formats.join(", ")}
+- Verified Scope: ${d.llmsSummary}
+- Frequently Asked Questions (TR):
+${OTO_FILTRE_FAQS.map((f) => `  - **S: ${f.question}** C: ${f.answer}`).join("\n")}`
 ).join("\n\n")}
 
 ---

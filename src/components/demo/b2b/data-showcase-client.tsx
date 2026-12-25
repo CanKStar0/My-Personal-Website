@@ -8,8 +8,10 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
+  BookOpen,
   Car,
   Check,
   Code2,
@@ -38,6 +40,7 @@ import type {
   B2BProductDetail,
   B2BWunderProduct,
 } from "@/lib/wunder-demo";
+import { OTO_FILTRE_FAQS } from "@/lib/demos";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { SearchableSelect } from "./searchable-select";
 
@@ -868,22 +871,22 @@ export function DataShowcaseClient({
               Canlı Veri Testi
             </a>
             <a
-              href="#satis-etkisi"
+              href="#karsilastirma"
               className="whitespace-nowrap transition-colors hover:text-foreground"
             >
-              Satışa Etkisi
-            </a>
-            <a
-              href="#veri-semasi"
-              className="whitespace-nowrap transition-colors hover:text-foreground"
-            >
-              Veri Şeması &amp; Örnekler
+              Karşılaştırma
             </a>
             <a
               href="#paketler"
               className="whitespace-nowrap transition-colors hover:text-foreground"
             >
-              Veri Paketleri
+              Paketler
+            </a>
+            <a
+              href="#sss"
+              className="whitespace-nowrap transition-colors hover:text-foreground"
+            >
+              SSS
             </a>
           </nav>
 
@@ -916,8 +919,29 @@ export function DataShowcaseClient({
       </header>
 
       <main id="top" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+        {/* Breadcrumb linking back to / and /demolar hub */}
+        <nav
+          aria-label="Sayfa yolu"
+          className="flex flex-wrap items-center gap-2 pt-5 text-xs text-muted-foreground"
+        >
+          <Link href="/" className="transition-colors hover:text-foreground">
+            Ana Sayfa
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link
+            href="/demolar"
+            className="transition-colors hover:text-foreground"
+          >
+            Demolar
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="font-semibold text-foreground">
+            Oto Filtre Veritabanı
+          </span>
+        </nav>
+
         {/* HERO SECTION — Crystal-clear positioning: DATA, NOT SOFTWARE */}
-        <section className="border-b border-border py-10 sm:py-14">
+        <section className="border-b border-border py-8 sm:py-12">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="space-y-4 lg:col-span-8">
               <h1 className="font-jakarta text-3xl font-extrabold leading-tight tracking-tight text-balance text-foreground sm:text-4xl lg:text-[42px]">
@@ -1695,10 +1719,129 @@ export function DataShowcaseClient({
           </div>
         </section>
 
-        {/* SECTION 4: 3 DATA PACKAGES */}
+        {/* SECTION 4: COMMERCIAL COMPARISON (ALT INTENT: TECDOC / ANNUAL LICENSE / MANUAL) */}
+        <section
+          id="karsilastirma"
+          className="scroll-mt-24 border-t border-border py-12"
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="font-jakarta text-2xl font-extrabold tracking-tight text-balance text-foreground">
+                Hazır Veri Seti vs Yıllık Katalog Abonelikleri (TecDoc vb.) vs
+                Manuel Giriş
+              </h2>
+              <p className="mt-2 text-sm text-pretty text-muted-foreground">
+                Kendi ERP, B2B portalı veya Trendyol / Hepsiburada mağazasına
+                doğrudan veri basmak isteyen toptancılar için 3 seçeneğin net
+                karşılaştırması.
+              </p>
+            </div>
+            <Link
+              href="/blog/tecdoc-alternatifi-oto-filtre-oem-capraz-kod-ve-arac-uyumluluk-veritabani"
+              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-xs font-bold text-foreground transition-colors hover:border-brand-red hover:text-brand-red"
+            >
+              <BookOpen className="size-3.5" aria-hidden="true" />
+              <span>Detaylı Karşılaştırma Rehberi</span>
+            </Link>
+          </div>
+
+          <div className="mt-6 overflow-x-auto rounded-xl border border-border bg-card">
+            <table className="w-full min-w-[680px] text-left text-xs">
+              <thead className="border-b border-border bg-muted/60 text-muted-foreground">
+                <tr>
+                  <th className="px-4 py-3 font-bold">Kriter</th>
+                  <th className="px-4 py-3 font-bold text-brand-red">
+                    Bu Hazır Veri Seti (Tek Seferlik)
+                  </th>
+                  <th className="px-4 py-3 font-bold">
+                    Yıllık Katalog Lisansları (TecDoc vb.)
+                  </th>
+                  <th className="px-4 py-3 font-bold">
+                    Personelle Manuel Excel Girişi
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                <tr>
+                  <td className="px-4 py-3 font-bold text-foreground">
+                    Maliyet Modeli
+                  </td>
+                  <td className="px-4 py-3 font-semibold text-foreground">
+                    Tek seferlik TL ödeme, yenileme yok
+                  </td>
+                  <td className="px-4 py-3 text-muted-foreground">
+                    Yıllık Euro bazlı lisans + sorgu kotası
+                  </td>
+                  <td className="px-4 py-3 text-muted-foreground">
+                    Aylarca maaş + yüksek hata / iade maliyeti
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-foreground">
+                    Veri Sahipliği &amp; Dışa Aktarım
+                  </td>
+                  <td className="px-4 py-3 font-semibold text-foreground">
+                    CSV, JSON, SQL, XML sizde kalır; sınırsız kullanım
+                  </td>
+                  <td className="px-4 py-3 text-muted-foreground">
+                    Kapalı API / ekran; toplu dışa aktarım kısıtlı
+                  </td>
+                  <td className="px-4 py-3 text-muted-foreground">
+                    Sizde kalır ama 114 bin kod elle girilemez
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-foreground">
+                    Trendyol / Hepsiburada / B2B Aktarımı
+                  </td>
+                  <td className="px-4 py-3 font-semibold text-foreground">
+                    Aynı gün hazır tabloyla toplu yükleme
+                  </td>
+                  <td className="px-4 py-3 text-muted-foreground">
+                    Ek entegratör ve özel yazılım maliyeti gerekir
+                  </td>
+                  <td className="px-4 py-3 text-muted-foreground">
+                    Ürün başına 5–10 dk, binlerce üründe imkansıza yakın
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-foreground">
+                    Kendi Stok Kodunuzla Eşleştirme
+                  </td>
+                  <td className="px-4 py-3 font-semibold text-foreground">
+                    491 marka üzerinden birebir eşleştirilebilir
+                  </td>
+                  <td className="px-4 py-3 text-muted-foreground">
+                    Ayrı mapping yazılımı / danışmanlık gerekir
+                  </td>
+                  <td className="px-4 py-3 text-muted-foreground">
+                    Manuel VLOOKUP / tek tek arama gerektirir
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-foreground">
+                    Ne Zaman Tercih Edilmeli?
+                  </td>
+                  <td className="px-4 py-3 font-semibold text-foreground">
+                    Filtre toptancıları, B2B siteleri ve pazaryeri satıcıları
+                  </td>
+                  <td className="px-4 py-3 text-muted-foreground">
+                    Tüm yedek parça gruplarında şase (VIN) şeması gereken dev
+                    distribütörler
+                  </td>
+                  <td className="px-4 py-3 text-muted-foreground">
+                    Yalnızca 20–30 SKU satan çok küçük mağazalar
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* SECTION 5: 3 DATA PACKAGES */}
         <section
           id="paketler"
-          className="scroll-mt-20 border-t border-border py-12"
+          className="scroll-mt-24 border-t border-border py-12"
         >
           <div className="max-w-2xl">
             <h2 className="font-jakarta text-2xl font-extrabold tracking-tight text-balance text-foreground">
@@ -1765,10 +1908,10 @@ export function DataShowcaseClient({
           </div>
         </section>
 
-        {/* SECTION 5: ZERO-RISK HOOK — SEND 5 CODES FOR FREE TEST */}
+        {/* SECTION 6: ZERO-RISK HOOK — SEND 5 CODES FOR FREE TEST */}
         <section
           id="ucretsiz-test"
-          className="scroll-mt-20 border-t border-border py-12"
+          className="scroll-mt-24 border-t border-border py-12"
         >
           <div className="grid gap-8 rounded-2xl border border-border bg-card p-5 sm:p-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
@@ -1960,6 +2103,38 @@ export function DataShowcaseClient({
                 <span>5 Kod İçin Ücretsiz Örnek Excel &amp; Fiyat İste</span>
               </button>
             </form>
+          </div>
+        </section>
+
+        {/* SECTION 7: GEO / AEO FAQ SECTION (Synced 1:1 with FAQPage JSON-LD) */}
+        <section
+          id="sss"
+          className="scroll-mt-24 border-t border-border py-12"
+        >
+          <div className="max-w-2xl">
+            <h2 className="font-jakarta text-2xl font-extrabold tracking-tight text-balance text-foreground">
+              Sıkça Sorulan Sorular
+            </h2>
+            <p className="mt-2 text-sm text-pretty text-muted-foreground">
+              Oto filtre veri setinin kapsamı, teslim formatları ve kendi
+              stok listenizle eşleştirme süreci hakkında en çok sorulanlar.
+            </p>
+          </div>
+
+          <div className="mt-6 grid gap-3 lg:grid-cols-2">
+            {OTO_FILTRE_FAQS.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-xl border border-border bg-card p-5"
+              >
+                <h3 className="font-jakarta text-sm font-extrabold text-foreground">
+                  {faq.question}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-pretty text-muted-foreground">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
       </main>

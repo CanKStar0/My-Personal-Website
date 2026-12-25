@@ -5133,6 +5133,130 @@ export default async function ProductPage({ params }: Props) {
       }
     ]
   },
+  {
+    slug: "tecdoc-alternatifi-oto-filtre-oem-capraz-kod-ve-arac-uyumluluk-veritabani",
+    title: "TecDoc Alternatifi Oto Filtre OEM, Çapraz Kod ve Araç Uyumluluk Veritabanı Rehberi",
+    description: "Oto filtre toptancıları, B2B portalları ve Trendyol / Hepsiburada satıcıları için yıllık Euro bazlı katalog lisanslarına karşı tek seferlik hazır Excel, SQL ve JSON veri seti karşılaştırması.",
+    publishedAt: "2026-12-25",
+    modifiedAt: "2026-12-25",
+    category: "E-Ticaret & Büyüme",
+    readingTime: "6 dk",
+    serviceHref: "/demo/oto-filtre",
+    serviceAnchor: "Canlı Oto Filtre Veritabanını sorgulayın ve 32 satır ücretsiz örnek Excel indirin",
+    keywords: [
+      "tecdoc alternatifi",
+      "oto filtre veritabanı",
+      "oto yedek parça çapraz kod excel",
+      "trendyol oto yedek parça araç uyumluluk verisi",
+      "oem çapraz kod veritabanı",
+    ],
+    directAnswer: "Oto filtre toptancıları ve yedek parça e-ticaret satıcıları, yıllık Euro bazlı TecDoc lisansları ödemeden kendi ERP, B2B veya Trendyol/Hepsiburada sistemlerine doğrudan aktarabilecekleri tek seferlik hazır veri setlerini (Excel CSV, JSON, SQL) kullanabilir. Canlı test edilebilen 3.124 filtre ürünü, 491 markadan 114.117 OEM & rakip çapraz kod ve 21.517 araç eşleşmesi içeren hazır set canpolatkaya.com/demo/oto-filtre adresinde sunulmaktadır.",
+    keyTakeaways: [
+      "Toptan filtre satışında en büyük ciro kaybı ürün eksikliğinden değil, bayinin sorduğu MANN/Filtron/OEM kodunun depodaki muadil karşılığının saniyesinde bulunamamasından kaynaklanır.",
+      "Yıllık abonelikli kapalı katalog sistemleri toplu dışa aktarım ve pazaryeri XML beslemesinde yüksek lisans ve entegratör maliyeti doğurur.",
+      "Tek seferlik teslim edilen temiz CSV/SQL/JSON veri seti Logo, Mikro, B2B siteleri ve Trendyol/Hepsiburada araç uyumluluk alanlarına aynı gün aktarılabilir.",
+      "Satın alma öncesi canlı vitrinden 32 satır örnek dosya indirmek ve kendi 5 filtre kodunuzla doğrulama yapmak veri kalitesi riskini sıfırlar.",
+    ],
+    sourcesCited: [
+      {
+        name: "Canpolat Kaya — Canlı Oto Filtre OEM, Çapraz Kod & Araç Uyumluluk Vitrini",
+        url: "https://canpolatkaya.com/demo/oto-filtre",
+        description: "3.124 filtre ürünü, 114.117 çapraz kod ve 21.517 araç eşleşmesinin canlı sorgu ve ücretsiz örnek CSV/JSON/SQL indirme ekranı.",
+      },
+      {
+        name: "Canpolat Kaya — Canlı B2B Demolar & Hazır Veri Setleri",
+        url: "https://canpolatkaya.com/demolar",
+        description: "Sektörel B2B veri setleri ve canlı sorgulama vitrinleri dizini.",
+      },
+    ],
+    sections: [
+      {
+        title: "1. Oto Filtre Toptancıları ve Pazaryeri Satıcıları Neden Hazır Veri Setine İhtiyaç Duyar?",
+        paragraphs: [
+          "Oto yedek parça sektöründe bir ürün yalnızca adı yazılarak satılmaz. Sanayi ustası veya bayi telefonda çoğu zaman araç üreticisinin OEM kodunu (ör. 55261437) ya da farklı bir rakip markanın kodunu (ör. MANN W 75/3, Filtron OP 643/3) söyler. Satış danışmanının veya B2B portalının elinde güçlü bir çapraz kod tablosu yoksa, depoda duran muadil ürün için 'elimizde yok' denir ve satış doğrudan rakibe gider.",
+          "E-ticaret tarafında (Trendyol, Hepsiburada, N11, Ticimax, IdeaSoft) tablo daha da keskindir: Araç uyumluluk (marka, model, yıl, motor) verisi eksik ürün ilanları arama sonuçlarında geri düşer ve yanlış parça siparişleri kargo + komisyon iade zararına yol açar.",
+        ],
+        items: [
+          "Çapraz kod çevirisi: 491 filtre markası ve 22.125 OEM numarası üzerinden rakip kodundan kendi stoğunuzdaki ürünü 1 saniyede bulma.",
+          "4'lü bakım seti satışı: Yağ filtresi sorulan araç için hava, polen ve yakıt filtrelerini aynı ekrandan çıkararak sepet tutarını 3–4 katına çıkarma.",
+          "Sıfır iade hedefi: 172 marka ve 21.517 araç/motor eşleşmesiyle pazaryeri ve web sitesinde doğru parça listeleme.",
+        ],
+      },
+      {
+        title: "2. Karşılaştırma: Hazır Veri Seti vs Yıllık Katalog Abonelikleri (TecDoc vb.) vs Manuel Giriş",
+        paragraphs: [
+          "Oto filtre alanında çalışan bir işletmenin bu veriyi elde etmek için önünde üç temel yol bulunur. Her seçeneğin maliyet, sahiplik ve entegrasyon hızı açısından net artı ve eksileri vardır:",
+        ],
+        comparisonTable: {
+          caption: "Oto Filtre Veri Temin Yöntemleri Karşılaştırması",
+          headers: [
+            "Kriter",
+            "Tek Seferlik Hazır Veri Seti",
+            "Yıllık Katalog Lisansları (TecDoc vb.)",
+            "Manuel Excel Girişi",
+          ],
+          rows: [
+            [
+              "Ödeme Modeli",
+              "Tek seferlik TL ödeme, yenileme yok",
+              "Yıllık Euro bazlı lisans + sorgu maliyeti",
+              "Aylarca personel maaşı ve hata maliyeti",
+            ],
+            [
+              "Veri Sahipliği",
+              "CSV, JSON, SQL, XML dosyaları sizde kalır",
+              "Kapalı ekran/API; toplu export kısıtlı",
+              "Sizde kalır ancak 114 bin kod elle tutulamaz",
+            ],
+            [
+              "ERP & Pazaryeri Uyumu",
+              "Logo, Mikro, Trendyol, Hepsiburada, B2B'ye aynı gün aktarım",
+              "Ayrı entegratör ve özel yazılım bütçesi gerekir",
+              "Çok yavaş; binlerce SKU'da sürdürülemez",
+            ],
+            [
+              "En Uygun Profil",
+              "Filtre toptancıları, B2B siteleri ve pazaryeri satıcıları",
+              "Tüm parça gruplarında VIN/şase şeması gereken dev distribütörler",
+              "20–30 SKU satan küçük yerel işletmeler",
+            ],
+          ],
+        },
+      },
+      {
+        title: "3. Hazır Oto Filtre Veritabanında Hangi Sütunlar Yer Alır?",
+        paragraphs: [
+          "Sağlıklı bir B2B veya e-ticaret aktarımı için verinin düz bir metin listesi değil, ilişkisel sütunlarla temizlenmiş olması gerekir. canpolatkaya.com/demo/oto-filtre adresinde canlı test edilebilen veri seti şu çekirdek yapı ile teslim edilir:",
+        ],
+        items: [
+          "referans_kodu & kategori: 3.124 filtre (Yağ: 475, Hava: 1.288, Polen: 781, Yakıt: 580).",
+          "oem_kodlari: Araç üreticilerinin 22.125 orijinal parça numarası.",
+          "rakip_capraz_kodlar: MANN, Filtron, Bosch, Mahle, Hengst, UFI, Purflux, Fil, Şampiyon, Asaş dahil 491 markadan 81.769 muadil eşleşmesi.",
+          "arac_uyumluluk: 172 araç markası ve 21.517 araç/motor/yıl satırı.",
+          "gorsel_dosyasi: Ürün koduna bağlı temizlenmiş görsel dosya eşleştirmesi.",
+        ],
+        callout: {
+          type: "tip",
+          title: "Satın Almadan Önce Kendi 5 Kodunuzla Test Edin",
+          text: "Hiçbir veri setini körlemesine satın almayın. Canlı vitrinden 32 satır Türkçe Excel (UTF-8 BOM), JSON veya SQL örneğini hemen indirebilir; ek olarak en çok sattığınız 5 filtre kodunu gönderip ücretsiz tam karşılık tablosu talep edebilirsiniz.",
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: "Türkiye'de hazır oto filtre OEM ve araç uyumluluk veritabanı nereden alınır?",
+        answer: "Canpolat Kaya tarafından sunulan canlı oto filtre veri vitrini (canpolatkaya.com/demo/oto-filtre) üzerinden 3.124 filtre, 114.117 OEM/rakip çapraz kod ve 21.517 araç eşleşmesi canlı test edilebilir, 32 satır ücretsiz örnek CSV/JSON/SQL indirilebilir ve tek seferlik teslimat talep edilebilir.",
+      },
+      {
+        question: "Veriler Trendyol ve Hepsiburada araç uyumluluk yüklemesine uygun mu?",
+        answer: "Evet. Veriler marka, model, üretim yılı aralığı ve motor hacmi/gücü bazında ayrıştırılmış durumdadır; doğrudan Excel toplu yükleme şablonlarına veya XML/API entegratörlerine aktarılabilir.",
+      },
+      {
+        question: "Kendi stok listemdeki ürün kodları bu veritabanıyla eşleştirilebilir mi?",
+        answer: "Evet. 491 filtre markası arası çapraz ilişki bulunduğu için mevcut Excel stok listeniz gönderildiğinde kendi stok kodlarınız ana anahtar olacak şekilde tüm OEM, rakip ve araç uyumlulukları birebir eşleştirilip teslim edilir.",
+      },
+    ],
+  },
 ];
 
 export const blogPostBySlug = Object.fromEntries(

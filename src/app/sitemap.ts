@@ -118,6 +118,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
     {
+      url: absoluteUrl("/demolar"),
+      lastModified: "2026-12-25",
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          tr: absoluteUrl("/demolar"),
+          en: absoluteUrl("/en/demos"),
+          "x-default": absoluteUrl("/demolar"),
+        },
+      },
+    },
+    {
+      url: absoluteUrl("/en/demos"),
+      lastModified: "2026-12-25",
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          tr: absoluteUrl("/demolar"),
+          en: absoluteUrl("/en/demos"),
+          "x-default": absoluteUrl("/demolar"),
+        },
+      },
+    },
+    {
+      url: absoluteUrl("/demo/oto-filtre"),
+      lastModified: "2026-12-25",
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: absoluteUrl("/blog"),
       lastModified: SITE_CONTENT_UPDATED_AT,
       changeFrequency: "daily",

@@ -15,6 +15,7 @@ const routePairs: [string, string][] = [
   ["/hizmetler/e-ticaret-urun-veri-aktarimi", "/en/services/ecommerce-product-data-extraction"],
   ["/projeler", "/en/projects"],
   ...PROJECT_ROUTE_PAIRS,
+  ["/demolar", "/en/demos"],
   ["/blog", "/en/blog"],
   ["/iletisim", "/en/contact"],
   ["/gizlilik", "/en/privacy"],

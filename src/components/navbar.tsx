@@ -151,6 +151,7 @@ export function Navbar() {
         { name: t(translations.navbar.about), href: "/en/about" },
         { name: t(translations.navbar.services), href: "/en/services" },
         { name: t(translations.navbar.projects), href: "/en/projects" },
+        { name: t(translations.navbar.demos), href: "/en/demos" },
         { name: t(translations.navbar.blog), href: "/en/blog" },
         { name: t(translations.navbar.contact), href: "/en/contact" },
       ]
@@ -159,6 +160,7 @@ export function Navbar() {
         { name: t(translations.navbar.about), href: "/hakkimda" },
         { name: t(translations.navbar.services), href: "/hizmetler" },
         { name: t(translations.navbar.projects), href: "/projeler" },
+        { name: t(translations.navbar.demos), href: "/demolar" },
         { name: t(translations.navbar.blog), href: "/blog" },
         { name: t(translations.navbar.contact), href: "/iletisim" },
       ];
