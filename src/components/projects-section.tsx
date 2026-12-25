@@ -16,7 +16,7 @@ interface Project {
   descriptionKey: { tr: string; en: string };
   technologies: string[];
   slug: string;
-  categories: Exclude<ProjectCategory, "all">[];
+  category: Exclude<ProjectCategory, "all">;
   imagePath?: string | { tr: string; en: string };
 }
 
@@ -34,7 +34,7 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.myrestaurantbossDesc,
       technologies: ["Next.js 16", "Fastify 5", "Multi-Tenant SaaS", "Tauri v2 + Rust POS", "PostgreSQL & Drizzle", "PayTR Refunds", "WhatsApp Baileys", "Better-Auth"],
       slug: "myrestaurantboss",
-      categories: ["saas"],
+      category: "saas",
       imagePath: {
         tr: "/images/myrestaurantboss-cover.png",
         en: "/images/myrestaurantboss-cover-en.png",
@@ -45,7 +45,7 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.fethiyesporDesc,
       technologies: ["Custom PHP MVC", "MySQL Enterprise", "Tailwind CSS", "DeepL AI Engine", "İyzico 3D Secure", "Autonomous Scraper", "Mackolik & Transfermarkt Sync", "DomPDF Engine"],
       slug: "fethiyespor",
-      categories: ["saas"],
+      category: "saas",
       imagePath: {
         tr: "/images/fethiyespor-cover.png",
         en: "/images/fethiyespor-cover-en.png",
@@ -56,7 +56,7 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.mybusinessbossDesc,
       technologies: ["PHP MVC", "MySQL Enterprise", "TypeScript", "Progressive Web App (PWA)", "Redis Caching", "ZXing Barcode Engine", "CalDAV / ICS Feed", "RBAC Security", "Audit Trail"],
       slug: "mybusinessboss",
-      categories: ["saas"],
+      category: "saas",
       imagePath: {
         tr: "/images/mybusinessboss-cover.png",
         en: "/images/mybusinessboss-cover-en.png",
@@ -67,7 +67,7 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.b2bIstihbaratDesc,
       technologies: ["Python & FastAPI", "AI Agent Tools (9)", "SQLAlchemy 2 & PostgreSQL", "0–100 Entity Scoring", "DNS/MX/SPF Waterfall", "Playwright + SOCKS5 Proxy", "Unicode NFKC", "OpenPyXL"],
       slug: "b2b-istihbarat-motoru",
-      categories: ["bots", "data"],
+      category: "bots",
       imagePath: {
         tr: "/images/b2b-istihbarat-motoru-cover.png",
         en: "/images/b2b-istihbarat-motoru-cover-en.png",
@@ -78,7 +78,7 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.fiyatTakipDesc,
       technologies: ["Node.js ESM", "Playwright Chromium", "HTML5 Canvas Sweep", "Chrome MV3 Extension", "4,395+ Categories", "Coarse-to-Fine Scan", "10x Stability Lock", "Normalized CSV"],
       slug: "fiyat-takip-motoru",
-      categories: ["bots"],
+      category: "bots",
       imagePath: {
         tr: "/images/fiyat-takip-motoru-cover.png",
         en: "/images/fiyat-takip-motoru-cover-en.png",
@@ -89,7 +89,7 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.freeapiDesc,
       technologies: ["1038+ REST APIs", "Next.js 15", "TypeScript", "Tailwind CSS v4", "Serverless Edge", "SQLite B-Tree (535x)", "Anti-Scraping Shield", "Live Terminal Sandbox"],
       slug: "free-api",
-      categories: ["saas", "data"],
+      category: "saas",
       imagePath: {
         tr: "/images/freeapi-cover.png",
         en: "/images/freeapi-cover-en.png",
@@ -100,7 +100,7 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.haberDesc,
       technologies: ["Data-as-a-Service (DaaS)", "Next.js 15", "React 19", "AI Niche Filtering", "Anti-Clickbait Engine", "MongoDB Atlas (200MB Lean)", "Playwright Stealth", "Google News SEO"],
       slug: "haber-portali",
-      categories: ["bots", "data"],
+      category: "data",
       imagePath: {
         tr: "/images/haber-cover-v2.png",
         en: "/images/haber-cover-v2-en.png",
@@ -111,7 +111,7 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.bistDesc,
       technologies: ["Python", "FastAPI", "Redis", "PostgreSQL", "Docker", "Tailwind CSS"],
       slug: "bist-ai",
-      categories: ["bots", "data"],
+      category: "data",
       imagePath: {
         tr: "/images/bist-ai-cover.png",
         en: "/images/bist-ai-cover-en.png",
@@ -121,15 +121,15 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
 
   const categoryTabs: { id: ProjectCategory; labelKey: { tr: string; en: string }; count: number }[] = [
     { id: "all", labelKey: translations.projects.catAll, count: projects.length },
-    { id: "saas", labelKey: translations.projects.catSaas, count: projects.filter((p) => p.categories.includes("saas")).length },
-    { id: "bots", labelKey: translations.projects.catBots, count: projects.filter((p) => p.categories.includes("bots")).length },
-    { id: "data", labelKey: translations.projects.catData, count: projects.filter((p) => p.categories.includes("data")).length },
+    { id: "saas", labelKey: translations.projects.catSaas, count: projects.filter((p) => p.category === "saas").length },
+    { id: "bots", labelKey: translations.projects.catBots, count: projects.filter((p) => p.category === "bots").length },
+    { id: "data", labelKey: translations.projects.catData, count: projects.filter((p) => p.category === "data").length },
   ];
 
   const filteredProjects =
     activeCategory === "all"
       ? projects
-      : projects.filter((project) => project.categories.includes(activeCategory));
+      : projects.filter((project) => project.category === activeCategory);
 
 
   return (

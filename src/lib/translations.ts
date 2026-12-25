@@ -119,7 +119,7 @@ export const translations = {
     catAll: { tr: "Tümü", en: "All" } as TranslationValue,
     catSaas: { tr: "SaaS & Web", en: "SaaS & Web" } as TranslationValue,
     catBots: { tr: "Botlar & Otomasyon", en: "Bots & Automation" } as TranslationValue,
-    catData: { tr: "Veri, AI & API", en: "Data, AI & API" } as TranslationValue,
+    catData: { tr: "Veri & AI", en: "Data & AI" } as TranslationValue,
   },
 
   // ─── Contact Page ────────────────────────────────────
