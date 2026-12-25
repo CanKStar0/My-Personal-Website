@@ -13,6 +13,19 @@ type MetadataInput = {
   keywords?: string[];
 };
 
+function formatSeoTitle(rawTitle: string): string {
+  const withBrand = `${rawTitle} | ${SITE_NAME}`;
+  if (withBrand.length <= 68) return withBrand;
+  if (rawTitle.length <= 68) return rawTitle;
+  const colonIdx = rawTitle.indexOf(":");
+  if (colonIdx > 18 && colonIdx <= 52) {
+    const shortLead = `${rawTitle.slice(0, colonIdx).trim()} | ${SITE_NAME}`;
+    if (shortLead.length <= 68) return shortLead;
+  }
+  const trimmed = rawTitle.slice(0, 65).replace(/\s+\S*$/, "").trim();
+  return trimmed.length >= 25 ? trimmed : rawTitle.slice(0, 65).trim();
+}
+
 export function createMetadata({
   title,
   description,
@@ -28,9 +41,10 @@ export function createMetadata({
   const alternateUrl = resolvedAlternatePath ? new URL(resolvedAlternatePath, SITE_URL).toString() : undefined;
   const trUrl = locale === "tr" ? url : alternateUrl;
   const enUrl = locale === "en" ? url : alternateUrl;
+  const seoTitle = formatSeoTitle(title);
 
   return {
-    title: { absolute: `${title} | ${SITE_NAME}` },
+    title: { absolute: seoTitle },
     description,
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: {
@@ -38,7 +52,7 @@ export function createMetadata({
       ...(trUrl && enUrl ? { languages: { tr: trUrl, en: enUrl, "x-default": trUrl } } : {}),
     },
     openGraph: {
-      title: `${title} | ${SITE_NAME}`,
+      title: seoTitle,
       description,
       url,
       siteName: SITE_NAME,
@@ -49,7 +63,7 @@ export function createMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | ${SITE_NAME}`,
+      title: seoTitle,
       description,
       images: [image],
     },

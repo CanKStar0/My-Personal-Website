@@ -25,14 +25,44 @@ export function RelatedPosts({
   const prevPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
   const nextPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null;
 
-  // Filter out current post
-  const candidates = allPosts.filter((p) => p.slug !== currentSlug);
+  // Filter out current post and score by topic similarity + same category + Pillar priority
+  const currentTokens = new Set(
+    currentSlug.split("-").filter((t) => t.length > 2 && !/^(ve|ile|icin|and|for|the|2025|2026)$/.test(t)),
+  );
+  const pillarSlugs = new Set(
+    isEn
+      ? [
+          "generative-engine-optimization-geo-guide",
+          "claude-code-vs-cursor-comparison",
+          "what-is-web-scraping",
+          "what-is-nextjs-and-app-router",
+          "what-is-rest-api",
+          "custom-software-vs-off-the-shelf-saas-cost-guide",
+        ]
+      : [
+          "uretken-motor-optimizasyonu-geo-rehberi",
+          "web-scraping-nedir",
+          "next-js-nedir",
+          "rest-api-nedir",
+          "ozel-yazilim-mi-hazir-saas-mi-maliyet-karsilastirmasi",
+          "restoranlar-icin-komisyonsuz-online-siparis-ve-pos-mimarisi",
+        ],
+  );
 
-  // Prioritize same category, then fill up to 3 with latest posts
-  const sameCategoryPosts = candidates.filter((p) => p.category.toLowerCase() === currentCategory.toLowerCase());
-  const otherPosts = candidates.filter((p) => p.category.toLowerCase() !== currentCategory.toLowerCase());
-
-  const selectedPosts = [...sameCategoryPosts, ...otherPosts].slice(0, 3);
+  const selectedPosts = allPosts
+    .filter((p) => p.slug !== currentSlug)
+    .map((p) => {
+      let score = 0;
+      if (p.category.toLowerCase() === currentCategory.toLowerCase()) score += 4;
+      if (pillarSlugs.has(p.slug)) score += 3;
+      for (const token of p.slug.split("-")) {
+        if (currentTokens.has(token)) score += 2;
+      }
+      return { post: p, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((entry) => entry.post);
 
   return (
     <section aria-label={isEn ? "Related Articles & Navigation" : "İlgili Makaleler ve Gezinim"} className="my-14 space-y-12">

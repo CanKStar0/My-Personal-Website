@@ -411,14 +411,21 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "restoranlar-icin-komisyonsuz-online-siparis-ve-pos-mimarisi",
-    title: "Restoranlar İçin Komisyonsuz Online Sipariş ve Masaüstü POS (Kasa) Mimarisi",
-    description: "Pazaryeri komisyonlarından kurtulmak isteyen restoran ve zincir şubeler için kendi domaininde çalışan multi-tenant sipariş sitesi, teslimat yarıçapı ve Tauri POS kasa entegrasyonu rehberi.",
+    title: "Restoranlar İçin Komisyonsuz Online Sipariş ve POS Sistemi Mimarisi",
+    description: "Restoran sipariş sistemi nasıl kurulur? Yemek pazaryeri komisyonlarını düşüren kendi domainli online sipariş sitesi, kurye yarıçapı ve Tauri POS kasa entegrasyonu rehberi.",
     publishedAt: "2026-12-01",
-    modifiedAt: "2026-12-01",
+    modifiedAt: "2026-12-25",
     category: "Özel Yazılım",
-    readingTime: "6 dk",
+    readingTime: "7 dk",
     serviceHref: "/hizmetler/ozel-yazilim-gelistirme",
     serviceAnchor: "Restoran ve işletmenize özel yazılım geliştirme hizmetini inceleyin",
+    keywords: [
+      "restoran sipariş sistemi",
+      "komisyonsuz restoran sipariş sistemi",
+      "restoran pos yazılımı",
+      "online yemek sipariş sitesi",
+      "kurye teslimat yarıçapı",
+    ],
     directAnswer: "Komisyonsuz restoran sipariş sistemi; restoranın kendi domaininde (örneğin pizzora.com.tr gibi) çalışan dijital menü ve sanal POS ödeme altyapısını, şube/teslimat yarıçapı kontrolünü ve mutfak/kasa (POS) ekranıyla gerçek zamanlı senkronize çalışan masaüstü uygulamasını tek mimaride birleştirir.",
     keyTakeaways: [
       "Komisyon Tasarrufu: Müdavim müşterileri pazaryerleri yerine kendi web sitenize yönlendirmek sipariş başına yüksek komisyon kaybını sıfırlar.",
@@ -459,7 +466,17 @@ export const blogPosts: BlogPost[] = [
         title: "3. Tek Şubeden Çoklu Şubeye (Multi-Tenant) Ölçeklenme",
         paragraphs: [
           "Zincir veya franchise büyümeyi hedefleyen markalarda her şube için ayrı sistem kurmak bakım kâbusuna dönüşür. Hostname ve şube bazlı izole multi-tenant mimari sayesinde tüm şubeler tek veritabanı ve tek yönetim panelinden kendi çalışma saatlerini, stokta olmayan ürünlerini ve fiyatlarını yönetebilir."
-        ]
+        ],
+        comparisonTable: {
+          caption: "Yemek Pazaryeri vs Kendi Restoran Sipariş Sistemi (Aylık 1.000 Sipariş Senaryosu)",
+          headers: ["Kriter", "Yemek Pazaryerleri", "Kendi Markalı Sisteminiz (MyRestaurantBoss Modeli)"],
+          rows: [
+            ["Sipariş Başına Komisyon", "%20 – %35 + reklam kesintisi", "%0 komisyon (yalnızca sanal POS oranı)"],
+            ["Müşteri Verisi & WhatsApp", "Müşteri datası platformda kalır", "%100 size ait; KVKK izinli sadakat/kampanya"],
+            ["Kurye Bölge Kontrolü", "Platform sınırlarına bağlı", "Harita yarıçapı + şubeye göre min. sepet kuralı"],
+            ["Kasa (POS) Senkronizasyonu", "Ek tablet / manuel fiş girişi", "Tauri masaüstü POS'ta anlık sesli zil & fiş"],
+          ],
+        }
       }
     ],
     faqs: [
@@ -534,14 +551,21 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "ozel-yazilim-mi-hazir-saas-mi-maliyet-karsilastirmasi",
-    title: "Özel Yazılım mı, Hazır SaaS / WordPress mi? İşletmeler İçin Maliyet ve Ölçek Rehberi",
-    description: "İşletmeniz için özel Next.js/API yazılımı mı yoksa hazır SaaS ve WordPress eklentileri mi daha mantıklı? Başlangıç bütçesi, aylık lisans tuzağı ve ölçeklenme açısından net karar rehberi.",
+    title: "Özel Yazılım Fiyatları & SaaS Karşılaştırması: Hangisi Daha Kârlı?",
+    description: "Özel yazılım fiyatları neye göre belirlenir? İşletmeniz için özel yazılım geliştirme mi yoksa hazır SaaS ve WordPress mi daha mantıklı? Maliyet, TCO ve ROI tablosu.",
     publishedAt: "2026-12-01",
-    modifiedAt: "2026-12-01",
+    modifiedAt: "2026-12-25",
     category: "Next.js",
-    readingTime: "5 dk",
-    serviceHref: "/hizmetler/nextjs-gelistirme",
-    serviceAnchor: "Next.js ve özel yazılım geliştirme hizmetlerini inceleyin",
+    readingTime: "6 dk",
+    serviceHref: "/hizmetler/ozel-yazilim-gelistirme",
+    serviceAnchor: "Özel yazılım geliştirme hizmeti ve kapsam hesaplayıcıyı inceleyin",
+    keywords: [
+      "özel yazılım fiyatları",
+      "özel yazılım geliştirme",
+      "özel yazılım",
+      "hazır saas mı özel yazılım mı",
+      "firmaya özel yazılım",
+    ],
     directAnswer: "Standart bir tanıtım sitesi veya basit bir mağaza için hazır SaaS/WordPress daha hızlı ve ucuzdur. Ancak iş modeliniz özel fiyat kuralları, çoklu rol/şube, harici API/bot entegrasyonları veya yüksek performans gerektiriyorsa özel yazılım uzun vadede hem daha ucuz hem de tamamen size ait olur.",
     keyTakeaways: [
       "Hazır Araçların Doğru Yeri: İlk doğrulama (validation) veya standart içerik yayını için hazır çözümler mantıklıdır.",
@@ -577,7 +601,17 @@ export const blogPosts: BlogPost[] = [
         title: "3. Akıllı Yol: Modüler ve Aşamalı Özel Geliştirme",
         paragraphs: [
           "Özel yazılıma geçmek mutlaka aylarca süren dev bir bütçe gerektirmez. Önce en çok zaman kaybettiren veya doğrudan gelir getiren çekirdek modülü (örneğin özel fiyat hesaplayıcı, veri otomasyonu veya Next.js müşteri portalı) 2-4 haftalık bir sprintle canlıya alıp üzerine adım adım ekleme yapmak en güvenli stratejidir."
-        ]
+        ],
+        comparisonTable: {
+          caption: "24 Aylık Toplam Sahip Olma Maliyeti (TCO) ve Esneklik Karşılaştırması",
+          headers: ["Karar Kriteri", "Hazır SaaS / Paket Yazılım", "Modüler Özel Yazılım (MVP Yaklaşımı)"],
+          rows: [
+            ["İlk Kurulum Süresi", "1 – 5 gün (şablon kurulum)", "2 – 4 hafta (odaklanmış MVP sprinti)"],
+            ["24 Aylık Lisans Maliyeti", "Kullanıcı/şube başına katlanan aylık abonelik", "Tek seferlik geliştirme + sabit düşük VPS/bulut gideri"],
+            ["Kaynak Kod & Veri Sahipliği", "Yok (platforma bağımlı)", "%100 müşteriye ait Git deposu ve veritabanı"],
+            ["Özel Entegrasyon & Otomasyon", "API limitli veya ek modül ücreti", "Sınırsız (ERP, POS, WhatsApp, AI, Scraping)"],
+          ],
+        }
       }
     ],
     faqs: [
@@ -4217,21 +4251,51 @@ export async function POST(req: Request) {
   },
   {
     slug: "langgraph-vs-crewai-karsilastirma",
-    title: "LangGraph vs CrewAI: Karmaşık Çoklu Ajan (Multi-Agent) Projelerinde Hangisi Seçilmeli?",
-    description: "Durum makineleri ve döngüsel grafikler sunan LangGraph ile rol tabanlı yönetici orkestrasyonu sunan CrewAI'ın detaylı karar analizi.",
+    title: "LangGraph vs CrewAI: Çoklu Ajan (Multi-Agent) Karşılaştırması",
+    description: "CrewAI vs LangGraph farkları: durum makineleri (stateful graph) sunan LangGraph ile rol tabanlı orkestrasyon sunan CrewAI arasında üretim projeleri için seçim rehberi.",
     publishedAt: "2026-08-17",
-    modifiedAt: "2026-08-17",
+    modifiedAt: "2026-12-25",
     category: "Karşılaştırma",
-    readingTime: "3 dk",
+    readingTime: "6 dk",
     serviceHref: "/hizmetler/yapay-zeka-otomasyon",
-    serviceAnchor: "Çoklu ajan çerçevesi seçimi ve mimari danışmanlık",
+    serviceAnchor: "Çoklu ajan çerçevesi seçimi ve AI otomasyon mimarisi",
+    keywords: [
+      "crewai vs langgraph",
+      "langgraph vs crewai",
+      "multi agent framework",
+      "ai agent mimarisi",
+      "langgraph nedir",
+    ],
+    directAnswer: "CrewAI, rol ve görev tabanlı (Manager/Worker) yapısıyla çoklu ajan prototiplerini saatler içinde ayağa kaldırmak için idealdir; LangGraph ise düğüm, kenar ve kalıcı checkpoint state makinesi sayesinde döngüsel akışlarda, hata kurtarmada ve insan onaylı (HITL) kurumsal üretim sistemlerinde tam deterministik kontrol sunar.",
+    keyTakeaways: [
+      "Hızlı Prototip = CrewAI: Araştırmacı + Yazar + Editör gibi rol bölümü net akışlarda minimum kodla çalışır.",
+      "Üretim Kontrolü = LangGraph: Her adımın state şeması, koşul dallanması (conditional edge) ve Postgres checkpoint ile duraklatılıp devam ettirilmesi gereken sistemlerde rakipsizdir.",
+      "Maliyet ve Döngü Güvenliği: LangGraph'ta maksimum iterasyon ve bütçe koruması grafik kenarlarında açıkça tanımlanır."
+    ],
     sections: [
       {
-        title: "Kontrol Seviyesi Farkı",
+        title: "1. Kontrol Seviyesi ve Mimari Fark",
         paragraphs: [
-          "CrewAI hızlı prototip üretmek ve rol tabanlı iş birlikleri kurmak için son derece pratiktir.",
-          "LangGraph ise her state değişimini, hata durumunu ve insan onayını (HITL) deterministik kontrol etmek isteyen kurumsal projelerin tercihidir."
-        ]
+          "CrewAI hızlı prototip üretmek ve rol tabanlı iş birlikleri kurmak için son derece pratiktir; ajanlara rol, hedef ve arka plan hikâyesi vererek orkestrasyonu başlatırsınız.",
+          "LangGraph ise her state değişimini, hata durumunu, paralel dallanmayı ve insan onayını (Human-in-the-Loop) deterministik bir durum makinesi olarak modellemek isteyen kurumsal projelerin tercihidir."
+        ],
+        comparisonTable: {
+          caption: "LangGraph vs CrewAI Üretim Kriterleri Karşılaştırması",
+          headers: ["Kriter", "LangGraph", "CrewAI"],
+          rows: [
+            ["Mimari Model", "Directed Cyclic Graph (State + Nodes + Edges)", "Rol Tabanlı Takım (Agents + Tasks + Crew)"],
+            ["Durum Kalıcılığı (Checkpoint)", "Yerleşik (PostgreSQL / SQLite time-travel)", "Sınırlı / bellek eklentisiyle"],
+            ["İnsan Onayı (HITL)", "Yerleşik interrupt_before / resume desteği", "Temel callback ile manuel kurulum"],
+            ["Öğrenme Eğrisi & Hız", "Orta (açık şema ve grafik tasarımı ister)", "Çok hızlı (dakikalar içinde ilk crew)"],
+            ["En İyi Kullanım", "Finans, destek otomasyonu, katı SLA'lı kurumsal ajanlar", "İçerik üretimi, araştırma ekipleri, hızlı MVP"],
+          ],
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: "Üretim ortamında CrewAI mı LangGraph mı daha güvenilir?",
+        answer: "Katı hata yönetimi, veritabanı checkpoint'i ve insan onay adımları gerekiyorsa LangGraph daha deterministik ve öngörülebilirdir. Hızlı Ar-Ge veya doğrusal içerik/araştırma boru hatlarında ise CrewAI çok daha hızlı sonuç verir."
       }
     ]
   },
@@ -4867,20 +4931,56 @@ if __name__ == "__main__":
   },
   {
     slug: "ai-otomasyon-nedir",
-    title: "AI Otomasyon Nedir? İş Süreçlerinde Nasıl Kullanılır?",
-    description: "AI otomasyonun klasik otomasyondan farkını, uygun kullanım alanlarını ve güvenilir bir LLM entegrasyonunda dikkat edilmesi gerekenleri öğrenin.",
+    title: "Yapay Zekâ (AI) Otomasyon Nedir? İş Süreçlerinde Nasıl Kullanılır?",
+    description: "Yapay zeka otomasyonu nedir, klasik otomasyondan farkı nedir? İşletmelerde LLM, RAG, WhatsApp ve ERP entegrasyonlarıyla ölçülebilir AI otomasyon kurma rehberi.",
     publishedAt: "2026-08-13",
-    modifiedAt: "2026-08-17",
+    modifiedAt: "2026-12-25",
     category: "AI Otomasyon",
-    readingTime: "3 dk",
+    readingTime: "6 dk",
     serviceHref: "/hizmetler/yapay-zeka-otomasyon",
     serviceAnchor: "Yapay zekâ otomasyon hizmeti ve entegrasyon yaklaşımını inceleyin",
-    sections: [
-      { title: "AI otomasyon neyi değiştirir?", paragraphs: ["Klasik otomasyon açık kurallarla tekrarlanan adımları yürütür. AI otomasyon ise metin, doküman veya serbest biçimli kullanıcı talebi gibi kesin kurallarla ifade edilmesi zor girdileri yorumlama katmanı ekler.", "İyi bir çözüm klasik yazılım kurallarını ortadan kaldırmaz; modelin esnekliğini doğrulama, yetki ve iş kurallarıyla sınırlar."] },
-      { title: "Uygun kullanım alanları", paragraphs: ["En iyi adaylar yüksek tekrar içeren, insan emeği alan ve çıktı kalitesinin ölçülebildiği süreçlerdir."], items: ["Talep ve doküman sınıflandırma", "Özetleme ve rapor taslağı hazırlama", "Veri zenginleştirme", "Bilgi tabanı üzerinde soru yanıtlama", "Operasyon ekipleri için kontrollü yardımcı akışlar"] },
-      { title: "AI agent ve klasik akış farkı", paragraphs: ["Klasik akışta adımlar önceden tanımlıdır. Bir AI agent ise hedefe göre araç seçebilir ve birden fazla adımı planlayabilir. Bu esneklik, daha sıkı yetki sınırları ve gözlemlenebilirlik gerektirir.", "Her otomasyonun agent olması gerekmez. Tahmin edilebilir bir iş için basit ve denetlenebilir iş akışı genellikle daha güvenlidir."] },
-      { title: "Güvenilir entegrasyonun katmanları", paragraphs: ["Model seçimi kadar veri erişimi, kişisel bilgi politikası, hata halinde geri dönüş, maliyet takibi ve insan onayı da önemlidir. AI özelliği, ürünün backend ve kullanıcı deneyimiyle birlikte tasarlanmalıdır."] },
+    keywords: [
+      "yapay zeka otomasyon",
+      "ai otomasyon nedir",
+      "iş süreçleri otomasyonu",
+      "llm entegrasyonu",
+      "ai agent otomasyon",
     ],
+    directAnswer: "Yapay zekâ (AI) otomasyonu, büyük dil modellerini (LLM) klasik yazılım kuralları ve API entegrasyonlarıyla birleştirerek metin, belge, e-posta, WhatsApp talebi ve yarı yapılandırılmış verileri insan müdahalesi olmadan sınıflandıran, özetleyen ve aksiyona dönüştüren iş akışı mimarisidir.",
+    keyTakeaways: [
+      "Klasik Otomasyon vs AI Otomasyon: Klasik otomasyon katı if/else kurallarıyla çalışır; AI otomasyon ise serbest metin ve dokümanları anlayıp yapılandırılmış JSON'a çevirir.",
+      "Sıfır Halüsinasyon İlkesi: Üretimde modele körü körüne güvenilmez; Pydantic/Zod şema doğrulaması, RAG kaynak kısıtı ve kritik adımlarda insan onayı konur.",
+      "Yüksek ROI Alanları: Müşteri talebi yönlendirme, fatura/PDF veri çıkarma, B2B lead zenginleştirme ve WhatsApp sipariş asistanları ilk ayda kendini amorti eder."
+    ],
+    sections: [
+      { title: "1. AI Otomasyon Neyi Değiştirir?", paragraphs: ["Klasik otomasyon açık kurallarla tekrarlanan adımları yürütür. AI otomasyon ise metin, doküman veya serbest biçimli kullanıcı talebi gibi kesin kurallarla ifade edilmesi zor girdileri yorumlama katmanı ekler.", "İyi bir çözüm klasik yazılım kurallarını ortadan kaldırmaz; modelin esnekliğini doğrulama, yetki ve iş kurallarıyla sınırlar."] },
+      {
+        title: "2. Uygun Kullanım Alanları ve ROI Tablosu",
+        paragraphs: ["En iyi adaylar yüksek tekrar içeren, insan emeği alan ve çıktı kalitesinin ölçülebildiği süreçlerdir."],
+        items: ["Talep ve doküman sınıflandırma", "Özetleme ve rapor taslağı hazırlama", "Veri zenginleştirme", "Bilgi tabanı (RAG) üzerinde soru yanıtlama", "Operasyon ekipleri için kontrollü yardımcı akışlar"],
+        comparisonTable: {
+          caption: "İşletmelerde En Yüksek Getirili AI Otomasyon Senaryoları",
+          headers: ["Süreç", "Önceki Durum (Manuel)", "AI Otomasyon Sonrası", "Kontrol Mekanizması"],
+          rows: [
+            ["WhatsApp / E-posta Müşteri Talebi", "Ekip tek tek okur, fiyat/stok sorar", "Anlık niyet analizi + ERP/stok cevabı", "Karmaşık talepte canlı temsilciye devir"],
+            ["PDF / Fatura / Katalog Veri Girişi", "Excel'e elle kopyala-yapıştır", "Otomatik JSON çıkarma + DB yazımı", "Pydantic şema ve toplam tutar doğrulaması"],
+            ["B2B Lead & Satıcı Zenginleştirme", "Saatlerce LinkedIn / web araştırması", "Çoklu kaynak tarama + 0-100 skorlama", "DNS/MX doğrulama ve kaynak URL kaydı"],
+          ],
+        }
+      },
+      { title: "3. AI Agent ve Klasik Akış Farkı", paragraphs: ["Klasik akışta adımlar önceden tanımlıdır. Bir AI agent ise hedefe göre araç seçebilir ve birden fazla adımı planlayabilir. Bu esneklik, daha sıkı yetki sınırları ve gözlemlenebilirlik gerektirir.", "Her otomasyonun agent olması gerekmez. Tahmin edilebilir bir iş için basit ve denetlenebilir iş akışı genellikle daha güvenlidir."] },
+      { title: "4. Güvenilir Entegrasyonun Katmanları", paragraphs: ["Model seçimi kadar veri erişimi, KVKK/kişisel bilgi maskeleme politikası, hata halinde yedek modele geçiş (fallback), token maliyet takibi ve insan onayı da önemlidir. AI özelliği, ürünün backend ve kullanıcı deneyimiyle birlikte tasarlanmalıdır."] },
+    ],
+    faqs: [
+      {
+        question: "Yapay zekâ otomasyonu küçük ve orta ölçekli işletmeler için uygun mu?",
+        answer: "Evet. Özellikle günde 20+ tekrarlı müşteri mesajı, teklif/fatura girişi veya veri raporu üreten KOBİ'lerde haftada 15–25 saatlik operasyon yükünü ortadan kaldırır."
+      },
+      {
+        question: "Şirket verilerimiz OpenAI veya Gemini tarafından eğitimde kullanılır mı?",
+        answer: "Kurumsal API katmanında (zero-data-retention) veriler model eğitiminde kullanılmaz; ayrıca hassas veriler için yerel GPU üzerinde çalışan açık kaynak modeller (Llama, Qwen) veya PII maskeleme katmanı kurulabilir."
+      }
+    ]
   },
   {
     slug: "rest-api-nedir",
