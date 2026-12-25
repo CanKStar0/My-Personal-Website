@@ -4,7 +4,7 @@ import { Navbar } from "@/components/navbar";
 import Image from "next/image";
 import { notFound, useParams } from "next/navigation";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { ArrowLeft, ExternalLink, ArrowRight, Sparkles, BookOpen, Target, AlertCircle, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ExternalLink, ArrowRight, Sparkles, BookOpen, Target, AlertCircle, CheckCircle2, Download } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/components/language-context";
 import { translations } from "@/lib/translations";
@@ -55,6 +55,12 @@ interface ProjectData {
   summaryKey: { tr: string; en: string };
   techStack: string[];
   liveUrl?: string;
+  liveLabel?: { tr: string; en: string };
+  sampleCsv?: {
+    filename: string;
+    label: { tr: string; en: string };
+    content: string;
+  };
   githubUrl?: string;
   features: ProjectFeature[];
   caseStudy: {
@@ -260,7 +266,8 @@ const PROJECTS_DATA: ProjectData[] = [
       "Audit Trail & Logging",
       "RESTful API Endpoints"
     ],
-    liveUrl: "/canli-yok",
+    liveUrl: "/iletisim",
+    liveLabel: { tr: "Canlı Demo Talep Et", en: "Request Live Demo" },
     githubUrl: "/gizli-repo",
     features: [
       {
@@ -544,7 +551,8 @@ const PROJECTS_DATA: ProjectData[] = [
     titleKey: translations.projects.bistTitle,
     summaryKey: translations.projects.bistDesc,
     techStack: ["Python", "FastAPI", "Redis", "Node.js", "Next.js", "React", "Playwright", "Recharts", "Supabase", "PostgreSQL", "Docker", "Tailwind CSS"],
-    liveUrl: "/canli-yok",
+    liveUrl: "/iletisim",
+    liveLabel: { tr: "Canlı Demo / Mimari İste", en: "Request Live Demo" },
     githubUrl: "/gizli-repo",
     features: [
       {
@@ -608,7 +616,23 @@ const PROJECTS_DATA: ProjectData[] = [
       "Deduplicated UTF-8 CSV",
       "Pagination Variant Engine",
     ],
-    liveUrl: "/canli-yok",
+    liveUrl: "/iletisim",
+    liveLabel: { tr: "Özel Fiyat Botu Teklifi Al", en: "Request Custom Price Bot" },
+    sampleCsv: {
+      filename: "ornek-fiyat-gecmisi-365g.csv",
+      label: { tr: "Örnek Çıktı İndir (CSV)", en: "Download Sample Output (CSV)" },
+      content: [
+        "Ürün,Yıl,Ay,Gün,FiyatNumeric,Fiyat",
+        '"27"" QHD 165Hz IPS Monitör",2026,ocak,13,9199.00,"9.199,00 TL"',
+        '"27"" QHD 165Hz IPS Monitör",2026,şubat,09,9340.00,"9.340,00 TL"',
+        '"27"" QHD 165Hz IPS Monitör",2026,mart,04,10450.50,"10.450,50 TL"',
+        '"27"" QHD 165Hz IPS Monitör",2026,mayıs,21,9890.00,"9.890,00 TL"',
+        '"27"" QHD 165Hz IPS Monitör",2026,haziran,19,8890.00,"8.890,00 TL"',
+        '"27"" QHD 165Hz IPS Monitör",2026,eylül,14,10450.00,"10.450,00 TL"',
+        '"27"" QHD 165Hz IPS Monitör",2026,ekim,28,9199.00,"9.199,00 TL"',
+        '"27"" QHD 165Hz IPS Monitör",2026,aralık,12,8649.90,"8.649,90 TL"',
+      ].join("\n"),
+    },
     githubUrl: "/gizli-repo",
     features: [
       {
@@ -710,7 +734,19 @@ const PROJECTS_DATA: ProjectData[] = [
       "OpenPyXL Styled Excel",
       "Docker & 9 Pytest Suites",
     ],
-    liveUrl: "/canli-yok",
+    liveUrl: "/iletisim",
+    liveLabel: { tr: "Özel B2B Bot Teklifi Al", en: "Request Custom B2B Bot" },
+    sampleCsv: {
+      filename: "ornek-b2b-dogrulanmis-kayitlar.csv",
+      label: { tr: "Örnek B2B Çıktı İndir (CSV)", en: "Download Sample B2B Output (CSV)" },
+      content: [
+        "FirmaUnvani,Kanal,Email,TelefonE164,HatTipi,MXSaglayici,GuvenSkoru,Seviye",
+        '"Anadolu Teknoloji Aksesuar Ltd. Şti.",Marketplace,info@anadolutek-demo.com.tr,+902120000100,LANDLINE,Microsoft 365,95,HIGH',
+        '"Marmara Kozmetik San. ve Tic. A.Ş.",Waterfall DNS,kurumsal@marmarakozmetik-demo.com,+908500000200,0850_CORP,Proofpoint MX,90,HIGH',
+        '"Ege Skincare Studio",TikTok NFKC,collab@egeskincare-demo.com,,,Google Workspace,88,HIGH',
+        '"Kuzey Otomotiv Yedek Parça Ltd.",KOBİ Radar,satis@kuzeyoto-demo.com.tr,+903120000300,LANDLINE,SPF -all / DMARC,85,HIGH',
+      ].join("\n"),
+    },
     githubUrl: "/gizli-repo",
     features: [
       {
@@ -1060,7 +1096,7 @@ export default function ProjeDetayPage() {
           )}
 
           {/* Action Links */}
-          <ScrollReveal className="pt-8 sm:pt-12 border-t border-zinc-200/40 dark:border-zinc-800/40 flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <ScrollReveal className="pt-8 sm:pt-12 border-t border-zinc-200/40 dark:border-zinc-800/40 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
             {project.liveUrl && (
               <Link
                 href={project.liveUrl.startsWith("/") ? getLocalizedPath(project.liveUrl, locale) : project.liveUrl}
@@ -1069,8 +1105,31 @@ export default function ProjeDetayPage() {
                 onClick={() => trackEvent("project_external_link_click", { type: "live", project: project.slug })}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-foreground text-background text-xs sm:text-sm font-semibold hover:bg-foreground/90 transition-colors relative z-10 cursor-pointer w-full sm:w-auto text-center"
               >
-                {t(translations.projectDetail.liveProject)} <ExternalLink className="w-4 h-4" />
+                {project.liveLabel ? t(project.liveLabel) : t(translations.projectDetail.liveProject)}{" "}
+                {project.liveUrl.startsWith("http") ? <ExternalLink className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
               </Link>
+            )}
+            {project.sampleCsv && (
+              <button
+                type="button"
+                onClick={() => {
+                  trackEvent("project_sample_csv_download", { project: project.slug });
+                  const blob = new Blob(["\uFEFF" + project.sampleCsv!.content], {
+                    type: "text/csv;charset=utf-8;",
+                  });
+                  const url = URL.createObjectURL(blob);
+                  const link = document.createElement("a");
+                  link.href = url;
+                  link.download = project.sampleCsv!.filename;
+                  document.body.appendChild(link);
+                  link.click();
+                  document.body.removeChild(link);
+                  URL.revokeObjectURL(url);
+                }}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-emerald-600/40 bg-emerald-600/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-semibold hover:bg-emerald-600/20 transition-colors relative z-10 cursor-pointer w-full sm:w-auto text-center"
+              >
+                {t(project.sampleCsv.label)} <Download className="w-4 h-4" />
+              </button>
             )}
             {project.githubUrl && (
               <Link
