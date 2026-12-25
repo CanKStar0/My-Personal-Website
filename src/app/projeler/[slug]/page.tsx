@@ -4,7 +4,7 @@ import { Navbar } from "@/components/navbar";
 import Image from "next/image";
 import { notFound, useParams } from "next/navigation";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { ArrowLeft, ExternalLink, ArrowRight, Sparkles, BookOpen, Target, AlertCircle, CheckCircle2, Download } from "lucide-react";
+import { ArrowLeft, ExternalLink, ArrowRight, Sparkles, BookOpen, Target, AlertCircle, CheckCircle2, Download, Lock } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/components/language-context";
 import { translations } from "@/lib/translations";
@@ -62,6 +62,7 @@ interface ProjectData {
     content: string;
   };
   githubUrl?: string;
+  isPrivateRepo?: boolean;
   features: ProjectFeature[];
   caseStudy: {
     problem: { tr: string; en: string };
@@ -166,7 +167,7 @@ const PROJECTS_DATA: ProjectData[] = [
       "RESTful API & Caching",
     ],
     liveUrl: "https://fethiyespor.org",
-    githubUrl: "/gizli-repo",
+    isPrivateRepo: true,
     features: [
       {
         titleKey: {
@@ -268,7 +269,7 @@ const PROJECTS_DATA: ProjectData[] = [
     ],
     liveUrl: "/iletisim",
     liveLabel: { tr: "Canlı Demo Talep Et", en: "Request Live Demo" },
-    githubUrl: "/gizli-repo",
+    isPrivateRepo: true,
     features: [
       {
         titleKey: translations.projectDetail.mybusinessbossFeature1Title,
@@ -450,7 +451,7 @@ const PROJECTS_DATA: ProjectData[] = [
       "Google News JSON-LD SEO"
     ],
     liveUrl: "https://haberportalitr.com",
-    githubUrl: "/gizli-repo",
+    isPrivateRepo: true,
     features: [
       {
         titleKey: {
@@ -553,7 +554,7 @@ const PROJECTS_DATA: ProjectData[] = [
     techStack: ["Python", "FastAPI", "Redis", "Node.js", "Next.js", "React", "Playwright", "Recharts", "Supabase", "PostgreSQL", "Docker", "Tailwind CSS"],
     liveUrl: "/iletisim",
     liveLabel: { tr: "Canlı Demo / Mimari İste", en: "Request Live Demo" },
-    githubUrl: "/gizli-repo",
+    isPrivateRepo: true,
     features: [
       {
         titleKey: translations.projectDetail.bistFeature1Title,
@@ -633,7 +634,7 @@ const PROJECTS_DATA: ProjectData[] = [
         '"27"" QHD 165Hz IPS Monitör",2026,aralık,12,8649.90,"8.649,90 TL"',
       ].join("\n"),
     },
-    githubUrl: "/gizli-repo",
+    isPrivateRepo: true,
     features: [
       {
         titleKey: {
@@ -747,7 +748,7 @@ const PROJECTS_DATA: ProjectData[] = [
         '"Kuzey Otomotiv Yedek Parça Ltd.",KOBİ Radar,satis@kuzeyoto-demo.com.tr,+903120000300,LANDLINE,SPF -all / DMARC,85,HIGH',
       ].join("\n"),
     },
-    githubUrl: "/gizli-repo",
+    isPrivateRepo: true,
     features: [
       {
         titleKey: {
@@ -1141,6 +1142,14 @@ export default function ProjeDetayPage() {
               >
                 {t(translations.projectDetail.githubRepo)} <GithubIcon className="w-4 h-4" />
               </Link>
+            )}
+            {project.isPrivateRepo && (
+              <span
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-100/70 dark:bg-zinc-900/50 text-muted-foreground text-xs sm:text-sm font-medium w-full sm:w-auto text-center"
+              >
+                <Lock className="w-3.5 h-3.5 shrink-0" />
+                {t({ tr: "Ticari / NDA Kaynak Kodu", en: "Commercial / NDA Source Code" })}
+              </span>
             )}
           </ScrollReveal>
 
