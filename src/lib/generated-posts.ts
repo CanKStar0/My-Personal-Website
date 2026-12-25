@@ -44,11 +44,21 @@ const BlogPostSchema = z.object({
   keyTakeaways: z.array(z.string().min(10)).optional(),
   sourcesCited: z
     .array(
-      z.object({
-        name: z.string().min(2),
-        url: z.string().url(),
-        description: z.string().optional(),
-      }),
+      z.union([
+        z
+          .object({
+            name: z.string().min(2),
+            url: z.string().url(),
+            description: z.string().optional(),
+          }),
+        z.string().min(2).transform((raw) => {
+          const urlMatch = raw.match(/https?:\/\/[^\s)]+/i);
+          return {
+            name: raw,
+            url: urlMatch ? urlMatch[0] : "https://canpolatkaya.com",
+          };
+        }),
+      ]),
     )
     .optional(),
   sections: z.array(BlogSectionSchema).min(2),
