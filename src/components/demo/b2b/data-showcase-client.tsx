@@ -61,26 +61,41 @@ const QUICK_SEARCH_CODES = [
 
 const QUICK_VEHICLE_PRESETS = [
   {
-    label: "Fiat Egea (356)",
+    label: "Fiat Egea 1.6 MultiJet",
     make: "FIAT",
     model: "Tipo / Egea (356)",
+    year: "2015 - 2020",
+    engine: "1.6 D MultiJet · 1598cc · 120 BG · 08",
   },
   {
-    label: "Renault Clio IV",
+    label: "Renault Clio IV 1.5 dCi",
     make: "RENAULT",
     model: "Clio IV",
+    year: "2012 - Günümüz",
+    engine: "1.5 dCi · 1461cc · 90 BG · 08",
   },
   {
-    label: "VW Golf VII",
+    label: "VW Golf VII 1.6 TDI",
     make: "VW (VOLKSWAGEN)",
     model: "Golf VII (5G1/BA5)",
+    year: "2012 - 2017",
+    engine: "1.6 TDI · 1598cc · 105 BG · 08",
   },
   {
-    label: "Ford Focus III",
+    label: "Ford Focus III 1.6 TDCi",
     make: "FORD",
     model: "Focus III",
+    year: "2011 - Günümüz",
+    engine: "1.6 TDCi · 1560cc · 115 BG · 08",
   },
 ];
+
+const GENERIC_FALLBACK_IMGS = new Set([
+  "/images/demo/wunder/wy-800.png",
+  "/images/demo/wunder/wh-303.jpg",
+  "/images/demo/wunder/wpk-109.jpg",
+  "/images/demo/wunder/wb-708.jpg",
+]);
 
 const CATEGORY_FALLBACK_IMG: Record<B2BWunderProduct["category"], string> = {
   yag: "/images/demo/wunder/wy-800.png",
@@ -181,7 +196,23 @@ function FilterThumbnail({
   eager?: boolean;
 }) {
   const fallback = CATEGORY_FALLBACK_IMG[product.category];
+  const isMannGeneric =
+    product.wunder_code.startsWith("MANN ") &&
+    (!product.local_image || GENERIC_FALLBACK_IMGS.has(product.local_image));
   const [src, setSrc] = useState<string>(product.local_image || fallback);
+
+  if (isMannGeneric) {
+    return (
+      <div className="flex h-28 flex-col items-center justify-center rounded-lg border border-border/60 bg-muted/50 p-3 text-center sm:h-32">
+        <span className="font-mono text-xs font-extrabold tracking-wide text-foreground">
+          {product.wunder_code}
+        </span>
+        <span className="mt-1 text-[11px] font-medium text-muted-foreground">
+          {product.category_label}
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-28 items-center justify-center rounded-lg border border-border/60 bg-white p-2.5 sm:h-32">
@@ -418,12 +449,22 @@ export function DataShowcaseClient({
     }
   }
 
-  async function applyQuickVehiclePreset(presetMake: string, presetModel: string) {
+  async function applyQuickVehiclePreset(
+    presetMake: string,
+    presetModel: string,
+    presetYear: string,
+    presetEngine: string
+  ) {
     setMake(presetMake);
     setModel(presetModel);
-    setYear("");
-    setEngine("");
-    const data = await fetchCascade(presetMake, presetModel);
+    setYear(presetYear);
+    setEngine(presetEngine);
+    const data = await fetchCascade(
+      presetMake,
+      presetModel,
+      presetYear,
+      presetEngine
+    );
     if (data) {
       setModels(data.models);
       setYears(data.years);
@@ -1154,7 +1195,12 @@ export function DataShowcaseClient({
                       type="button"
                       onClick={() => {
                         setCodeResults(null);
-                        applyQuickVehiclePreset(preset.make, preset.model);
+                        applyQuickVehiclePreset(
+                          preset.make,
+                          preset.model,
+                          preset.year,
+                          preset.engine
+                        );
                       }}
                       className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold text-foreground transition-colors hover:border-brand-red hover:text-brand-red"
                     >

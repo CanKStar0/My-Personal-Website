@@ -461,7 +461,10 @@ export function queryB2BVehicleCascade(
   const products: B2BWunderProduct[] = [];
   for (const slug of matchedSlugs) {
     const p = b2bMap.get(slug);
-    if (p) products.push(p);
+    if (!p) continue;
+    // Skip TecDoc "LIFETIME-FILTER" non-serviceable placeholder stubs
+    if (p.wunder_code.toUpperCase().includes("LIFETIME-FILTER")) continue;
+    products.push(p);
   }
   products.sort(
     (a, b) =>
