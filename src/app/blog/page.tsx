@@ -6,8 +6,9 @@ import { Navbar } from "@/components/navbar";
 import { SiteFooter } from "@/components/site-footer";
 import { blogPosts } from "@/lib/blog";
 import { createMetadata } from "@/lib/seo";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const POSTS_PER_PAGE = 18;
+const POSTS_PER_PAGE = 30;
 
 const PILLAR_GUIDES = [
   {
@@ -16,32 +17,53 @@ const PILLAR_GUIDES = [
     title: "GEO SEO Rehberi: ChatGPT & AI Overviews Görünürlüğü",
   },
   {
-    href: "/blog/ozel-yazilim-mi-hazir-saas-mi-maliyet-karsilastirmasi",
-    badge: "Özel Yazılım",
-    title: "Özel Yazılım mı Hazır SaaS mı? Maliyet & ROI Karşılaştırması",
-  },
-  {
     href: "/blog/web-scraping-nedir",
     badge: "Web Scraping",
     title: "Web Scraping Nedir? Mimari, Araçlar ve Veri Hatları",
   },
   {
-    href: "/blog/restoranlar-icin-komisyonsuz-online-siparis-ve-pos-mimarisi",
-    badge: "Restoran & SaaS",
-    title: "Restoranlar İçin Komisyonsuz Online Sipariş ve POS Mimarisi",
+    href: "/blog/next-js-nedir",
+    badge: "Next.js 16",
+    title: "Next.js Nedir? App Router, SSR, SEO ve React Farkları",
+  },
+  {
+    href: "/blog/ozel-yazilim-mi-hazir-saas-mi-maliyet-karsilastirmasi",
+    badge: "Özel Yazılım",
+    title: "Özel Yazılım mı Hazır SaaS mı? Maliyet & ROI Karşılaştırması",
   },
 ] as const;
-
-export const metadata: Metadata = createMetadata({
-  title: "Yazılım ve Otomasyon Blogu",
-  description:
-    "Özel yazılım geliştirme, GEO SEO, web scraping, yapay zekâ otomasyonu, API ve Next.js mimarisi üzerine uygulamaya dönük teknik rehberler.",
-  path: "/blog",
-});
 
 type Props = {
   searchParams: Promise<{ page?: string; category?: string; q?: string }>;
 };
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { page, category, q } = await searchParams;
+  const hasFilter = Boolean(category?.trim() || q?.trim() || (page && page !== "1"));
+
+  if (hasFilter) {
+    const label = category?.trim() || (q?.trim() ? `"${q.trim()}"` : `Sayfa ${page}`);
+    return {
+      title: { absolute: `Blog — ${label} | ${SITE_NAME}` },
+      description:
+        "Özel yazılım geliştirme, GEO SEO, web scraping, yapay zekâ otomasyonu ve Next.js mimarisi üzerine teknik rehberler.",
+      alternates: {
+        canonical: `${SITE_URL}/blog`,
+      },
+      robots: {
+        index: false,
+        follow: true,
+      },
+    };
+  }
+
+  return createMetadata({
+    title: "Yazılım ve Otomasyon Blogu",
+    description:
+      "Özel yazılım geliştirme, GEO SEO, web scraping, yapay zekâ otomasyonu, API ve Next.js mimarisi üzerine uygulamaya dönük teknik rehberler.",
+    path: "/blog",
+  });
+}
 
 export default async function BlogPage({ searchParams }: Props) {
   const { page: pageParam, category: categoryParam, q: queryParam } = await searchParams;

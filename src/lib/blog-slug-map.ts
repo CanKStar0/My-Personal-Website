@@ -121,4 +121,5 @@ export const blogSlugPairs: [string, string][] = [
   ["web-scraping-nedir", "what-is-web-scraping"],
   ["ai-otomasyon-nedir", "what-is-ai-automation"],
   ["rest-api-nedir", "what-is-rest-api"],
+  ["next-js-nedir", "what-is-nextjs-and-app-router"],
 ];

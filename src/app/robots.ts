@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: [
           "/api/",
-          "/cdn-cgi/",
+          "/cdn-cgi/l/",
           "/iletisim?*",
           "/en/contact?*",
           "/blog?*q=",
@@ -40,7 +40,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: [
           "/api/",
-          "/cdn-cgi/",
+          "/cdn-cgi/l/",
           "/iletisim?*",
           "/en/contact?*",
           "/blog?*q=",

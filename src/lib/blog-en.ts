@@ -4276,75 +4276,131 @@ print(f"Tokens Read from Cache: {getattr(usage, 'cache_read_input_tokens', 0)}")
     ]
   },
   {
-    "slug": "what-is-web-scraping",
-    "title": "What Is Web Scraping and How Does It Work?",
-    "description": "Learn what web scraping is, when automated data collection is useful, and which layers make a scraping system maintainable.",
-    "publishedAt": "2026-08-13",
-    "modifiedAt": "2026-08-13",
-    "category": "Web Scraping",
-    "readingTime": "2 min",
-    "serviceHref": "/en/services/web-scraping",
-    "serviceAnchor": "Explore web scraping and data collection services",
-    "sections": [
+    slug: "what-is-web-scraping",
+    title: "What Is Web Scraping? How It Works with Python, Playwright & Production Pipelines",
+    description: "Learn what web scraping is, how automated data collection works, BeautifulSoup vs Scrapy vs Playwright comparison, working Python code, and legal/compliance boundaries.",
+    publishedAt: "2026-08-13",
+    modifiedAt: "2026-12-25",
+    category: "Web Scraping",
+    readingTime: "8 min",
+    serviceHref: "/en/services/web-scraping",
+    serviceAnchor: "Explore custom web scraping and automated data pipeline services",
+    keywords: [
+      "what is web scraping",
+      "web scraping python",
+      "playwright web scraping",
+      "automated data collection",
+      "beautifulsoup vs scrapy vs playwright",
+    ],
+    directAnswer: "Web scraping is the automated extraction of publicly accessible data from websites using software pipelines that fetch, parse, clean, deduplicate, and deliver structured records into JSON, CSV, PostgreSQL, MongoDB, or REST APIs.",
+    keyTakeaways: [
+      "Pipelines Over Scripts: Production web scraping combines request orchestration, schema validation, deduplication, scheduling, and change alerting.",
+      "Tool Fit: Use lightweight HTTP + BeautifulSoup/Selectolax for static SSR pages, Playwright for dynamic JavaScript SPAs, and Scrapy for high-volume crawls.",
+      "API First: Always prefer an official API when one meets requirements; use web scraping when public information lacks an adequate API.",
+      "Compliance Matters: Respect rate limits, avoid unauthorized private/PII harvesting (GDPR/KVKK), and honor site terms."
+    ],
+    sourcesCited: [
+      { name: "Playwright Official Documentation", url: "https://playwright.dev/python/docs/intro" },
+      { name: "MDN Web Docs: Web Crawlers & Robots.txt", url: "https://developer.mozilla.org/en-US/docs/Glossary/Crawler" },
+      { name: "Haber Portali TR: 150+ Publisher Autonomous Scraping Case Study", url: "https://canpolatkaya.com/en/projects/haber-portali" }
+    ],
+    sections: [
       {
-        "title": "What does web scraping mean?",
-        "paragraphs": [
-          "Web scraping is the process of collecting publicly available information from web pages with software and transforming it into structured data. It automates work such as copying product names, prices, or article titles.",
-          "The main value is not simply reading a page. A production system must collect data consistently, remove duplicates, standardize fields, and deliver records in a format another system can use."
+        title: "1. What Is Web Scraping and Where Does It Create ROI?",
+        paragraphs: [
+          "Web scraping automates repetitive manual collection of publicly visible web data—such as e-commerce prices, inventory availability, news feeds, and public directories—into structured datasets that downstream software can query immediately.",
+          "In production, reliability depends on resilience against layout shifts, deduplication, retry queues, and schema validation rather than a brittle one-off script."
         ]
       },
       {
-        "title": "The basic workflow",
-        "paragraphs": [
-          "The system requests the target page, selects the required fields, validates records, and transfers the output to a defined destination. Pages that render content through JavaScript may require browser automation tools such as Playwright."
+        title: "2. Tool Comparison: BeautifulSoup vs Scrapy vs Playwright vs Official API",
+        paragraphs: [
+          "Selecting the lightest engine that reliably retrieves the target data keeps server and proxy costs low:"
         ],
-        "items": [
-          "Analyze the source and access conditions",
-          "Extract the required fields",
-          "Clean and standardize the records",
-          "Deliver through an API or database",
-          "Monitor errors and source changes"
-        ]
+        comparisonTable: {
+          caption: "Web Scraping Tools & Approaches Comparison (2026)",
+          headers: ["Tool / Method", "Dynamic JS Support", "Speed & Cost", "Best Use Case"],
+          rows: [
+            ["httpx + BeautifulSoup / Selectolax", "None (static HTML only)", "Very fast, minimal RAM", "SSR directories, simple tables, quick prototypes"],
+            ["Scrapy (Python)", "Via scrapy-playwright", "Very high async throughput", "100k+ page catalog and archival crawls"],
+            ["Playwright (Python / Node.js)", "Full Chromium/Firefox rendering", "Medium–High (async pool)", "SPAs, infinite scroll, interactive filter flows"],
+            ["Official REST / GraphQL API", "Not needed (native JSON)", "Fastest & most stable", "Whenever an official API covers the required fields"],
+          ],
+        }
       },
       {
-        "title": "Web scraping versus an API",
-        "paragraphs": [
-          "An API is an official, structured access method defined by the data owner and is usually the first choice when it covers the requirement. Web scraping becomes relevant when no suitable API exists for publicly accessible information.",
-          "The choice should consider terms of use, freshness, maintenance cost, and error tolerance rather than relying on one tool by default."
-        ]
+        title: "3. Production Python Playwright Scraping Pattern",
+        paragraphs: [
+          "Blocking image, font, and media requests inside Playwright cuts bandwidth by up to 70% while keeping full JavaScript rendering intact:"
+        ],
+        codeSnippet: {
+          language: "python",
+          filename: "scraper_example.py",
+          code: `import asyncio
+from playwright.async_api import async_playwright
+
+async def scrape_catalog(url: str) -> list[dict]:
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=True)
+        page = await browser.new_page()
+
+        await page.route(
+            "**/*",
+            lambda route: route.abort()
+            if route.request.resource_type in ("image", "font", "media")
+            else route.continue_(),
+        )
+
+        await page.goto(url, wait_until="domcontentloaded", timeout=20000)
+        await page.wait_for_selector("article.product-card", timeout=10000)
+        items = await page.eval_on_selector_all(
+            "article.product-card",
+            """cards => cards.map(c => ({
+                title: c.querySelector('h2')?.innerText.trim() || '',
+                price: c.querySelector('.price')?.innerText.trim() || '',
+                href: c.querySelector('a')?.href || ''
+            }))""",
+        )
+        await browser.close()
+        return items`,
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: "What is the best language for web scraping?",
+        answer: "Python (Playwright, Scrapy, BeautifulSoup) and TypeScript/Node.js (Playwright, Cheerio) lead the ecosystem. Choose Python for data/AI pipelines and Node.js when sharing code with a TypeScript web stack."
       },
       {
-        "title": "Why maintainability matters",
-        "paragraphs": [
-          "Page structures change, network failures happen, and duplicate records can appear. Scheduling, retries, logging, caching, and validation are what separate a production data pipeline from a one-off script."
-        ]
+        question: "When should I use an API instead of web scraping?",
+        answer: "Always use an official API first when it provides the required fields and rate limits. Use web scraping only for publicly accessible pages where no suitable API exists."
       }
     ]
   },
   {
-    "slug": "what-is-ai-automation",
-    "title": "What Is AI Automation and How Is It Used in Business?",
-    "description": "Understand how AI automation differs from classic automation and what makes an LLM integration reliable in a real workflow.",
-    "publishedAt": "2026-08-13",
-    "modifiedAt": "2026-08-13",
-    "category": "AI Automation",
-    "readingTime": "3 min",
-    "serviceHref": "/en/services/ai-automation",
-    "serviceAnchor": "Explore AI automation and integration services",
-    "sections": [
+    slug: "what-is-ai-automation",
+    title: "What Is AI Automation and How Is It Used in Business?",
+    description: "Understand how AI automation differs from classic automation and what makes an LLM integration reliable in a real workflow.",
+    publishedAt: "2026-08-13",
+    modifiedAt: "2026-08-13",
+    category: "AI Automation",
+    readingTime: "3 min",
+    serviceHref: "/en/services/ai-automation",
+    serviceAnchor: "Explore AI automation and integration services",
+    sections: [
       {
-        "title": "What changes with AI automation?",
-        "paragraphs": [
+        title: "What changes with AI automation?",
+        paragraphs: [
           "Classic automation follows explicit rules. AI automation adds an interpretation layer for text, documents, and free-form requests that are difficult to express through deterministic conditions.",
           "A reliable system does not remove conventional software rules. It constrains model flexibility with validation, permissions, and observable business logic."
         ]
       },
       {
-        "title": "Suitable use cases",
-        "paragraphs": [
+        title: "Suitable use cases",
+        paragraphs: [
           "The strongest candidates are repetitive workflows where the output can be reviewed and quality can be measured."
         ],
-        "items": [
+        items: [
           "Request and document classification",
           "Summaries and report drafts",
           "Data enrichment",
@@ -4353,64 +4409,191 @@ print(f"Tokens Read from Cache: {getattr(usage, 'cache_read_input_tokens', 0)}")
         ]
       },
       {
-        "title": "AI agents versus classic workflows",
-        "paragraphs": [
+        title: "AI agents versus classic workflows",
+        paragraphs: [
           "A classic workflow has predefined steps. An AI agent may select tools and plan multiple actions around a goal, which also requires stricter permission boundaries and observability.",
           "Not every automation needs an agent. A simpler deterministic workflow is often safer for predictable tasks."
         ]
       },
       {
-        "title": "Layers of a reliable integration",
-        "paragraphs": [
+        title: "Layers of a reliable integration",
+        paragraphs: [
           "Data access, privacy policies, fallbacks, cost monitoring, and human approval matter as much as the selected model. The AI feature should be designed together with the product backend and user experience."
         ]
       }
     ]
   },
   {
-    "slug": "what-is-rest-api",
-    "title": "What Is a REST API and How Does a Backend Use It?",
-    "description": "A practical introduction to REST APIs, client-backend communication, and the contracts that make an API reliable.",
-    "publishedAt": "2026-08-13",
-    "modifiedAt": "2026-08-13",
-    "category": "API & Backend",
-    "readingTime": "2 min",
-    "serviceHref": "/en/services/api-development",
-    "serviceAnchor": "Explore API development and system integration services",
-    "sections": [
+    slug: "what-is-rest-api",
+    title: "What Is a REST API? HTTP Methods, Status Codes & Production Backend Design",
+    description: "A practical guide to REST APIs, HTTP methods (GET, POST, PUT, PATCH, DELETE), status codes, REST vs GraphQL, and a FastAPI code example.",
+    publishedAt: "2026-08-13",
+    modifiedAt: "2026-12-25",
+    category: "API & Backend",
+    readingTime: "7 min",
+    serviceHref: "/en/services/api-development",
+    serviceAnchor: "Explore API development and system integration services",
+    keywords: [
+      "what is rest api",
+      "restful api design",
+      "http methods and status codes",
+      "rest vs graphql",
+      "fastapi rest api",
+    ],
+    directAnswer: "A REST API (Representational State Transfer Application Programming Interface) is an architectural standard that enables web, mobile, and backend systems to exchange structured data—typically JSON—statelessly over standard HTTP methods (GET, POST, PUT, PATCH, DELETE).",
+    keyTakeaways: [
+      "Resource-Oriented URLs: Model nouns (/api/v1/orders), not verbs, and express actions through standard HTTP methods.",
+      "Stateless Scaling: Every request carries its own credentials (JWT / API Key), simplifying horizontal scaling behind load balancers.",
+      "Explicit Status Codes: Return 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found, and 429 Too Many Requests instead of wrapping errors inside 200 OK."
+    ],
+    sourcesCited: [
+      { name: "MDN Web Docs: HTTP Methods", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods" },
+      { name: "FindFreeAPI: 1,000+ Curated Public REST APIs", url: "https://findfreeapi.com" }
+    ],
+    sections: [
       {
-        "title": "What does an API do?",
-        "paragraphs": [
-          "An API defines how two software components exchange requests and responses. A web interface, mobile application, payment provider, or data service can communicate through this contract."
-        ]
-      },
-      {
-        "title": "The REST approach",
-        "paragraphs": [
-          "REST APIs model data as resources and use HTTP methods to read or modify them. Consistent URLs, status codes, and response formats make integrations easier to maintain."
+        title: "1. HTTP Methods & Status Codes Reference",
+        paragraphs: [
+          "Consistent HTTP semantics make client integrations predictable across teams and languages:"
         ],
-        "items": [
-          "GET: read a resource",
-          "POST: create a resource or operation",
-          "PUT/PATCH: update",
-          "DELETE: remove a resource",
-          "HTTP status codes: communicate the result"
-        ]
+        comparisonTable: {
+          caption: "REST API HTTP Methods Reference",
+          headers: ["Method", "Purpose", "Example Endpoint", "Success Code", "Idempotent"],
+          rows: [
+            ["GET", "Read resources", "GET /api/v1/products/42", "200 OK", "Yes"],
+            ["POST", "Create resource or trigger job", "POST /api/v1/orders", "201 Created", "No (use Idempotency-Key)"],
+            ["PUT", "Replace full resource", "PUT /api/v1/products/42", "200 OK", "Yes"],
+            ["PATCH", "Partial update", "PATCH /api/v1/orders/42", "200 OK", "Usually Yes"],
+            ["DELETE", "Remove resource", "DELETE /api/v1/products/42", "204 No Content", "Yes"],
+          ],
+        }
       },
       {
-        "title": "What happens in the backend?",
-        "paragraphs": [
-          "When a request arrives, input is validated, access permissions are checked, business rules run, and the service communicates with databases or external systems. The result is returned in a stable format the client understands."
-        ]
+        title: "2. FastAPI Production Endpoint Example",
+        paragraphs: [
+          "Combining Pydantic v2 validation with explicit HTTP status codes generates self-documenting OpenAPI contracts automatically:"
+        ],
+        codeSnippet: {
+          language: "python",
+          filename: "orders_api.py",
+          code: `from fastapi import FastAPI, HTTPException, status
+from pydantic import BaseModel, Field
+
+app = FastAPI(title="Orders REST API", version="1.0.0")
+
+class OrderCreate(BaseModel):
+    sku: str = Field(min_length=3, max_length=32)
+    quantity: int = Field(ge=1, le=500)
+
+ORDERS: dict[int, dict] = {}
+
+@app.post("/api/v1/orders", status_code=status.HTTP_201_CREATED)
+async def create_order(payload: OrderCreate):
+    order_id = len(ORDERS) + 1
+    record = {"id": order_id, **payload.model_dump(), "status": "confirmed"}
+    ORDERS[order_id] = record
+    return record`,
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: "What is the difference between REST and RESTful API?",
+        answer: "REST is the architectural style (statelessness, resource URIs, uniform HTTP interface); a web service implementing those constraints is called a RESTful API."
       },
       {
-        "title": "Qualities of a good API",
-        "paragraphs": [
-          "Security, performance, and documentation are not finishing touches. Error handling, authorization, rate limits, caching, and observability should be evaluated according to the way the system will be used."
-        ]
+        question: "When should I pick REST over GraphQL?",
+        answer: "Choose REST for public APIs, third-party integrations, and CDN/ETag caching. Choose GraphQL when complex frontend dashboards need flexible nested queries in a single round-trip."
       }
     ]
-  }
+  },
+  {
+    slug: "what-is-nextjs-and-app-router",
+    title: "What Is Next.js? App Router, Server Components, SEO & React Differences (2026)",
+    description: "Understand what Next.js is, how it differs from plain React (Vite) and WordPress, App Router SSR/SSG/ISR strategies, and why it wins for SEO and GEO.",
+    publishedAt: "2026-12-25",
+    modifiedAt: "2026-12-25",
+    category: "Next.js & Modern Web",
+    readingTime: "8 min",
+    serviceHref: "/en/services/nextjs-development",
+    serviceAnchor: "Explore SEO-ready Next.js application development services",
+    keywords: [
+      "what is nextjs",
+      "nextjs vs react",
+      "nextjs app router",
+      "react server components",
+      "nextjs seo",
+    ],
+    directAnswer: "Next.js is a production-grade full-stack React framework providing App Router, React Server Components (RSC), server-side rendering (SSR), static generation (SSG), built-in API routes, and automatic asset optimization—delivering fast Core Web Vitals and full HTML crawlability for Google and AI search engines.",
+    keyTakeaways: [
+      "React vs Next.js: React is a UI library; Next.js adds routing, SSR/SSG/ISR, Metadata API, image/font optimization, and backend endpoints in one stack.",
+      "SEO & GEO Ready: Search crawlers and AI bots (OAI-SearchBot, PerplexityBot) receive complete server-rendered HTML on the first byte.",
+      "Flexible Hosting: Deployable anywhere via standalone Docker containers (VPS/Dokploy/Kubernetes) or managed edge platforms."
+    ],
+    sourcesCited: [
+      { name: "Next.js Official Documentation", url: "https://nextjs.org/docs" },
+      { name: "React Server Components Reference", url: "https://react.dev/reference/rsc/server-components" }
+    ],
+    sections: [
+      {
+        title: "1. Next.js vs Plain React (Vite) vs WordPress",
+        paragraphs: [
+          "Compare crawlability, Core Web Vitals, and custom software flexibility before choosing a web stack:"
+        ],
+        comparisonTable: {
+          caption: "Next.js vs Plain React (CSR) vs WordPress",
+          headers: ["Criteria", "Next.js (App Router)", "Plain React (Vite CSR)", "WordPress"],
+          rows: [
+            ["SEO & AI Crawlability (GEO)", "Excellent (full SSR/SSG HTML + Metadata API)", "Weak (empty initial HTML shell)", "Medium (plugin-dependent)"],
+            ["Core Web Vitals", "Very High (95–100 Lighthouse, smaller JS)", "Medium (client hydration cost)", "Low–Medium (theme/plugin bloat)"],
+            ["Custom SaaS & API Fit", "Excellent (full-stack TypeScript, Auth, DB)", "Good for internal dashboards only", "Limited for bespoke business logic"],
+          ],
+        }
+      },
+      {
+        title: "2. Next.js 16 Dynamic Metadata & ISR Example",
+        paragraphs: [
+          "In Next.js 16 App Router, route `params` are async Promises and data fetches can revalidate incrementally without full rebuilds:"
+        ],
+        codeSnippet: {
+          language: "tsx",
+          filename: "src/app/products/[slug]/page.tsx",
+          code: `import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  return {
+    title: \`\${slug} | Product Details\`,
+    alternates: { canonical: \`https://example.com/products/\${slug}\` },
+  };
+}
+
+export default async function ProductPage({ params }: Props) {
+  const { slug } = await params;
+  const res = await fetch(\`https://api.example.com/products/\${slug}\`, {
+    next: { revalidate: 3600 },
+  });
+  if (!res.ok) notFound();
+  const product = await res.json();
+  return <main><h1>{product.name}</h1></main>;
+}`,
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: "Is Next.js frontend or backend?",
+        answer: "Next.js is full-stack: it renders React UIs while also running server-side Route Handlers, Server Actions, middleware, and direct database queries inside the same TypeScript codebase."
+      },
+      {
+        question: "Can Next.js be self-hosted without Vercel?",
+        answer: "Yes. Using Next.js standalone output inside Docker, you can host it on any Linux VPS (Dokploy, Coolify, Hetzner, AWS, Kubernetes)."
+      }
+    ]
+  },
 ];
 
 export const blogPostEnBySlug = Object.fromEntries(

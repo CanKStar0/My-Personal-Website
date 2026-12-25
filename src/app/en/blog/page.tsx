@@ -6,8 +6,9 @@ import { Navbar } from "@/components/navbar";
 import { SiteFooter } from "@/components/site-footer";
 import { blogPostsEn } from "@/lib/blog-en";
 import { createMetadata } from "@/lib/seo";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const POSTS_PER_PAGE = 18;
+const POSTS_PER_PAGE = 30;
 
 const PILLAR_GUIDES_EN = [
   {
@@ -21,28 +22,49 @@ const PILLAR_GUIDES_EN = [
     title: "Generative Engine Optimization (GEO): Winning AI Citations",
   },
   {
-    href: "/en/blog/llm-red-teaming-automated-vulnerability-testing",
-    badge: "AI Security",
-    title: "LLM Red Teaming & Automated Vulnerability Testing Guide",
+    href: "/en/blog/what-is-nextjs-and-app-router",
+    badge: "Next.js 16",
+    title: "What Is Next.js? App Router, SSR, SEO & React Architecture",
   },
   {
-    href: "/en/blog/resilient-web-scraping-architecture-and-business-use-cases",
+    href: "/en/blog/what-is-web-scraping",
     badge: "Web Scraping",
-    title: "Resilient Web Scraping Architecture & Business Use Cases",
+    title: "What Is Web Scraping? Playwright, Python & Data Pipelines",
   },
 ] as const;
-
-export const metadata: Metadata = createMetadata({
-  title: "Software and Automation Blog",
-  description:
-    "Practical engineering guides on custom software, GEO SEO, AI coding agents, web scraping, APIs, and Next.js production architecture.",
-  path: "/en/blog",
-  locale: "en",
-});
 
 type Props = {
   searchParams: Promise<{ page?: string; category?: string; q?: string }>;
 };
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { page, category, q } = await searchParams;
+  const hasFilter = Boolean(category?.trim() || q?.trim() || (page && page !== "1"));
+
+  if (hasFilter) {
+    const label = category?.trim() || (q?.trim() ? `"${q.trim()}"` : `Page ${page}`);
+    return {
+      title: { absolute: `Blog — ${label} | ${SITE_NAME}` },
+      description:
+        "Practical engineering guides on custom software, GEO SEO, AI coding agents, web scraping, APIs, and Next.js production architecture.",
+      alternates: {
+        canonical: `${SITE_URL}/en/blog`,
+      },
+      robots: {
+        index: false,
+        follow: true,
+      },
+    };
+  }
+
+  return createMetadata({
+    title: "Software and Automation Blog",
+    description:
+      "Practical engineering guides on custom software, GEO SEO, AI coding agents, web scraping, APIs, and Next.js production architecture.",
+    path: "/en/blog",
+    locale: "en",
+  });
+}
 
 export default async function EnglishBlogPage({ searchParams }: Props) {
   const { page: pageParam, category: categoryParam, q: queryParam } = await searchParams;

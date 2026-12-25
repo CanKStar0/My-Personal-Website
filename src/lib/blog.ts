@@ -4709,24 +4709,161 @@ python3 -m vllm.entrypoints.openai.api_server \\
   },
 
   // ==========================================
-  // ORİJİNAL İÇERİKLER
+  // TEMEL PİLLAR REHBERLER (YÜKSEK ARAMA NİYETİ)
   // ==========================================
   {
     slug: "web-scraping-nedir",
-    title: "Web Scraping Nedir? Nasıl Çalışır?",
-    description: "Web scraping'in ne olduğunu, hangi veri toplama problemlerinde kullanıldığını ve sürdürülebilir bir sistemin hangi katmanlardan oluştuğunu öğrenin.",
+    title: "Web Scraping Nedir? Nasıl Çalışır? (Python, Playwright ve Mimari Rehberi)",
+    description: "Web scraping nedir, nasıl yapılır, yasal sınırları nelerdir? Python, BeautifulSoup, Scrapy ve Playwright karşılaştırması, çalışan kod örneği ve üretim seviyesi veri hattı mimarisi.",
     publishedAt: "2026-08-13",
-    modifiedAt: "2026-08-17",
+    modifiedAt: "2026-12-25",
     category: "Web Scraping",
-    readingTime: "2 dk",
+    readingTime: "8 dk",
     serviceHref: "/hizmetler/web-scraping",
-    serviceAnchor: "Web scraping hizmeti ve veri toplama çözümlerini inceleyin",
-    sections: [
-      { title: "Web scraping ne demek?", paragraphs: ["Web scraping, web sayfalarındaki kamuya açık bilgilerin yazılım aracılığıyla alınması ve yapılandırılmış veriye dönüştürülmesidir. Bir insanın ürün adı, fiyat veya haber başlığı kopyaladığı işi otomatikleştirir.", "Asıl değer yalnızca sayfayı okumakta değil; veriyi düzenli biçimde toplamak, temizlemek, tekrarları ayıklamak ve başka bir sistemin kullanabileceği hale getirmektedir."] },
-      { title: "Temel çalışma akışı", paragraphs: ["Sistem hedef sayfayı talep eder, gerekli alanları seçer, kayıtları doğrular ve tanımlanan hedefe aktarır. JavaScript ile sonradan yüklenen sayfalarda Playwright gibi gerçek tarayıcı davranışı sağlayan araçlar gerekebilir."], items: ["Kaynağı ve erişim koşullarını analiz etme", "Gerekli alanları çıkarma", "Veriyi temizleme ve standardize etme", "API veya veritabanına aktarma", "Hata ve kaynak değişikliklerini izleme"] },
-      { title: "Web scraping ile API arasındaki fark", paragraphs: ["API, veri sahibinin tanımladığı resmi ve yapılandırılmış erişim yoludur. Uygun bir API varsa çoğu zaman ilk tercih odur. Web scraping ise API sunulmayan veya ihtiyacı karşılamayan kamuya açık sayfalarda devreye girer.", "Üretim sistemlerinde seçim; kullanım koşulları, veri güncelliği, bakım maliyeti ve hata toleransı birlikte değerlendirilerek yapılmalıdır."] },
-      { title: "Sürdürülebilir sistem neden önemlidir?", paragraphs: ["Sayfa yapıları değişebilir, ağ hataları oluşabilir ve aynı kayıt birden fazla kez görülebilir. Bu nedenle zamanlama, yeniden deneme, kayıt tutma, önbellek ve veri doğrulama katmanları tek seferlik bir script ile üretim sistemi arasındaki temel farktır."] },
+    serviceAnchor: "Özel web scraping ve otomatik veri toplama hizmetini inceleyin",
+    keywords: [
+      "web scraping nedir",
+      "web scraping",
+      "python web scraping",
+      "playwright web scraping",
+      "veri kazima nedir",
+      "otomatik veri toplama",
     ],
+    directAnswer: "Web scraping (web kazıma), web sitelerindeki kamuya açık verilerin yazılım botları aracılığıyla otomatik olarak okunması, temizlenmesi ve JSON, CSV, Excel, veritabanı veya REST API gibi yapılandırılmış formatlara dönüştürülmesidir.",
+    keyTakeaways: [
+      "Kopyala-Yapıştır Değil, Veri Hattı: Üretim kalitesinde web scraping; veri çekme, tekilleştirme, şema doğrulama, zamanlama ve hata izleme katmanlarından oluşur.",
+      "Doğru Araç Seçimi: Statik HTML sayfalar için HTTP istemcisi + BeautifulSoup/Selectolax, JavaScript ile yüklenen SPA siteler için Playwright, milyonlarca sayfalık taramalar için Scrapy tercih edilir.",
+      "Resmi API vs Scraping: Hedef sitenin ihtiyacınızı karşılayan resmi bir API'si varsa her zaman ilk tercih API olmalıdır; API yoksa veya eksikse kamuya açık verilerde scraping devreye girer.",
+      "Hukuki & Etik Sınırlar: Giriş gerektirmeyen kamuya açık veriler, rate-limit saygısı ve KVKK/GDPR kapsamında kişisel veri (PII) toplamama ilkesi temel kurallardır."
+    ],
+    sourcesCited: [
+      { name: "Playwright Official Documentation", url: "https://playwright.dev/python/docs/intro" },
+      { name: "MDN Web Docs: Robots.txt & Web Crawlers", url: "https://developer.mozilla.org/en-US/docs/Glossary/Crawler" },
+      { name: "Haber Portalı TR: 150+ Kaynaklı Otonom Scraping Vaka Çalışması", url: "https://canpolatkaya.com/projeler/haber-portali" }
+    ],
+    sections: [
+      {
+        title: "1. Web Scraping Ne Demek ve Hangi Problemleri Çözer?",
+        paragraphs: [
+          "Web scraping (Türkçede web kazıma veya web veri çekme), bir insanın tarayıcıda tek tek gezip kopyalayacağı kamuya açık bilgileri (ürün fiyatı, stok durumu, haber akışı, ilan veya teknik katalog) otomatik bir yazılım hattıyla düzenli aralıklarla toplamasıdır.",
+          "Gerçek ticari projelerde asıl zorluk bir sayfayı ilk kez okumak değil; hedef sitenin HTML yapısı değiştiğinde kırılmayan, aynı kaydı iki kez yazmayan, Redis kuyruğuyla kontrollü hızda çalışan ve doğrudan PostgreSQL/MongoDB veya REST API besleyen sürdürülebilir bir veri hattı (data pipeline) kurmaktır."
+        ],
+        items: [
+          "E-Ticaret Rakip Fiyat ve Stok Takibi: Pazaryeri ve rakip mağazalardaki fiyat kırılmalarında anlık WhatsApp/E-posta alarmı.",
+          "Katalog ve Ürün Veri Aktarımı: Tedarikçi veya XML/HTML kataloglarından varyantlı ürünlerin temizlenerek e-ticaret altyapısına aktarılması.",
+          "Haber, Finans ve B2B İstihbarat (DaaS): 150+ kaynaktan gelen verinin tekilleştirilip AI ile özetlenmesi (ör. Haber Portalı TR mimarisi).",
+          "Arama Motoru & Pazar Araştırması: Kamuya açık dizin, yorum ve trend verilerinin düzenli raporlanması."
+        ]
+      },
+      {
+        title: "2. Web Scraping Nasıl Çalışır? (5 Adımlı Üretim Akışı)",
+        paragraphs: [
+          "Sağlam bir web scraping sistemi beş ardışık katmandan oluşur: istek/oturum katmanı, ayrıştırma (parsing), şema doğrulama (Pydantic/Zod), kalıcı depolama ve gözlemlenebilirlik.",
+          "İlk aşamada hedef sayfanın veriyi ham HTML içinde mi yoksa arka plandaki bir XHR/JSON endpoint'inden mi yüklediği incelenir. Çoğu modern sitede ağ trafiğindeki JSON yanıtını doğrudan yakalamak (protocol interception), tüm DOM'u render etmekten 10 kat daha hızlı ve ucuzdur."
+        ],
+        items: [
+          "1. Hedef Analizi: robots.txt, rate-limit sınırları, SSR vs SPA (JavaScript) yapısı ve JSON endpoint kontrolü.",
+          "2. Veri Çekme (Fetch / Render): Statik sayfalarda httpx/aiohttp, dinamik SPA'larda Playwright Async tarayıcı havuzu.",
+          "3. Ayrıştırma ve Temizleme: CSS/XPath seçicilerle alanların çıkarılması, para birimi/tarih/birim standardizasyonu.",
+          "4. Tekilleştirme ve Doğrulama: Hash/SKU bazlı yinelenen kayıt kontrolü ve Pydantic/Zod şema doğrulaması.",
+          "5. Teslim ve İzleme: PostgreSQL, MongoDB, REST API veya Excel/CSV çıktısı + seçici kırılma alarmları."
+        ]
+      },
+      {
+        title: "3. Web Scraping Araçları Karşılaştırması: BeautifulSoup vs Scrapy vs Playwright",
+        paragraphs: [
+          "Her proje için tarayıcı açmak RAM ve sunucu maliyetini gereksiz yere şişirir; tersine JavaScript ile dolan bir sayfada sadece requests/BeautifulSoup kullanmak boş HTML döndürür. Aşağıdaki matris doğru aracı seçmenizi sağlar:"
+        ],
+        comparisonTable: {
+          caption: "Python & Node.js Web Scraping Araçları Karşılaştırması (2026)",
+          headers: ["Araç / Yöntem", "Dinamik JS Desteği", "Hız & Sunucu Maliyeti", "En İyi Kullanım Senaryosu"],
+          rows: [
+            ["httpx + BeautifulSoup / Selectolax", "Yok (yalnızca statik HTML)", "Çok yüksek, minimum RAM", "SSR bloglar, basit tablolar, hızlı prototipler"],
+            ["Scrapy (Python)", "Eklenti ile (scrapy-playwright)", "Çok yüksek (asenkron motor)", "Yüz binlerce sayfalık büyük katalog ve arşiv taramaları"],
+            ["Playwright (Python / Node.js)", "Tam (gerçek Chromium/Firefox)", "Orta–Yüksek (async havuz ile)", "Dinamik SPA'lar, sonsuz kaydırma, oturum ve filtreli siteler"],
+            ["Resmi REST / GraphQL API", "Gerekmez (doğrudan JSON)", "En yüksek ve en kararlı", "Veri sahibinin resmi API sunduğu her senaryo"],
+          ],
+        }
+      },
+      {
+        title: "4. Python Playwright ile Temiz Web Scraping Örneği",
+        paragraphs: [
+          "Aşağıdaki asenkron Python + Playwright örneği; gereksiz görsel ve font isteklerini engelleyerek bant genişliğini %70 azaltır, yapılandırılmış ürün verisini çeker ve temiz JSON çıktısı üretir:"
+        ],
+        codeSnippet: {
+          language: "python",
+          filename: "scraper_example.py",
+          code: `import asyncio
+from playwright.async_api import async_playwright
+
+async def scrape_catalog(url: str) -> list[dict]:
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=True)
+        context = await browser.new_context(locale="tr-TR")
+        page = await context.new_page()
+
+        # Performans: gereksiz görsel ve fontları engelle
+        await page.route(
+            "**/*",
+            lambda route: route.abort()
+            if route.request.resource_type in ("image", "font", "media")
+            else route.continue_(),
+        )
+
+        await page.goto(url, wait_until="domcontentloaded", timeout=20000)
+        await page.wait_for_selector("article.product-card", timeout=10000)
+
+        items = await page.eval_on_selector_all(
+            "article.product-card",
+            """cards => cards.map(c => ({
+                title: c.querySelector('h2')?.innerText.trim() || '',
+                price: c.querySelector('.price')?.innerText.trim() || '',
+                href: c.querySelector('a')?.href || ''
+            }))""",
+        )
+        await browser.close()
+        return items
+
+if __name__ == "__main__":
+    results = asyncio.run(scrape_catalog("https://example.com/catalog"))
+    print(f"Toplanan kayıt: {len(results)}")`,
+        },
+        callout: {
+          type: "tip",
+          title: "Üretim İpucu",
+          text: "150+ kaynaktan 60.000+ haber topladığımız Haber Portalı TR mimarisinde, görsel/font engelleme ve pre-hydration JSON yakalama ile tarayıcı bellek tüketimini %65'in üzerinde düşürdük."
+        }
+      },
+      {
+        title: "5. Web Scraping Yasal mı? KVKK ve Etik Sınırlar",
+        paragraphs: [
+          "Web scraping tek başına yasa dışı değildir; belirleyici olan hangi verinin, nasıl ve hangi amaçla toplandığıdır. Kamuya açık (oturum açma gerektirmeyen) fiyat, stok veya katalog verilerini hedef sunucuyu yormadan (rate-limit uyumlu) toplamak ile kişisel verileri (telefon, e-posta, TC kimlik) veya telifli içerikleri izinsiz kopyalamak hukuken tamamen farklıdır.",
+          "Kurumsal projelerde mutlaka KVKK/GDPR kişisel veri filtresi, makul istek aralığı (concurrency sınırı) ve kaynak sitenin hizmet şartlarının değerlendirilmesi gerekir."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Web scraping nedir, basitçe ne işe yarar?",
+        answer: "Web scraping, web sitelerindeki kamuya açık bilgileri elle kopyalamak yerine yazılım botlarıyla otomatik olarak çekip Excel, JSON, veritabanı veya API formatında düzenli veriye dönüştürme işlemidir."
+      },
+      {
+        question: "Web scraping için en iyi programlama dili hangisidir?",
+        answer: "Python (Playwright, Scrapy, BeautifulSoup, Pandas) ve Node.js/TypeScript (Playwright, Cheerio) web scraping ekosisteminde en güçlü iki seçenektir. Veri analizi ve AI entegrasyonu varsa Python, mevcut Next.js/JS backend ile bütünleşik çalışacaksa Node.js tercih edilir."
+      },
+      {
+        question: "Web scraping ile API arasındaki temel fark nedir?",
+        answer: "API, site sahibinin dış sistemler için resmi olarak açtığı yapılandırılmış veri kapısıdır. Web scraping ise resmi API bulunmadığında veya eksik alanlar olduğunda tarayıcının gördüğü kamuya açık sayfadan veri çıkarma yöntemidir."
+      },
+      {
+        question: "Web scraping yasal mı?",
+        answer: "Giriş duvarı arkasında olmayan kamuya açık verileri sunucuya aşırı yük bindirmeden toplamak genel olarak yaygındır; ancak KVKK/GDPR kapsamındaki kişisel verilerin (PII) izinsiz toplanması, telif ihlali veya erişim engellerinin kötüye kullanımı hukuki risk doğurur."
+      },
+      {
+        question: "Hedef sitenin tasarımı değişince scraper bozulur mu?",
+        answer: "Evet, amatör scriptler HTML sınıf adları değiştiğinde durur. Üretim seviyesindeki sistemlerde JSON-LD/XHR yakalama, yedek seçiciler (fallback selectors), şema doğrulama ve anlık Telegram/e-posta hata bildirimleri ile kesinti süresi minimuma indirilir."
+      }
+    ]
   },
   {
     slug: "ai-otomasyon-nedir",
@@ -4747,20 +4884,254 @@ python3 -m vllm.entrypoints.openai.api_server \\
   },
   {
     slug: "rest-api-nedir",
-    title: "REST API Nedir? Backend Sistemlerinde Nasıl Çalışır?",
-    description: "REST API'nin temel mantığını, istemci-backend iletişimini ve güvenilir bir API tasarımında önemli olan sözleşmeleri anlaşılır biçimde inceleyin.",
+    title: "REST API Nedir? Nasıl Çalışır? (HTTP Metodları, Durum Kodları ve Örnek Mimari)",
+    description: "REST API nedir, HTTP metodları (GET, POST, PUT, DELETE) ve durum kodları nasıl kullanılır? FastAPI örneği, REST vs GraphQL farkları ve güvenli backend API tasarım rehberi.",
     publishedAt: "2026-08-13",
-    modifiedAt: "2026-08-17",
+    modifiedAt: "2026-12-25",
     category: "API & Backend",
-    readingTime: "2 dk",
+    readingTime: "7 dk",
     serviceHref: "/hizmetler/api-gelistirme",
     serviceAnchor: "API geliştirme ve sistem entegrasyonu hizmetini inceleyin",
-    sections: [
-      { title: "API ne işe yarar?", paragraphs: ["API, iki yazılım bileşeninin hangi istek ve yanıt biçimleriyle iletişim kuracağını tanımlar. Web arayüzü, mobil uygulama, ödeme sağlayıcısı veya veri servisi bu sözleşme üzerinden güvenilir biçimde veri alışverişi yapar."] },
-      { title: "REST yaklaşımı", paragraphs: ["REST API'lerde veriler kaynaklar olarak modellenir ve HTTP yöntemleriyle okunur veya değiştirilir. URL yapısı, durum kodları ve yanıt biçimleri tutarlı olduğunda farklı ekipler entegrasyonu daha kolay sürdürebilir."], items: ["GET: kaynak okuma", "POST: yeni işlem veya kaynak oluşturma", "PUT/PATCH: güncelleme", "DELETE: kaynak silme", "HTTP durum kodları: sonucun açıkça bildirilmesi"] },
-      { title: "Backend tarafında neler olur?", paragraphs: ["İstek alındığında veri doğrulanır, erişim yetkisi kontrol edilir, iş kuralları çalıştırılır ve veritabanı ya da başka servislerle iletişim kurulur. Sonuç, istemcinin anlayacağı kararlı bir yapıyla döndürülür."] },
-      { title: "İyi API tasarımının ölçütleri", paragraphs: ["Güvenlik, performans ve dokümantasyon sonradan eklenen ayrıntılar değildir. Tutarlı hata yönetimi, yetkilendirme, oran sınırlama, önbellek ve izlenebilirlik sistemin kullanım biçimine göre baştan değerlendirilir."] },
+    keywords: [
+      "rest api nedir",
+      "rest nedir",
+      "restful api",
+      "http durum kodlari",
+      "api gelistirme",
+      "rest vs graphql",
     ],
+    directAnswer: "REST API (Representational State Transfer Application Programming Interface), web ve mobil uygulamaların standart HTTP metodları (GET, POST, PUT, PATCH, DELETE) ve genellikle JSON formatı üzerinden backend sunucularla durumsuz (stateless) biçimde veri alışverişi yapmasını sağlayan mimari standarttır.",
+    keyTakeaways: [
+      "Kaynak Odaklı Tasarım: REST'te her varlık (/api/orders, /api/products/42) benzersiz bir URL ile temsil edilir; yapılacak işlem URL'de değil HTTP metodunda belirtilir.",
+      "Durumsuzluk (Stateless): Her istek kendi kimlik doğrulama bilgisini (Bearer JWT / API Key) taşır; sunucu oturum belleği tutmadığı için yatay ölçekleme kolaylaşır.",
+      "Doğru HTTP Durum Kodları: Her yanıtı 200 OK ile dönmek yerine 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found ve 429 Too Many Requests kullanılmalıdır.",
+      "Üretim Güvenliği: Şema doğrulama (Pydantic/Zod), Redis tabanlı Rate Limiting, idempotency anahtarı ve OpenAPI (Swagger) dokümantasyonu kurumsal API'nin temelidir."
+    ],
+    sourcesCited: [
+      { name: "MDN Web Docs: HTTP Request Methods & Status Codes", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods" },
+      { name: "OpenAPI Specification (Swagger)", url: "https://spec.openapis.org/oas/latest.html" },
+      { name: "FindFreeAPI: 1000+ Doğrulanmış Açık REST API Dizini", url: "https://findfreeapi.com" }
+    ],
+    sections: [
+      {
+        title: "1. REST ve REST API Ne Demek?",
+        paragraphs: [
+          "API (Uygulama Programlama Arayüzü), iki farklı yazılımın birbiriyle hangi kurallarla konuşacağını belirleyen sözleşmedir. REST (Representational State Transfer) ise bu iletişimi HTTP protokolünün doğal kuralları üzerine kuran en yaygın mimari yaklaşımdır.",
+          "Bir Next.js web sitesi, mobil uygulama, ERP yazılımı veya ödeme geçidi (PayTR, İyzico, Stripe) aynı REST API'ye bağlanarak veritabanı detaylarını bilmeden güvenli biçimde sipariş oluşturabilir, stok sorgulayabilir veya rapor çekebilir."
+        ]
+      },
+      {
+        title: "2. Temel HTTP Metodları ve Durum Kodları Tablosu",
+        paragraphs: [
+          "Temiz bir REST API tasarımında uç noktalar fiil değil isim (/orders) olur; eylem HTTP metoduyla, sonuç ise standart durum koduyla bildirilir:"
+        ],
+        comparisonTable: {
+          caption: "REST API HTTP Metodları, Kullanım Amacı ve Beklenen Durum Kodları",
+          headers: ["HTTP Metodu", "İşlem", "Örnek Endpoint", "Başarı Durum Kodu", "Idempotent mi?"],
+          rows: [
+            ["GET", "Kaynak listeleme veya okuma", "GET /api/v1/products/42", "200 OK", "Evet"],
+            ["POST", "Yeni kaynak veya işlem oluşturma", "POST /api/v1/orders", "201 Created", "Hayır (Idempotency-Key önerilir)"],
+            ["PUT", "Kaynağın tamamını değiştirme", "PUT /api/v1/products/42", "200 OK", "Evet"],
+            ["PATCH", "Kaynağın belirli alanını güncelleme", "PATCH /api/v1/orders/42", "200 OK", "Genellikle Evet"],
+            ["DELETE", "Kaynağı silme", "DELETE /api/v1/products/42", "204 No Content", "Evet"],
+          ],
+        }
+      },
+      {
+        title: "3. FastAPI ile Üretim Seviyesinde REST API Örneği",
+        paragraphs: [
+          "Aşağıdaki Python FastAPI örneği; Pydantic v2 doğrulaması, doğru 201 durum kodu ve otomatik OpenAPI dokümantasyonu ile temiz bir REST endpoint'inin nasıl yazıldığını gösterir:"
+        ],
+        codeSnippet: {
+          language: "python",
+          filename: "orders_api.py",
+          code: `from fastapi import FastAPI, HTTPException, status
+from pydantic import BaseModel, Field
+
+app = FastAPI(title="Orders REST API", version="1.0.0")
+
+class OrderCreate(BaseModel):
+    sku: str = Field(min_length=3, max_length=32)
+    quantity: int = Field(ge=1, le=500)
+
+ORDERS: dict[int, dict] = {}
+
+@app.post("/api/v1/orders", status_code=status.HTTP_201_CREATED)
+async def create_order(payload: OrderCreate):
+    order_id = len(ORDERS) + 1
+    record = {"id": order_id, **payload.model_dump(), "status": "confirmed"}
+    ORDERS[order_id] = record
+    return record
+
+@app.get("/api/v1/orders/{order_id}")
+async def get_order(order_id: int):
+    if order_id not in ORDERS:
+        raise HTTPException(status_code=404, detail="Order not found")
+    return ORDERS[order_id]`,
+        }
+      },
+      {
+        title: "4. REST API vs GraphQL vs Webhooks: Ne Zaman Hangisi?",
+        paragraphs: [
+          "Her sistemde aynı protokol ideal değildir. Kamuya açık entegrasyonlarda HTTP önbellekleme (ETag/CDN) avantajıyla REST API liderdir; karmaşık ilişkisel arayüz sorgularında GraphQL, olay tetiklemeli bildirimlerde (ödeme onayı, kargo güncellemesi) Webhook tercih edilir."
+        ],
+        comparisonTable: {
+          caption: "REST API vs GraphQL vs Webhook Karşılaştırması",
+          headers: ["Mimari", "Güçlü Yanı", "Önbellekleme (CDN/ETag)", "İdeal Senaryo"],
+          rows: [
+            ["REST API", "Evrensel standart, basit hata ayıklama, kolay dokümantasyon", "Doğal HTTP Cache & ETag 304", "Public API, ERP/ödeme entegrasyonu, mikroservisler"],
+            ["GraphQL", "Tek istekte yalnızca gereken alanları çekme", "İstemci/özel cache gerektirir", "Çok derin ilişkisel SaaS dashboard'ları"],
+            ["Webhook", "Anlık olay bildirimi (polling maliyetini sıfırlar)", "Geçerli değil (push modeli)", "PayTR/İyzico/Stripe ödeme onayı, sipariş durumu"],
+          ],
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: "REST nedir, RESTful API ile farkı nedir?",
+        answer: "REST mimari ilkeler bütünüdür (stateless, tek tip arayüz, kaynak tabanlı URL). Bu ilkelere sadık kalarak geliştirilen web servislerine RESTful API veya kısaca REST API denir."
+      },
+      {
+        question: "REST API güvenliği nasıl sağlanır?",
+        answer: "HTTPS (TLS) zorunluluğu, kısa ömürlü JWT veya API Key doğrulaması, rol bazlı yetkilendirme (RBAC), Redis tabanlı Rate Limiting, katı girdi doğrulaması (Pydantic/Zod) ve CORS kısıtlamalarıyla sağlanır."
+      },
+      {
+        question: "REST API yanıt süresi nasıl hızlandırılır?",
+        answer: "Sık okunan endpoint'lerde Redis önbellekleme, ETag/304 Not Modified başlıkları, veritabanı indeksleme, connection pooling ve sayfalama (cursor pagination) ile yanıt süreleri 20–50ms bandına indirilir."
+      }
+    ]
+  },
+  {
+    slug: "next-js-nedir",
+    title: "Next.js Nedir? App Router, SSR, SEO ve React Farkları (2026 Rehberi)",
+    description: "Next.js nedir, ne işe yarar ve React'tan farkı nedir? Next.js 16 App Router, Server Components, SEO/GEO avantajları, Core Web Vitals ve gerçek kod örneğiyle kapsamlı Türkçe rehber.",
+    publishedAt: "2026-12-25",
+    modifiedAt: "2026-12-25",
+    category: "Next.js & Modern Web",
+    readingTime: "8 dk",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
+    serviceAnchor: "SEO uyumlu ve yüksek hızlı Next.js geliştirme hizmetini inceleyin",
+    keywords: [
+      "next js nedir",
+      "nextjs nedir",
+      "next.js react farki",
+      "next.js app router",
+      "next.js seo",
+      "server components",
+    ],
+    directAnswer: "Next.js, React tabanlı üretim seviyesi (production-grade) bir full-stack web framework'üdür; Server Components, sunucu tarafı oluşturma (SSR), statik site üretimi (SSG), yerleşik API rotaları ve otomatik görsel/font optimizasyonu sayesinde hem çok hızlı hem de Google ve AI arama motorları için %100 SEO uyumlu web uygulamaları geliştirmeyi sağlar.",
+    keyTakeaways: [
+      "React vs Next.js: React yalnızca kullanıcı arayüzü kütüphanesidir; Next.js ise routing, SSR/SSG, metadata/SEO, önbellekleme ve backend API katmanını tek çatıda sunar.",
+      "App Router & Server Components (RSC): Sayfanın ağır veri çekme ve HTML oluşturma işi sunucuda yapılır; tarayıcıya giden JavaScript boyutu küçülür ve LCP hızlanır.",
+      "SEO & GEO Avantajı: Ham React (CSR) uygulamalarının aksine Next.js sayfaları Googlebot ve AI tarayıcılarına (OAI-SearchBot, PerplexityBot) tam dolu HTML olarak anında teslim edilir.",
+      "Full-Stack Yetenek: Route Handlers (/api/*), Server Actions ve Middleware ile ek sunucu kurmadan çok dilli (i18n) veya multi-tenant SaaS mimarileri kurulabilir."
+    ],
+    sourcesCited: [
+      { name: "Next.js Official Documentation (App Router)", url: "https://nextjs.org/docs" },
+      { name: "React Official Documentation: Server Components", url: "https://react.dev/reference/rsc/server-components" },
+      { name: "Web.dev: Core Web Vitals Optimization", url: "https://web.dev/articles/vitals" }
+    ],
+    sections: [
+      {
+        title: "1. Next.js Nedir ve Neden React Tek Başına Yetmez?",
+        paragraphs: [
+          "React, etkileşimli arayüz bileşenleri geliştirmek için dünyanın en yaygın JavaScript kütüphanesidir; ancak tek başına kullanıldığında (örneğin klasik CSR/Vite kurulumuyla) sayfalar tarayıcıda boş bir HTML iskeleti olarak açılır ve içerik JavaScript çalıştıktan sonra yüklenir.",
+          "Next.js bu eksikliği ortadan kaldırır: dosya sistemi tabanlı yönlendirme (App Router), sunucu tarafında HTML üretimi (SSR/SSG), yerleşik Metadata & OpenGraph API, otomatik görsel dönüştürme (WebP/AVIF) ve API Route katmanını kutudan çıktığı gibi sunar."
+        ]
+      },
+      {
+        title: "2. Next.js vs Saf React (Vite) vs WordPress Karşılaştırması",
+        paragraphs: [
+          "Yeni bir kurumsal web sitesi, e-ticaret vitrini veya SaaS ürünü planlarken hangi altyapının ne zaman doğru seçim olduğunu aşağıdaki tabloda net görebilirsiniz:"
+        ],
+        comparisonTable: {
+          caption: "Next.js vs Saf React (CSR) vs WordPress Teknik Karşılaştırması",
+          headers: ["Kriter", "Next.js (App Router)", "Saf React (Vite CSR)", "WordPress"],
+          rows: [
+            ["SEO & AI Tarama (GEO)", "Mükemmel (tam SSR/SSG HTML + dinamik metadata)", "Zayıf (JS render gerektirir, ilk HTML boştur)", "Orta (eklentilere bağlı, hız arttıkça karmaşıklaşır)"],
+            ["Sayfa Hızı (Core Web Vitals)", "Çok Yüksek (95–100 PageSpeed, RSC ile az JS)", "Orta (büyük JS bundle indirme maliyeti)", "Düşük–Orta (tema ve eklenti şişkinliği riski)"],
+            ["Özel Yazılım & SaaS Uyumu", "Mükemmel (API, Auth, Multi-Tenant, DB)", "İyi (yalnızca panel/dashboard için)", "Sınırlı (kurumsal özel iş mantığında zorlanır)"],
+            ["Güvenlik & Bakım", "Yüksek (statik/edge dağıtım, sıfır eklenti açığı)", "Yüksek", "Sürekli eklenti ve çekirdek güncellemesi ister"],
+          ],
+        }
+      },
+      {
+        title: "3. Next.js App Router, SSR, SSG ve ISR Farkları",
+        paragraphs: [
+          "Next.js'in en güçlü yanı, aynı uygulama içinde her sayfa için farklı render stratejisi seçebilmenizdir:",
+          "Statik içerikler (hizmet sayfaları, blog yazıları) derleme anında HTML olarak üretilir (SSG) ve milisaniyeler içinde açılır. Sık değişen ürün veya fiyat sayfaları belirli aralıklarla arka planda yenilenir (ISR). Kullanıcıya özel yönetim panelleri ise anlık sunucu verisiyle render edilir (SSR)."
+        ],
+        items: [
+          "SSG (Static Site Generation): Blog ve kurumsal sayfalar için sıfır sunucu beklemesi (<50ms TTFB).",
+          "ISR (Incremental Static Regeneration): Binlerce ürün/ilan sayfasını siteyi baştan derlemeden güncel tutma.",
+          "SSR (Server-Side Rendering): Kişiselleştirilmiş veya anlık veriye dayalı dinamik ekranlar.",
+          "RSC (React Server Components): Veritabanı ve gizli API anahtarlarını tarayıcıya sızdırmadan sunucuda çalıştırma."
+        ]
+      },
+      {
+        title: "4. Next.js 16 SEO ve Server Component Kod Örneği",
+        paragraphs: [
+          "Aşağıdaki örnekte Next.js 16 App Router'da asenkron `params` ile dinamik SEO `generateMetadata` ve veriyi doğrudan sunucuda çeken bir Server Component yapısı görülmektedir:"
+        ],
+        codeSnippet: {
+          language: "tsx",
+          filename: "src/app/products/[slug]/page.tsx",
+          code: `import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  return {
+    title: \`\${slug} | Ürün Detayı\`,
+    alternates: { canonical: \`https://example.com/products/\${slug}\` },
+  };
+}
+
+export default async function ProductPage({ params }: Props) {
+  const { slug } = await params;
+  const res = await fetch(\`https://api.example.com/products/\${slug}\`, {
+    next: { revalidate: 3600 }, // ISR: saatte bir tazele
+  });
+  if (!res.ok) notFound();
+  const product = await res.json();
+
+  return (
+    <main>
+      <h1>{product.name}</h1>
+      <p>{product.description}</p>
+    </main>
+  );
+}`,
+        }
+      },
+      {
+        title: "5. Next.js Hangi Projelerde Tercih Edilmelidir?",
+        paragraphs: [
+          "Organik Google trafiğinin ve yapay zekâ aramalarının (GEO) kritik olduğu kurumsal siteler, yüksek dönüşümlü e-ticaret vitrinleri, çok kiracılı (multi-tenant) SaaS platformları ve yapay zekâ arayüzleri için Next.js bugün en dengeli mühendislik tercihidir.",
+          "Gerçek üretim kanıtı olarak çok kiracılı restoran SaaS platformu MyRestaurantBoss, 1.000+ API dizini FindFreeAPI ve bu kişisel portföyün tamamı Next.js App Router + TypeScript mimarisiyle çalışmaktadır."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Next.js nedir, frontend mi yoksa backend midir?",
+        answer: "Next.js hem frontend hem backend yeteneklerini birleştiren full-stack bir React framework'üdür. Arayüzü React ile geliştirirken aynı proje içinde API uç noktaları (Route Handlers), Server Actions ve veritabanı sorguları yazabilirsiniz."
+      },
+      {
+        question: "Next.js öğrenmek için önce React bilmek şart mı?",
+        answer: "Evet. Next.js, React'ın bileşen (component), props, state ve hook yapısının üzerine kuruludur; temel React bilgisi olmadan Next.js'te verimli çalışmak zordur."
+      },
+      {
+        question: "Next.js SEO açısından neden bu kadar avantajlı?",
+        answer: "Sayfaları sunucuda tam HTML olarak oluşturduğu (SSR/SSG) için Googlebot ve ChatGPT/Perplexity botları içeriği anında okur; ayrıca yerleşik Metadata API, dinamik sitemap.xml, OpenGraph görsel üretimi ve hızlı Core Web Vitals skorları sağlar."
+      },
+      {
+        question: "Next.js projesi sadece Vercel'de mi barındırılır?",
+        answer: "Hayır. Next.js standalone Docker imajıyla kendi VPS sunucunuzda (Dokploy, Coolify, Kubernetes, AWS, Hetzner) veya Cloudflare/Vercel üzerinde özgürce barındırılabilir."
+      }
+    ]
   },
 ];
 
