@@ -1,6 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 
+export const MAX_PUBLIC_CATALOG_ITEMS = 16;
+export const MAX_PUBLIC_SEARCH_RESULTS = 6;
+export const MAX_PUBLIC_VEHICLE_PRODUCTS = 8;
+export const MAX_PUBLIC_DETAIL_OEMS = 6;
+export const MAX_PUBLIC_DETAIL_RIVALS = 8;
+export const MAX_PUBLIC_DETAIL_VEHICLES = 8;
+export const MAX_PUBLIC_SAMPLE_ROWS = 24;
+
 export interface B2BWunderProduct {
   slug: string;
   wunder_code: string;
@@ -31,6 +39,10 @@ export interface B2BProductDetail {
   oems: { brand: string; code: string }[];
   rivals: { brand: string; code: string }[];
   vehicles: B2BProductVehicle[];
+  totalOems: number;
+  totalRivals: number;
+  totalVehicles: number;
+  isPreviewCapped: true;
 }
 
 interface CompactProduct {
@@ -88,8 +100,8 @@ function toB2B(p: CompactProduct): B2BWunderProduct {
     net_price: p.np,
     oem_count: p.o.length,
     rival_count: p.r.length,
-    sample_oems: p.o.slice(0, 3).map(([brand, code]) => ({ brand, code })),
-    sample_rivals: p.r.slice(0, 3).map(([brand, code]) => ({ brand, code })),
+    sample_oems: p.o.slice(0, 2).map(([brand, code]) => ({ brand, code })),
+    sample_rivals: p.r.slice(0, 2).map(([brand, code]) => ({ brand, code })),
   };
 }
 
@@ -211,33 +223,52 @@ function sortByDataRichness(list: CompactProduct[]): CompactProduct[] {
   });
 }
 
-export function getB2BProducts(limit = 48): B2BWunderProduct[] {
+export function getB2BProducts(limit = MAX_PUBLIC_CATALOG_ITEMS): B2BWunderProduct[] {
+  const safeLimit = Math.min(Math.max(1, limit), MAX_PUBLIC_CATALOG_ITEMS);
   const all = loadCompactProducts();
-  return sortByDataRichness(all).slice(0, limit).map(toB2B);
+  return sortByDataRichness(all).slice(0, safeLimit).map(toB2B);
 }
 
+/**
+ * Anti-scraping hardened public catalog preview:
+ * Always capped to MAX_PUBLIC_CATALOG_ITEMS (page 1 only) so bulk pagination dumps are impossible.
+ */
 export function getB2BCategoryProducts(
   category: string,
   page = 1,
-  limit = 48
-): { products: B2BWunderProduct[]; total: number; page: number; hasMore: boolean } {
+  limit = MAX_PUBLIC_CATALOG_ITEMS
+): {
+  products: B2BWunderProduct[];
+  total: number;
+  page: number;
+  hasMore: boolean;
+  previewLocked: boolean;
+  previewLimit: number;
+} {
   const all = loadCompactProducts();
   const filtered =
     category && category !== "all"
       ? all.filter((p) => p.c === category)
       : all;
   const prioritized = sortByDataRichness(filtered);
-  const safePage = Math.max(1, page);
-  const start = (safePage - 1) * limit;
-  const end = start + limit;
+  const safeLimit = Math.min(Math.max(1, limit), MAX_PUBLIC_CATALOG_ITEMS);
+  const safePage = Math.max(1, Math.min(1, page));
+
   return {
-    products: prioritized.slice(start, end).map(toB2B),
+    products: prioritized.slice(0, safeLimit).map(toB2B),
     total: filtered.length,
     page: safePage,
-    hasMore: end < filtered.length,
+    hasMore: false,
+    previewLocked: filtered.length > safeLimit,
+    previewLimit: safeLimit,
   };
 }
 
+/**
+ * Anti-scraping hardened product detail preview:
+ * Returns exact verified counts (totalOems, totalRivals, totalVehicles) while capping exposed rows
+ * so a genuine buyer can verify data quality without allowing full-dataset extraction.
+ */
 export function getB2BProductDetail(slug: string): B2BProductDetail | null {
   const { b2bMap, compactMap } = getMaps();
   const b2b = b2bMap.get(slug);
@@ -246,30 +277,40 @@ export function getB2BProductDetail(slug: string): B2BProductDetail | null {
 
   const tree = loadVehicleTree();
   const vehicles: B2BProductVehicle[] = [];
+  let totalVehicles = 0;
+
   for (const [rawMake, models] of Object.entries(tree)) {
     const cleanMake = formatMakeDisplayName(rawMake);
     for (const [modelName, rows] of Object.entries(models)) {
       for (const [rawYear, engLabel, slugs] of rows) {
         if (slugs.includes(slug)) {
-          vehicles.push({
-            make: cleanMake,
-            model: modelName,
-            years: formatVehicleYearRange(rawYear),
-            engine: engLabel,
-          });
-          if (vehicles.length >= 60) break;
+          totalVehicles += 1;
+          if (vehicles.length < MAX_PUBLIC_DETAIL_VEHICLES) {
+            vehicles.push({
+              make: cleanMake,
+              model: modelName,
+              years: formatVehicleYearRange(rawYear),
+              engine: engLabel,
+            });
+          }
         }
       }
-      if (vehicles.length >= 60) break;
     }
-    if (vehicles.length >= 60) break;
   }
 
   return {
     product: b2b,
-    oems: raw.o.map(([brand, code]) => ({ brand, code })),
-    rivals: raw.r.map(([brand, code]) => ({ brand, code })),
+    oems: raw.o
+      .slice(0, MAX_PUBLIC_DETAIL_OEMS)
+      .map(([brand, code]) => ({ brand, code })),
+    rivals: raw.r
+      .slice(0, MAX_PUBLIC_DETAIL_RIVALS)
+      .map(([brand, code]) => ({ brand, code })),
     vehicles,
+    totalOems: raw.o.length,
+    totalRivals: raw.r.length,
+    totalVehicles,
+    isPreviewCapped: true,
   };
 }
 
@@ -291,30 +332,27 @@ function getUnifiedSearchIndex(): Map<string, Set<string>> {
   return idx;
 }
 
+/**
+ * Anti-scraping hardened code lookup:
+ * Exact normalized code match only (min 4 alphanumeric chars) and hard cap of 6 items.
+ * Substring/prefix scanning is intentionally disabled to prevent brute-force dumping.
+ */
 export function searchB2BProductsByCode(query: string): B2BWunderProduct[] {
   const qLoose = normalizeCodeLoose(query);
-  if (qLoose.length < 2) return [];
+  if (qLoose.length < 4) return [];
 
   const idx = getUnifiedSearchIndex();
   const { b2bMap } = getMaps();
-  const matchedSlugs = new Set<string>(idx.get(qLoose) ?? []);
-
-  if (matchedSlugs.size === 0 && qLoose.length >= 3) {
-    for (const [token, slugs] of idx.entries()) {
-      if (token.includes(qLoose)) {
-        for (const s of slugs) {
-          matchedSlugs.add(s);
-          if (matchedSlugs.size >= 40) break;
-        }
-      }
-      if (matchedSlugs.size >= 40) break;
-    }
-  }
+  const matchedSlugs = idx.get(qLoose);
+  if (!matchedSlugs || matchedSlugs.size === 0) return [];
 
   const out: B2BWunderProduct[] = [];
   for (const slug of matchedSlugs) {
     const p = b2bMap.get(slug);
-    if (p) out.push(p);
+    if (p) {
+      out.push(p);
+      if (out.length >= MAX_PUBLIC_SEARCH_RESULTS) break;
+    }
   }
   return out;
 }
@@ -418,6 +456,11 @@ function formatVehicleYearRange(raw: string): string {
   return trimmed;
 }
 
+/**
+ * Anti-scraping hardened vehicle cascade:
+ * Requires both make + model before returning any products, and caps returned products to 8
+ * while reporting totalMatched honestly.
+ */
 export function queryB2BVehicleCascade(
   make: string,
   model?: string,
@@ -428,11 +471,20 @@ export function queryB2BVehicleCascade(
   years: string[];
   engines: string[];
   products: B2BWunderProduct[];
+  totalMatched: number;
+  previewCapped: boolean;
 } {
   const tree = loadVehicleTree();
   const makeNode = tree[make];
   if (!makeNode) {
-    return { models: [], years: [], engines: [], products: [] };
+    return {
+      models: [],
+      years: [],
+      engines: [],
+      products: [],
+      totalMatched: 0,
+      previewCapped: false,
+    };
   }
 
   const models = Object.keys(makeNode).sort((a, b) => a.localeCompare(b, "tr"));
@@ -459,12 +511,13 @@ export function queryB2BVehicleCascade(
     yakit: 3,
   };
   const products: B2BWunderProduct[] = [];
-  for (const slug of matchedSlugs) {
-    const p = b2bMap.get(slug);
-    if (!p) continue;
-    // Skip TecDoc "LIFETIME-FILTER" non-serviceable placeholder stubs
-    if (p.wunder_code.toUpperCase().includes("LIFETIME-FILTER")) continue;
-    products.push(p);
+  if (model && makeNode[model]) {
+    for (const slug of matchedSlugs) {
+      const p = b2bMap.get(slug);
+      if (!p) continue;
+      if (p.wunder_code.toUpperCase().includes("LIFETIME-FILTER")) continue;
+      products.push(p);
+    }
   }
   products.sort(
     (a, b) =>
@@ -472,11 +525,16 @@ export function queryB2BVehicleCascade(
       a.wunder_code.localeCompare(b.wunder_code, "tr")
   );
 
+  const totalMatched = products.length;
+  const capped = products.slice(0, MAX_PUBLIC_VEHICLE_PRODUCTS);
+
   return {
     models,
     years: [...yearsSet].sort((a, b) => a.localeCompare(b, "tr")),
     engines: [...enginesSet].sort((a, b) => a.localeCompare(b, "tr")),
-    products,
+    products: capped,
+    totalMatched,
+    previewCapped: totalMatched > capped.length,
   };
 }
 
@@ -491,10 +549,11 @@ export interface SampleExportRow {
   gorsel_dosyasi: string;
 }
 
-export function getSampleDatasetRows(limit = 32): SampleExportRow[] {
+export function getSampleDatasetRows(limit = MAX_PUBLIC_SAMPLE_ROWS): SampleExportRow[] {
+  const safeLimit = Math.min(Math.max(1, limit), MAX_PUBLIC_SAMPLE_ROWS);
   const all = loadCompactProducts();
   const categories: CompactProduct["c"][] = ["yag", "hava", "kabin", "yakit"];
-  const perCategory = Math.max(1, Math.floor(limit / categories.length));
+  const perCategory = Math.max(1, Math.floor(safeLimit / categories.length));
   const picked: CompactProduct[] = [];
 
   for (const cat of categories) {
@@ -502,18 +561,18 @@ export function getSampleDatasetRows(limit = 32): SampleExportRow[] {
     picked.push(...rich.slice(0, perCategory));
   }
 
-  return picked.slice(0, limit).map((p) => ({
+  return picked.slice(0, safeLimit).map((p) => ({
     referans_kodu: p.w,
     kategori: p.cl,
     aciklama: p.sub,
     toplam_oem_sayisi: p.o.length,
     ornek_oem_kodlari: p.o
-      .slice(0, 6)
+      .slice(0, 3)
       .map(([brand, code]) => `${brand}: ${code}`)
       .join(" | "),
     toplam_rakip_kod_sayisi: p.r.length,
     ornek_rakip_muadiller: p.r
-      .slice(0, 8)
+      .slice(0, 4)
       .map(([brand, code]) => `${brand}: ${code}`)
       .join(" | "),
     gorsel_dosyasi: p.img ? path.basename(p.img) : "",
@@ -528,16 +587,16 @@ function escapeCsvCell(value: string | number): string {
   return str;
 }
 
-export function buildSampleCsv(limit = 32): string {
+export function buildSampleCsv(limit = MAX_PUBLIC_SAMPLE_ROWS): string {
   const rows = getSampleDatasetRows(limit);
   const headers = [
     "Referans Kodu",
     "Kategori",
     "Açıklama",
     "Toplam OEM Sayısı",
-    "Örnek OEM Kodları (İlk 6)",
+    "Örnek OEM Kodları (İlk 3)",
     "Toplam Rakip Kod Sayısı",
-    "Örnek Rakip / Muadil Kodları (İlk 8)",
+    "Örnek Rakip / Muadil Kodları (İlk 4)",
     "Görsel Dosyası",
   ];
   const lines = [
@@ -560,8 +619,8 @@ export function buildSampleCsv(limit = 32): string {
   return `\uFEFF${lines.join("\r\n")}`;
 }
 
-export function buildSampleSql(limit = 16): string {
-  const rows = getSampleDatasetRows(limit);
+export function buildSampleSql(limit = 12): string {
+  const rows = getSampleDatasetRows(Math.min(limit, 12));
   const escapeSql = (val: string) => `'${val.replaceAll("'", "''")}'`;
   const ddl = [
     "-- Oto Filtre OEM, Rakip Çapraz Kod & Araç Uyumluluk Örnek SQL Şeması",

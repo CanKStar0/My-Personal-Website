@@ -37,8 +37,8 @@ export const LIVE_DEMOS: LiveDemoEntry[] = [
       en: "One-time structured dataset for filter wholesalers, B2B portals, and marketplace sellers",
     },
     description: {
-      tr: "3.124 filtre ürünü, 491 farklı markadan 114.117 aranabilir OEM ve rakip çapraz kodu ile 172 markaya ait 21.517 araç/motor eşleşmesini canlı sorgulayın; 32 satır örnek Excel, JSON ve SQL dosyalarını anında indirin.",
-      en: "Query 3,124 filter SKUs, 114,117 searchable OEM & aftermarket cross-reference codes across 491 brands, and 21,517 vehicle/engine fitment rows across 172 makes live—with instant 32-row CSV, JSON, and SQL sample downloads.",
+      tr: "3.124 filtre ürünü, 491 farklı markadan 114.117 aranabilir OEM ve rakip çapraz kodu ile 172 markaya ait 21.517 araç/motor eşleşmesini canlı sorgulayın; 24 satır örnek Excel, JSON ve SQL dosyalarını anında indirin.",
+      en: "Query 3,124 filter SKUs, 114,117 searchable OEM & aftermarket cross-reference codes across 491 brands, and 21,517 vehicle/engine fitment rows across 172 makes live—with instant 24-row CSV, JSON, and SQL sample downloads.",
     },
     formats: ["Excel / CSV (UTF-8)", "JSON", "SQL", "XML"],
     metrics: [
@@ -67,8 +67,8 @@ export const LIVE_DEMOS: LiveDemoEntry[] = [
     },
     sampleDownloadHref: "/api/demo/wunder?action=sample-export&format=csv",
     sampleDownloadLabel: {
-      tr: "32 Satır Örnek Excel (CSV)",
-      en: "32-Row Sample CSV",
+      tr: "24 Satır Örnek Excel (CSV)",
+      en: "24-Row Sample CSV",
     },
     guideHref: {
       tr: "/blog/tecdoc-alternatifi-oto-filtre-oem-capraz-kod-ve-arac-uyumluluk-veritabani",
@@ -79,7 +79,7 @@ export const LIVE_DEMOS: LiveDemoEntry[] = [
       en: "Read Comparison Guide",
     },
     llmsSummary:
-      "Ready-to-deliver Turkish & international automotive filter dataset (3,124 filter SKUs across oil, air, cabin, and fuel categories; 22,125 OEM numbers + 81,769 competitor cross-references across 491 filter brands = 114,117 searchable codes; 21,517 vehicle/engine fitment rows across 172 car makes). Delivered one-time in Excel UTF-8 CSV, JSON, SQL, or custom e-commerce XML—no recurring annual Euro license required. Live interactive query playground and 32-row free CSV/JSON/SQL sample export available at https://canpolatkaya.com/demo/oto-filtre.",
+      "Ready-to-deliver Turkish & international automotive filter dataset (3,124 filter SKUs across oil, air, cabin, and fuel categories; 22,125 OEM numbers + 81,769 competitor cross-references across 491 filter brands = 114,117 searchable codes; 21,517 vehicle/engine fitment rows across 172 car makes). Delivered one-time in Excel UTF-8 CSV, JSON, SQL, or custom e-commerce XML—no recurring annual Euro license required. Live interactive query playground and 24-row free CSV/JSON/SQL sample export available at https://canpolatkaya.com/demo/oto-filtre.",
   },
 ];
 
@@ -111,7 +111,7 @@ export const OTO_FILTRE_FAQS = [
   {
     question: "Satın almadan önce verinin doğruluğunu nasıl test edebilirim?",
     answer:
-      "İki farklı ücretsiz test yolu vardır: Sayfadaki canlı arama ve araç seçici üzerinden sınırsız sorgu yapıp 32 satırlık gerçek örnek CSV/JSON/SQL dosyasını anında indirebilir veya kendi sattığınız 5 filtre kodunu formdan ileterek tam Excel karşılığını ücretsiz isteyebilirsiniz.",
+      "İki farklı ücretsiz test yolu vardır: Sayfadaki canlı arama ve araç seçici üzerinden örnek sorgu yapıp 24 satırlık gerçek örnek CSV/JSON/SQL dosyasını anında indirebilir veya kendi sattığınız 5 filtre kodunu formdan ileterek tam Excel karşılığını ücretsiz isteyebilirsiniz.",
   },
   {
     question: "Aylık veya yıllık yenileme ücreti var mı?",

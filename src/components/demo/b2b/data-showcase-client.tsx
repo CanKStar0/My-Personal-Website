@@ -22,6 +22,7 @@ import {
   Filter,
   Layers,
   Loader2,
+  Lock,
   Mail,
   Moon,
   RefreshCw,
@@ -271,15 +272,11 @@ export function DataShowcaseClient({
   // Active results display mode (cards / table / json)
   const [resultView, setResultView] = useState<ResultViewMode>("cards");
 
-  // Full browse catalog state
+  // Full browse catalog state (preview-capped to 16 per category for anti-scraping)
   const [categoryTab, setCategoryTab] = useState<CategoryTab>("all");
   const [catalogItems, setCatalogItems] =
     useState<B2BWunderProduct[]>(initialProducts);
   const [catalogTotal, setCatalogTotal] = useState<number>(stats.totalProducts);
-  const [catalogPage, setCatalogPage] = useState<number>(1);
-  const [catalogHasMore, setCatalogHasMore] = useState<boolean>(
-    stats.totalProducts > initialProducts.length
-  );
   const [loadingCatalog, setLoadingCatalog] = useState(false);
   const [catalogError, setCatalogError] = useState<string | null>(null);
 
@@ -349,14 +346,26 @@ export function DataShowcaseClient({
       setCodeError(null);
       return;
     }
+    if (trimmed.replace(/[^a-zA-Z0-9]/g, "").length < 4) {
+      setCodeError(
+        "Tam kod eşleşmesi için en az 4 karakterlik filtre veya OEM kodu yazın (ör. W 75/3, 55261437)."
+      );
+      return;
+    }
     setSearchingCode(true);
     setCodeError(null);
     try {
       const res = await fetch(
         `/api/demo/wunder?action=search&q=${encodeURIComponent(trimmed)}`
       );
-      if (!res.ok) throw new Error("Arama servisine ulaşılamadı.");
-      const data = (await res.json()) as { products?: B2BWunderProduct[] };
+      const data = (await res.json().catch(() => ({}))) as {
+        products?: B2BWunderProduct[];
+        error?: string;
+      };
+      if (!res.ok) {
+        setCodeError(data.error || "Arama servisine ulaşılamadı.");
+        return;
+      }
       setCodeResults(data.products ?? []);
     } catch {
       setCodeError("Sorgu sırasında bağlantı hatası oluştu. Tekrar deneyin.");
@@ -388,12 +397,22 @@ export function DataShowcaseClient({
       if (nextYear) params.set("year", nextYear);
       if (nextEngine) params.set("engine", nextEngine);
       const res = await fetch(`/api/demo/wunder?${params.toString()}`);
-      if (!res.ok) throw new Error("Araç verisi alınamadı.");
-      return (await res.json()) as {
-        models: string[];
-        years: string[];
-        engines: string[];
-        products: B2BWunderProduct[];
+      const data = (await res.json().catch(() => ({}))) as {
+        models?: string[];
+        years?: string[];
+        engines?: string[];
+        products?: B2BWunderProduct[];
+        error?: string;
+      };
+      if (!res.ok) {
+        setVehicleError(data.error || "Araç verisi alınamadı.");
+        return null;
+      }
+      return {
+        models: data.models ?? [],
+        years: data.years ?? [],
+        engines: data.engines ?? [],
+        products: data.products ?? [],
       };
     } catch {
       setVehicleError("Araç listesi yüklenemedi. Lütfen tekrar deneyin.");
@@ -482,36 +501,21 @@ export function DataShowcaseClient({
     setCatalogError(null);
     try {
       const res = await fetch(
-        `/api/demo/wunder?action=catalog&category=${nextCat}&page=1&limit=24`
+        `/api/demo/wunder?action=catalog&category=${nextCat}&page=1&limit=16`
       );
-      if (!res.ok) throw new Error("Katalog yüklenemedi.");
-      const data = await res.json();
+      const data = (await res.json().catch(() => ({}))) as {
+        products?: B2BWunderProduct[];
+        total?: number;
+        error?: string;
+      };
+      if (!res.ok) {
+        setCatalogError(data.error || "Katalog yüklenemedi.");
+        return;
+      }
       setCatalogItems(data.products ?? []);
       setCatalogTotal(data.total ?? 0);
-      setCatalogPage(1);
-      setCatalogHasMore(Boolean(data.hasMore));
     } catch {
       setCatalogError("Katalog verisi yüklenirken hata oluştu.");
-    } finally {
-      setLoadingCatalog(false);
-    }
-  }
-
-  async function loadMoreCatalog() {
-    if (loadingCatalog || !catalogHasMore) return;
-    const nextPage = catalogPage + 1;
-    setLoadingCatalog(true);
-    try {
-      const res = await fetch(
-        `/api/demo/wunder?action=catalog&category=${categoryTab}&page=${nextPage}&limit=24`
-      );
-      if (!res.ok) throw new Error("Devamı yüklenemedi.");
-      const data = await res.json();
-      setCatalogItems((prev) => [...prev, ...(data.products ?? [])]);
-      setCatalogPage(nextPage);
-      setCatalogHasMore(Boolean(data.hasMore));
-    } catch {
-      toast.error("Daha fazla ürün yüklenirken hata oluştu.");
     } finally {
       setLoadingCatalog(false);
     }
@@ -525,9 +529,14 @@ export function DataShowcaseClient({
       const res = await fetch(
         `/api/demo/wunder?action=detail&slug=${encodeURIComponent(product.slug)}`
       );
-      if (!res.ok) throw new Error("Detay alınamadı.");
-      const detail = (await res.json()) as B2BProductDetail;
-      setDetailModal(detail);
+      const payload = (await res.json().catch(() => ({}))) as B2BProductDetail & {
+        error?: string;
+      };
+      if (!res.ok) {
+        toast.error(payload.error || "Çapraz kod detayı yüklenemedi.");
+        return;
+      }
+      setDetailModal(payload);
     } catch {
       toast.error("Çapraz kod detayı yüklenemedi.");
     } finally {
@@ -973,7 +982,7 @@ export function DataShowcaseClient({
                   className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-card px-5 text-sm font-bold text-foreground transition-colors hover:border-brand-red hover:text-brand-red"
                 >
                   <Download className="size-4" aria-hidden="true" />
-                  <span>32 Satır Ücretsiz Örnek Excel (CSV)</span>
+                  <span>24 Satır Ücretsiz Örnek Excel (CSV)</span>
                 </a>
               </div>
             </div>
@@ -1495,25 +1504,35 @@ export function DataShowcaseClient({
               </div>
             )}
 
-            {catalogHasMore && (
-              <div className="mt-6 flex justify-center">
-                <button
-                  type="button"
-                  disabled={loadingCatalog}
-                  onClick={loadMoreCatalog}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-card px-6 text-xs font-bold text-foreground transition-colors hover:border-brand-red hover:text-brand-red disabled:opacity-50"
-                >
-                  {loadingCatalog ? (
-                    <Loader2
-                      className="size-4 animate-spin"
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                  <span>
-                    Daha Fazla Kayıt Göster (
-                    {formatNum(catalogTotal - catalogItems.length)} ürün daha)
+            {catalogTotal > catalogItems.length && (
+              <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-card p-5 sm:flex-row sm:items-center">
+                <div className="flex items-start gap-3">
+                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
+                    <Lock className="size-4" aria-hidden="true" />
                   </span>
-                </button>
+                  <div className="space-y-1">
+                    <div className="font-jakarta text-sm font-extrabold text-foreground">
+                      Canlı Vitrinde İlk {formatNum(catalogItems.length)} /{" "}
+                      {formatNum(catalogTotal)} Kayıt Önizleniyor
+                    </div>
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      Veri güvenliği ve toplu kazıma (scraping) koruması
+                      nedeniyle canlı vitrinde her kategoride ilk{" "}
+                      {formatNum(catalogItems.length)} kayıt açık gösterilir.
+                      Yukarıdan istediğiniz tam kodu veya aracı canlı test
+                      edebilir, tüm {formatNum(stats.totalProducts)} ürünlük
+                      veri seti için 5 kodluk ücretsiz doğrulama
+                      isteyebilirsiniz.
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href="#ucretsiz-test"
+                  className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-brand-red px-4 text-xs font-bold text-white transition-opacity hover:opacity-90"
+                >
+                  <span>Tam Veri Setini Aç</span>
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </a>
               </div>
             )}
           </div>
@@ -1622,7 +1641,7 @@ export function DataShowcaseClient({
                       className="size-4 text-brand-red"
                       aria-hidden="true"
                     />
-                    32 Satır Örnek Excel / CSV İndir
+                    24 Satır Örnek Excel / CSV İndir
                   </span>
                   <Download className="size-4" aria-hidden="true" />
                 </a>
@@ -1636,7 +1655,7 @@ export function DataShowcaseClient({
                       className="size-4 text-brand-red"
                       aria-hidden="true"
                     />
-                    32 Satır Örnek JSON İndir (Yazılımcılar İçin)
+                    24 Satır Örnek JSON İndir (Yazılımcılar İçin)
                   </span>
                   <Download className="size-4" aria-hidden="true" />
                 </a>
@@ -2213,13 +2232,19 @@ export function DataShowcaseClient({
               <div className="flex flex-wrap gap-1.5 text-xs">
                 {(
                   [
-                    ["rival", `Rakip / Muadil (${detailModal.rivals.length})`],
-                    ["oem", `OEM Kodları (${detailModal.oems.length})`],
+                    [
+                      "rival",
+                      `Rakip / Muadil (${detailModal.rivals.length} / ${detailModal.totalRivals})`,
+                    ],
+                    [
+                      "oem",
+                      `OEM Kodları (${detailModal.oems.length} / ${detailModal.totalOems})`,
+                    ],
                     [
                       "vehicles",
-                      `Uyumlu Araçlar (${detailModal.vehicles.length})`,
+                      `Uyumlu Araçlar (${detailModal.vehicles.length} / ${detailModal.totalVehicles})`,
                     ],
-                    ["raw", "Ham JSON"],
+                    ["raw", "Örnek JSON"],
                   ] as [DetailTab, string][]
                 ).map(([key, label]) => (
                   <button
@@ -2252,73 +2277,130 @@ export function DataShowcaseClient({
             {/* Modal Body */}
             <div className="flex-1 overflow-y-auto p-5">
               {detailTab === "rival" && (
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {filteredDetailRivals.length === 0 ? (
-                    <div className="col-span-full py-8 text-center text-xs text-muted-foreground">
-                      Eşleşen rakip kodu bulunamadı.
-                    </div>
-                  ) : (
-                    filteredDetailRivals.map((r, i) => (
-                      <div
-                        key={`${r.brand}-${r.code}-${i}`}
-                        className="flex items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs"
-                      >
-                        <span className="truncate font-semibold text-muted-foreground">
-                          {r.brand}
-                        </span>
-                        <span className="shrink-0 font-mono font-bold text-foreground">
-                          {r.code}
-                        </span>
+                <div className="space-y-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {filteredDetailRivals.length === 0 ? (
+                      <div className="col-span-full py-8 text-center text-xs text-muted-foreground">
+                        Gösterilen önizleme içinde eşleşen rakip kodu bulunamadı.
                       </div>
-                    ))
+                    ) : (
+                      filteredDetailRivals.map((r, i) => (
+                        <div
+                          key={`${r.brand}-${r.code}-${i}`}
+                          className="flex items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs"
+                        >
+                          <span className="truncate font-semibold text-muted-foreground">
+                            {r.brand}
+                          </span>
+                          <span className="shrink-0 font-mono font-bold text-foreground">
+                            {r.code}
+                          </span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                  {detailModal.totalRivals > detailModal.rivals.length && (
+                    <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-xs text-muted-foreground">
+                      <Lock
+                        className="size-3.5 shrink-0 text-brand-red"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        Bu ürüne ait{" "}
+                        <strong className="text-foreground">
+                          +{detailModal.totalRivals - detailModal.rivals.length}{" "}
+                          rakip çapraz kod
+                        </strong>{" "}
+                        daha veritabanında mevcut (tam veri setinde eksiksiz
+                        teslim edilir).
+                      </span>
+                    </div>
                   )}
                 </div>
               )}
 
               {detailTab === "oem" && (
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {filteredDetailOems.length === 0 ? (
-                    <div className="col-span-full py-8 text-center text-xs text-muted-foreground">
-                      Eşleşen OEM numarası bulunamadı.
-                    </div>
-                  ) : (
-                    filteredDetailOems.map((o, i) => (
-                      <div
-                        key={`${o.brand}-${o.code}-${i}`}
-                        className="flex items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs"
-                      >
-                        <span className="truncate font-semibold text-muted-foreground">
-                          {o.brand}
-                        </span>
-                        <span className="shrink-0 font-mono font-bold text-foreground">
-                          {o.code}
-                        </span>
+                <div className="space-y-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {filteredDetailOems.length === 0 ? (
+                      <div className="col-span-full py-8 text-center text-xs text-muted-foreground">
+                        Gösterilen önizleme içinde eşleşen OEM numarası
+                        bulunamadı.
                       </div>
-                    ))
+                    ) : (
+                      filteredDetailOems.map((o, i) => (
+                        <div
+                          key={`${o.brand}-${o.code}-${i}`}
+                          className="flex items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs"
+                        >
+                          <span className="truncate font-semibold text-muted-foreground">
+                            {o.brand}
+                          </span>
+                          <span className="shrink-0 font-mono font-bold text-foreground">
+                            {o.code}
+                          </span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                  {detailModal.totalOems > detailModal.oems.length && (
+                    <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-xs text-muted-foreground">
+                      <Lock
+                        className="size-3.5 shrink-0 text-brand-red"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        Bu ürüne ait{" "}
+                        <strong className="text-foreground">
+                          +{detailModal.totalOems - detailModal.oems.length} OEM
+                          numarası
+                        </strong>{" "}
+                        daha tam veri setinde açık teslim edilir.
+                      </span>
+                    </div>
                   )}
                 </div>
               )}
 
               {detailTab === "vehicles" && (
-                <div className="space-y-1.5">
-                  {filteredDetailVehicles.length === 0 ? (
-                    <div className="py-8 text-center text-xs text-muted-foreground">
-                      Eşleşen araç kaydı bulunamadı.
-                    </div>
-                  ) : (
-                    filteredDetailVehicles.map((v, i) => (
-                      <div
-                        key={`${v.make}-${v.model}-${v.engine}-${i}`}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs"
-                      >
-                        <div className="font-bold text-foreground">
-                          {v.make} · {v.model}
-                        </div>
-                        <div className="text-muted-foreground tabular-nums">
-                          {v.years} · {v.engine}
-                        </div>
+                <div className="space-y-3">
+                  <div className="space-y-1.5">
+                    {filteredDetailVehicles.length === 0 ? (
+                      <div className="py-8 text-center text-xs text-muted-foreground">
+                        Gösterilen önizleme içinde eşleşen araç kaydı
+                        bulunamadı.
                       </div>
-                    ))
+                    ) : (
+                      filteredDetailVehicles.map((v, i) => (
+                        <div
+                          key={`${v.make}-${v.model}-${v.engine}-${i}`}
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs"
+                        >
+                          <div className="font-bold text-foreground">
+                            {v.make} · {v.model}
+                          </div>
+                          <div className="text-muted-foreground tabular-nums">
+                            {v.years} · {v.engine}
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                  {detailModal.totalVehicles > detailModal.vehicles.length && (
+                    <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-xs text-muted-foreground">
+                      <Lock
+                        className="size-3.5 shrink-0 text-brand-red"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        Bu filtreyle uyumlu{" "}
+                        <strong className="text-foreground">
+                          +{detailModal.totalVehicles - detailModal.vehicles.length}{" "}
+                          araç/motor kaydı
+                        </strong>{" "}
+                        daha tam veri setinde teslim edilir.
+                      </span>
+                    </div>
                   )}
                 </div>
               )}
@@ -2326,7 +2408,9 @@ export function DataShowcaseClient({
               {detailTab === "raw" && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span>Tek ürün için tam JSON kaydı</span>
+                    <span>
+                      Tek ürün için önizleme JSON kaydı (korumalı örnek)
+                    </span>
                     <button
                       type="button"
                       onClick={() =>
@@ -2336,9 +2420,13 @@ export function DataShowcaseClient({
                               referans_kodu: detailModal.product.wunder_code,
                               kategori: detailModal.product.category_label,
                               aciklama: detailModal.product.subtitle,
-                              oem_kodlari: detailModal.oems,
-                              rakip_capraz_kodlar: detailModal.rivals,
-                              uyumlu_araclar_ornek: detailModal.vehicles,
+                              toplam_oem_sayisi: detailModal.totalOems,
+                              ornek_oem_kodlari: detailModal.oems,
+                              toplam_rakip_kod_sayisi: detailModal.totalRivals,
+                              ornek_rakip_capraz_kodlar: detailModal.rivals,
+                              toplam_uyumlu_arac_sayisi:
+                                detailModal.totalVehicles,
+                              ornek_uyumlu_araclar: detailModal.vehicles,
                             },
                             null,
                             2
@@ -2362,9 +2450,12 @@ export function DataShowcaseClient({
                         referans_kodu: detailModal.product.wunder_code,
                         kategori: detailModal.product.category_label,
                         aciklama: detailModal.product.subtitle,
-                        oem_kodlari: detailModal.oems.slice(0, 12),
-                        rakip_capraz_kodlar: detailModal.rivals.slice(0, 15),
-                        uyumlu_araclar_ornek: detailModal.vehicles.slice(0, 10),
+                        toplam_oem_sayisi: detailModal.totalOems,
+                        ornek_oem_kodlari: detailModal.oems,
+                        toplam_rakip_kod_sayisi: detailModal.totalRivals,
+                        ornek_rakip_capraz_kodlar: detailModal.rivals,
+                        toplam_uyumlu_arac_sayisi: detailModal.totalVehicles,
+                        ornek_uyumlu_araclar: detailModal.vehicles,
                       },
                       null,
                       2

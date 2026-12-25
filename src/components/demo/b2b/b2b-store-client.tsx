@@ -473,7 +473,16 @@ export function B2BStoreClient({ initialProducts, vehicleMakes, stats }: Props) 
   async function openProductDetail(product: B2BWunderProduct) {
     setLoadingDetail(true);
     setDetailTab("rival");
-    setDetailModal({ product, oems: [], rivals: [], vehicles: [] });
+    setDetailModal({
+      product,
+      oems: [],
+      rivals: [],
+      vehicles: [],
+      totalOems: product.oem_count,
+      totalRivals: product.rival_count,
+      totalVehicles: 0,
+      isPreviewCapped: true,
+    });
     try {
       const res = await fetch(
         `/api/demo/wunder?action=detail&slug=${encodeURIComponent(product.slug)}`

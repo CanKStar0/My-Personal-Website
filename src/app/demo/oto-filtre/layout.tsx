@@ -5,7 +5,7 @@ const PAGE_URL = `${SITE_URL}/demo/oto-filtre`;
 const TITLE =
   "Oto Filtre OEM, Çapraz Kod & Araç Uyumluluk Veritabanı | Hazır Excel, SQL, JSON Veri Seti";
 const DESCRIPTION =
-  "Oto filtre toptancıları, B2B portalları ve Trendyol / Hepsiburada satıcıları için 3.124 filtre ürünü, 491 markadan 114.117 OEM & rakip çapraz kod ve 21.517 araç eşleşmesi içeren tek seferlik hazır veritabanı. 32 satır ücretsiz örnek indirin.";
+  "Oto filtre toptancıları, B2B portalları ve Trendyol / Hepsiburada satıcıları için 3.124 filtre ürünü, 491 markadan 114.117 OEM & rakip çapraz kod ve 21.517 araç eşleşmesi içeren tek seferlik hazır veritabanı. 24 satır ücretsiz örnek indirin.";
 
 export const metadata: Metadata = {
   title: {

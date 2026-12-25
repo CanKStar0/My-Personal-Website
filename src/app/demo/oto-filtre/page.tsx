@@ -8,7 +8,7 @@ import {
 } from "@/lib/wunder-demo";
 
 export default function OtoFiltreDataShowcasePage() {
-  const products = getB2BProducts(24);
+  const products = getB2BProducts(16);
   const { makes } = getB2BVehiclesIndex();
   const stats = getB2BCatalogStats();
 
@@ -55,13 +55,13 @@ export default function OtoFiltreDataShowcasePage() {
         distribution: [
           {
             "@type": "DataDownload",
-            name: "32 Satır Örnek Excel / CSV (UTF-8 BOM)",
+            name: "24 Satır Örnek Excel / CSV (UTF-8 BOM)",
             encodingFormat: "text/csv",
             contentUrl: `${SITE_URL}/api/demo/wunder?action=sample-export&format=csv`,
           },
           {
             "@type": "DataDownload",
-            name: "32 Satır Örnek JSON",
+            name: "24 Satır Örnek JSON",
             encodingFormat: "application/json",
             contentUrl: `${SITE_URL}/api/demo/wunder?action=sample-export&format=json`,
           },

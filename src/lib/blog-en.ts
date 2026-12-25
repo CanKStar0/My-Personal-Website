@@ -4603,7 +4603,7 @@ export default async function ProductPage({ params }: Props) {
     category: "E-Commerce & Growth",
     readingTime: "6 min",
     serviceHref: "/demo/oto-filtre",
-    serviceAnchor: "Query the live Automotive Filter Database and download a free 32-row CSV/JSON/SQL sample",
+    serviceAnchor: "Query the live Automotive Filter Database and download a free 24-row CSV/JSON/SQL sample",
     keywords: [
       "tecdoc alternative database",
       "automotive filter cross reference csv",
@@ -4616,13 +4616,13 @@ export default async function ProductPage({ params }: Props) {
       "Wholesalers lose deals every day when a mechanic asks for a competitor code (MANN, Filtron, Bosch) or OEM number and staff cannot locate the equivalent SKU sitting in stock.",
       "Closed annual catalog subscriptions restrict bulk data exports and add recurring Euro licensing plus integrator fees.",
       "A clean one-time CSV/JSON/SQL database imports directly into ERP systems, custom B2B portals, and e-commerce fitment feeds on day one.",
-      "Always verify dataset accuracy before purchasing by testing live queries and downloading a real 32-row sample file.",
+      "Always verify dataset accuracy before purchasing by testing live queries and downloading a real 24-row sample file.",
     ],
     sourcesCited: [
       {
         name: "Canpolat Kaya — Live Automotive Filter OEM, Cross-Reference & Fitment Showcase",
         url: "https://canpolatkaya.com/demo/oto-filtre",
-        description: "Interactive search playground and free 32-row CSV, JSON, and SQL sample exports.",
+        description: "Interactive search playground and free 24-row CSV, JSON, and SQL sample exports.",
       },
       {
         name: "Canpolat Kaya — Live B2B Demos & Industry Datasets Hub",
@@ -4685,7 +4685,7 @@ export default async function ProductPage({ params }: Props) {
           "The dataset available at canpolatkaya.com/demo/oto-filtre covers 3,124 oil, air, cabin, and fuel filters mapped to 22,125 OEM codes, 81,769 aftermarket cross-references across 491 filter brands, and 21,517 vehicle/engine configurations across 172 car makes.",
         ],
         items: [
-          "Download a real 32-row UTF-8 CSV, JSON, or SQL schema directly from the live showcase.",
+          "Download a real 24-row UTF-8 CSV, JSON, or SQL schema directly from the live showcase.",
           "Submit 5 of your own best-selling filter codes to receive a free custom cross-reference and fitment test export before ordering.",
         ],
       },

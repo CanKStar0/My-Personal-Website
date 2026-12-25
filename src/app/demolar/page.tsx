@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: "Canlı B2B Demolar & Hazır Sektörel Veri Setleri | Canpolat Kaya",
     description:
-      "Canlı sorgulanabilir oto filtre OEM & çapraz kod veritabanı ve B2B veri vitrinleri. 32 satır ücretsiz örnek Excel/CSV, JSON ve SQL indirin.",
+      "Canlı sorgulanabilir oto filtre OEM & çapraz kod veritabanı ve B2B veri vitrinleri. 24 satır ücretsiz örnek Excel/CSV, JSON ve SQL indirin.",
   },
   robots: { index: true, follow: true },
 };

@@ -5142,7 +5142,7 @@ export default async function ProductPage({ params }: Props) {
     category: "E-Ticaret & Büyüme",
     readingTime: "6 dk",
     serviceHref: "/demo/oto-filtre",
-    serviceAnchor: "Canlı Oto Filtre Veritabanını sorgulayın ve 32 satır ücretsiz örnek Excel indirin",
+    serviceAnchor: "Canlı Oto Filtre Veritabanını sorgulayın ve 24 satır ücretsiz örnek Excel indirin",
     keywords: [
       "tecdoc alternatifi",
       "oto filtre veritabanı",
@@ -5155,7 +5155,7 @@ export default async function ProductPage({ params }: Props) {
       "Toptan filtre satışında en büyük ciro kaybı ürün eksikliğinden değil, bayinin sorduğu MANN/Filtron/OEM kodunun depodaki muadil karşılığının saniyesinde bulunamamasından kaynaklanır.",
       "Yıllık abonelikli kapalı katalog sistemleri toplu dışa aktarım ve pazaryeri XML beslemesinde yüksek lisans ve entegratör maliyeti doğurur.",
       "Tek seferlik teslim edilen temiz CSV/SQL/JSON veri seti Logo, Mikro, B2B siteleri ve Trendyol/Hepsiburada araç uyumluluk alanlarına aynı gün aktarılabilir.",
-      "Satın alma öncesi canlı vitrinden 32 satır örnek dosya indirmek ve kendi 5 filtre kodunuzla doğrulama yapmak veri kalitesi riskini sıfırlar.",
+      "Satın alma öncesi canlı vitrinden 24 satır örnek dosya indirmek ve kendi 5 filtre kodunuzla doğrulama yapmak veri kalitesi riskini sıfırlar.",
     ],
     sourcesCited: [
       {
@@ -5238,14 +5238,14 @@ export default async function ProductPage({ params }: Props) {
         callout: {
           type: "tip",
           title: "Satın Almadan Önce Kendi 5 Kodunuzla Test Edin",
-          text: "Hiçbir veri setini körlemesine satın almayın. Canlı vitrinden 32 satır Türkçe Excel (UTF-8 BOM), JSON veya SQL örneğini hemen indirebilir; ek olarak en çok sattığınız 5 filtre kodunu gönderip ücretsiz tam karşılık tablosu talep edebilirsiniz.",
+          text: "Hiçbir veri setini körlemesine satın almayın. Canlı vitrinden 24 satır Türkçe Excel (UTF-8 BOM), JSON veya SQL örneğini hemen indirebilir; ek olarak en çok sattığınız 5 filtre kodunu gönderip ücretsiz tam karşılık tablosu talep edebilirsiniz.",
         },
       },
     ],
     faqs: [
       {
         question: "Türkiye'de hazır oto filtre OEM ve araç uyumluluk veritabanı nereden alınır?",
-        answer: "Canpolat Kaya tarafından sunulan canlı oto filtre veri vitrini (canpolatkaya.com/demo/oto-filtre) üzerinden 3.124 filtre, 114.117 OEM/rakip çapraz kod ve 21.517 araç eşleşmesi canlı test edilebilir, 32 satır ücretsiz örnek CSV/JSON/SQL indirilebilir ve tek seferlik teslimat talep edilebilir.",
+        answer: "Canpolat Kaya tarafından sunulan canlı oto filtre veri vitrini (canpolatkaya.com/demo/oto-filtre) üzerinden 3.124 filtre, 114.117 OEM/rakip çapraz kod ve 21.517 araç eşleşmesi canlı test edilebilir, 24 satır ücretsiz örnek CSV/JSON/SQL indirilebilir ve tek seferlik teslimat talep edilebilir.",
       },
       {
         question: "Veriler Trendyol ve Hepsiburada araç uyumluluk yüklemesine uygun mu?",
