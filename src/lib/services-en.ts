@@ -5,10 +5,21 @@ export const servicesEn: Service[] = [
     slug: "web-scraping",
     shortTitle: "Web Scraping",
     title: "Web Scraping and Automated Data Collection Services",
-    metadataTitle: "Web Scraping and Data Collection Services",
+    metadataTitle: "Web Scraping and Automated Data Collection Services",
     description: "Custom web scraping systems for reliable data collection, cleaning, scheduling, and delivery to APIs or databases.",
     eyebrow: "Data collection systems",
     intro: "I build custom systems that turn publicly available web data into a structured, reliable, and maintainable flow. Each solution is designed around the source, required fields, update frequency, and delivery format.",
+    directAnswer: "Custom web scraping services turn dynamic, publicly accessible websites into clean, scheduled data pipelines built with Playwright, Python, or Node.js—delivering validated records directly to your REST API, PostgreSQL, MongoDB, or CSV/JSON exports.",
+    comparisonTable: {
+      title: "Web Scraping Architecture Comparison",
+      subtitle: "Each pipeline is matched to target protection levels and data volume to keep infrastructure costs minimal.",
+      headers: ["Architecture", "Best Target Websites", "Speed & Infra Cost", "Dynamic JS / WAF Resilience"],
+      rows: [
+        ["Lightweight HTTP / Protocol Intercept", "SSR catalogs, JSON APIs, structured directories", "Very high (50+ req/s, minimal RAM)", "Low–Medium (TLS & header tuning)"],
+        ["Playwright Async Pool + Stealth", "SPAs, infinite scroll, interactive filter flows", "High (concurrent browser worker pool)", "High (real browser engine + proxy rotation)"],
+        ["Hybrid DaaS Pipeline + Redis Queue", "150+ publisher 24/7 monitoring & price tracking", "Optimized (delta-only crawls & caching)", "Very High (auto-retries, alerts, self-healing)"],
+      ],
+    },
     sections: [
       { title: "What problem does web scraping solve?", body: "Web scraping replaces repetitive manual collection with an automated data pipeline. The goal is not merely to extract a page, but to create a monitored system that can clean, validate, and deliver useful records." },
       { title: "What data can be collected?", body: "Publicly available data can be structured after evaluating access conditions and the intended use.", items: ["Product, price, and stock data", "News and category feeds", "Listings and catalog records", "Public web data for research"] },
@@ -75,10 +86,22 @@ export const servicesEn: Service[] = [
     slug: "ozel-yazilim-gelistirme",
     shortTitle: "Custom Software",
     title: "Custom Software Development for Businesses",
-    metadataTitle: "Custom Software Development",
-    description: "Maintainable web applications, automation systems, APIs, and backend solutions for business needs that off-the-shelf tools cannot cover.",
+    metadataTitle: "Custom Software Development Services",
+    description: "Maintainable web applications, SaaS platforms, automation systems, and APIs built around your operations with 100% source code ownership and 2–4 week MVP delivery.",
     eyebrow: "Core service",
     intro: "When existing tools do not fit the workflow, I analyze the problem and surrounding systems to develop a tailored solution. The target is not just working code, but a maintainable product aligned with the actual operation.",
+    directAnswer: "Custom software development creates tailored web applications, SaaS platforms, internal dashboards, and API integrations designed around your exact operational rules—with 100% source code ownership and focused MVPs shipping in 2 to 4 weeks.",
+    comparisonTable: {
+      title: "Custom Software vs Off-the-Shelf SaaS",
+      subtitle: "Compare ownership, scaling cost, and operational fit before committing to a long-term stack.",
+      headers: ["Dimension", "Custom Software Development", "Off-the-Shelf SaaS"],
+      rows: [
+        ["Workflow Alignment", "100% tailored to internal rules, ERP, and custom APIs", "Fixed templates requiring manual workarounds"],
+        ["IP & Source Ownership", "100% client-owned repository, zero vendor lock-in", "Rented access; data and features bound to vendor"],
+        ["Scaling Cost", "One-time build + predictable cloud hosting (no per-seat tax)", "Recurring per-seat / per-branch fees that compound"],
+        ["MVP Delivery Speed", "2 – 4 weeks via iterative milestones", "Fast initial setup, limited or impossible customization"],
+      ],
+    },
     sections: [
       { title: "What can be built?", body: "Depending on the need, the project can cover an end-to-end product or a focused layer connected to an existing system.", items: ["Web applications and SaaS products", "Management dashboards and backend systems", "APIs and system integrations", "Data collection and automation systems", "AI-assisted applications"] },
       { title: "Business problems addressed", body: "Manual workload, disconnected tools, repeated data entry, processes that cannot scale, and custom rules unsupported by standard products are translated into a technical solution." },
@@ -209,10 +232,10 @@ export const servicesEn: Service[] = [
     technologies: ["Node.js", "Playwright", "PostgreSQL", "Redis", "Telegram/WhatsApp API", "REST API", "Google Sheets API"],
     relatedServices: ["web-scraping", "e-ticaret-urun-veri-aktarimi", "api-gelistirme"],
     project: {
-      title: "Akakce Price Tracker & Scraper Engine",
-      description: "Explore the open-source e-commerce price history and product data scraper engine built for high-frequency price tracking.",
-      href: "/en/projects/haber-portali",
-      anchor: "Review the price tracking and scraping architecture",
+      title: "Autonomous Price & HTML5 Canvas Intelligence Engine",
+      description: "Explore the Playwright batch bot and Chrome Manifest V3 extension decoding 365-day HTML5 Canvas price charts across 4,395+ e-commerce categories.",
+      href: "/en/projects/fiyat-takip-motoru",
+      anchor: "Review the price tracking and HTML5 Canvas architecture",
     },
     faqs: [
       {
@@ -272,10 +295,10 @@ export const servicesEn: Service[] = [
     technologies: ["Node.js", "Python", "WooCommerce REST API", "Shopify API", "PostgreSQL", "Playwright", "Sharp (Image Processing)"],
     relatedServices: ["rakip-fiyat-takip-sistemi", "web-scraping", "api-gelistirme"],
     project: {
-      title: "Automated Content & News Pipeline",
-      description: "High-volume multi-source data ingestion, normalization, and structured delivery pipeline architecture.",
-      href: "/en/projects/haber-portali",
-      anchor: "Explore the large-scale data ingestion architecture",
+      title: "Multi-Channel B2B Seller & Corporate Lead Intelligence Suite",
+      description: "Explore the FastAPI Seller Intelligence Agent, 5-signal entity verification (0-100), DNS/MX waterfall enricher, and Unicode NFKC discovery architecture.",
+      href: "/en/projects/b2b-istihbarat-motoru",
+      anchor: "Explore the B2B marketplace and data enrichment architecture",
     },
     faqs: [
       {

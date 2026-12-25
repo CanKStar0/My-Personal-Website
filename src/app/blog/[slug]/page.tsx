@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowRight, Clock, HelpCircle, Info, Lightbulb, AlertTriangle, Bookmark, CheckCircle2, ExternalLink } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
@@ -14,11 +14,32 @@ import { RelatedPosts } from "@/components/related-posts";
 import { formatBlogDate } from "@/lib/date";
 import { slugify } from "@/lib/slug";
 import { blogPostBySlug, blogPosts } from "@/lib/blog";
+import { blogPostEnBySlug } from "@/lib/blog-en";
 import { createMetadata } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { TrackedLink } from "@/components/tracked-link";
 
 type Props = { params: Promise<{ slug: string }> };
+
+function buildArticleKeywords(post: (typeof blogPosts)[number]): string[] {
+  if (post.keywords && post.keywords.length > 0) return post.keywords;
+  const slugWords = post.slug
+    .split("-")
+    .filter((word) => word.length > 2 && !/^(ve|ile|icin|bir|nedir|nasil|rehberi|2025|2026)$/.test(word));
+  return Array.from(new Set([post.category, ...slugWords.slice(0, 6)]));
+}
+
+function estimateWordCount(post: (typeof blogPosts)[number]): number {
+  const textParts = [
+    post.title,
+    post.description,
+    post.directAnswer ?? "",
+    ...(post.keyTakeaways ?? []),
+    ...post.sections.flatMap((sec) => [sec.title, ...sec.paragraphs, ...(sec.items ?? [])]),
+    ...(post.faqs ?? []).flatMap((f) => [f.question, f.answer]),
+  ];
+  return textParts.join(" ").trim().split(/\s+/).filter(Boolean).length;
+}
 
 export function generateStaticParams() {
   return blogPosts.map(({ slug }) => ({ slug }));
@@ -40,7 +61,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = blogPostBySlug[slug];
-  if (!post) notFound();
+  if (!post) {
+    if (blogPostEnBySlug[slug]) {
+      permanentRedirect(`/en/blog/${slug}`);
+    }
+    notFound();
+  }
 
   const schemas: Record<string, unknown>[] = [
     {
@@ -52,10 +78,14 @@ export default async function BlogPostPage({ params }: Props) {
       image: [`${SITE_URL}/blog/${post.slug}/opengraph-image`],
       datePublished: post.publishedAt,
       dateModified: post.modifiedAt,
-      mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/blog/${post.slug}`,
+      },
       inLanguage: "tr-TR",
       articleSection: post.category,
-      keywords: [post.category, "Yapay Zeka", "Web Scraping", "Next.js", "Full-Stack"],
+      wordCount: estimateWordCount(post),
+      keywords: buildArticleKeywords(post),
       about: [{ "@type": "Thing", name: post.category }],
       author: {
         "@type": "Person",
@@ -65,11 +95,14 @@ export default async function BlogPostPage({ params }: Props) {
         image: `${SITE_URL}/images/canpolat-kaya.jpg`,
       },
       publisher: {
-        "@type": "Person",
-        "@id": `${SITE_URL}/#person`,
-        name: SITE_NAME,
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Canpolat Kaya Tech & Automation",
         url: SITE_URL,
-        image: `${SITE_URL}/images/canpolat-kaya.jpg`,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/images/canpolat-kaya.jpg`,
+        },
       },
       ...(post.sourcesCited && post.sourcesCited.length > 0
         ? {
@@ -236,6 +269,41 @@ export default async function BlogPostPage({ params }: Props) {
                     language={section.codeSnippet.language}
                     filename={section.codeSnippet.filename}
                   />
+                )}
+
+                {section.comparisonTable && (
+                  <div className="my-6 overflow-x-auto rounded-2xl border border-border/70 bg-card/40">
+                    <table className="w-full border-collapse text-left text-sm">
+                      {section.comparisonTable.caption && (
+                        <caption className="border-b border-border/60 bg-muted/30 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          {section.comparisonTable.caption}
+                        </caption>
+                      )}
+                      <thead>
+                        <tr className="border-b border-border/60 bg-muted/40 text-foreground">
+                          {section.comparisonTable.headers.map((header) => (
+                            <th key={header} scope="col" className="px-4 py-3 font-semibold">
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border/50 text-muted-foreground">
+                        {section.comparisonTable.rows.map((row, rowIdx) => (
+                          <tr key={rowIdx} className="hover:bg-muted/20">
+                            {row.map((cell, cellIdx) => (
+                              <td
+                                key={cellIdx}
+                                className={`px-4 py-3 align-top ${cellIdx === 0 ? "font-medium text-foreground" : ""}`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
 
                 {section.items && (

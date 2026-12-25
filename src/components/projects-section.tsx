@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ScrollReveal } from "./scroll-reveal";
@@ -8,11 +9,14 @@ import { translations } from "@/lib/translations";
 import { ArrowRight } from "lucide-react";
 import { localizedProjectPath, localizedServicePath } from "@/lib/i18n";
 
+type ProjectCategory = "all" | "saas" | "bots" | "data";
+
 interface Project {
   titleKey: { tr: string; en: string };
   descriptionKey: { tr: string; en: string };
   technologies: string[];
   slug: string;
+  categories: Exclude<ProjectCategory, "all">[];
   imagePath?: string | { tr: string; en: string };
 }
 
@@ -22,6 +26,7 @@ interface ProjectsSectionProps {
 
 export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) {
   const { t, locale } = useLanguage();
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
 
   const projects: Project[] = [
     {
@@ -29,6 +34,7 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.myrestaurantbossDesc,
       technologies: ["Next.js 16", "Fastify 5", "Multi-Tenant SaaS", "Tauri v2 + Rust POS", "PostgreSQL & Drizzle", "PayTR Refunds", "WhatsApp Baileys", "Better-Auth"],
       slug: "myrestaurantboss",
+      categories: ["saas"],
       imagePath: {
         tr: "/images/myrestaurantboss-cover.png",
         en: "/images/myrestaurantboss-cover-en.png",
@@ -39,6 +45,7 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.fethiyesporDesc,
       technologies: ["Custom PHP MVC", "MySQL Enterprise", "Tailwind CSS", "DeepL AI Engine", "İyzico 3D Secure", "Autonomous Scraper", "Mackolik & Transfermarkt Sync", "DomPDF Engine"],
       slug: "fethiyespor",
+      categories: ["saas"],
       imagePath: {
         tr: "/images/fethiyespor-cover.png",
         en: "/images/fethiyespor-cover-en.png",
@@ -49,9 +56,32 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.mybusinessbossDesc,
       technologies: ["PHP MVC", "MySQL Enterprise", "TypeScript", "Progressive Web App (PWA)", "Redis Caching", "ZXing Barcode Engine", "CalDAV / ICS Feed", "RBAC Security", "Audit Trail"],
       slug: "mybusinessboss",
+      categories: ["saas"],
       imagePath: {
         tr: "/images/mybusinessboss-cover.png",
         en: "/images/mybusinessboss-cover-en.png",
+      },
+    },
+    {
+      titleKey: translations.projects.b2bIstihbaratTitle,
+      descriptionKey: translations.projects.b2bIstihbaratDesc,
+      technologies: ["Python & FastAPI", "AI Agent Tools (9)", "SQLAlchemy 2 & PostgreSQL", "0–100 Entity Scoring", "DNS/MX/SPF Waterfall", "Playwright + SOCKS5 Proxy", "Unicode NFKC", "OpenPyXL"],
+      slug: "b2b-istihbarat-motoru",
+      categories: ["bots", "data"],
+      imagePath: {
+        tr: "/images/b2b-istihbarat-motoru-cover.png",
+        en: "/images/b2b-istihbarat-motoru-cover-en.png",
+      },
+    },
+    {
+      titleKey: translations.projects.fiyatTakipTitle,
+      descriptionKey: translations.projects.fiyatTakipDesc,
+      technologies: ["Node.js ESM", "Playwright Chromium", "HTML5 Canvas Sweep", "Chrome MV3 Extension", "4,395+ Categories", "Coarse-to-Fine Scan", "10x Stability Lock", "Normalized CSV"],
+      slug: "fiyat-takip-motoru",
+      categories: ["bots"],
+      imagePath: {
+        tr: "/images/fiyat-takip-motoru-cover.png",
+        en: "/images/fiyat-takip-motoru-cover-en.png",
       },
     },
     {
@@ -59,6 +89,7 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.freeapiDesc,
       technologies: ["1038+ REST APIs", "Next.js 15", "TypeScript", "Tailwind CSS v4", "Serverless Edge", "SQLite B-Tree (535x)", "Anti-Scraping Shield", "Live Terminal Sandbox"],
       slug: "free-api",
+      categories: ["saas", "data"],
       imagePath: {
         tr: "/images/freeapi-cover.png",
         en: "/images/freeapi-cover-en.png",
@@ -69,6 +100,7 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.haberDesc,
       technologies: ["Data-as-a-Service (DaaS)", "Next.js 15", "React 19", "AI Niche Filtering", "Anti-Clickbait Engine", "MongoDB Atlas (200MB Lean)", "Playwright Stealth", "Google News SEO"],
       slug: "haber-portali",
+      categories: ["bots", "data"],
       imagePath: {
         tr: "/images/haber-cover-v2.png",
         en: "/images/haber-cover-v2-en.png",
@@ -79,6 +111,7 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
       descriptionKey: translations.projects.bistDesc,
       technologies: ["Python", "FastAPI", "Redis", "PostgreSQL", "Docker", "Tailwind CSS"],
       slug: "bist-ai",
+      categories: ["bots", "data"],
       imagePath: {
         tr: "/images/bist-ai-cover.png",
         en: "/images/bist-ai-cover-en.png",
@@ -86,11 +119,23 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
     },
   ];
 
+  const categoryTabs: { id: ProjectCategory; labelKey: { tr: string; en: string }; count: number }[] = [
+    { id: "all", labelKey: translations.projects.catAll, count: projects.length },
+    { id: "saas", labelKey: translations.projects.catSaas, count: projects.filter((p) => p.categories.includes("saas")).length },
+    { id: "bots", labelKey: translations.projects.catBots, count: projects.filter((p) => p.categories.includes("bots")).length },
+    { id: "data", labelKey: translations.projects.catData, count: projects.filter((p) => p.categories.includes("data")).length },
+  ];
+
+  const filteredProjects =
+    activeCategory === "all"
+      ? projects
+      : projects.filter((project) => project.categories.includes(activeCategory));
+
 
   return (
     <section id="projeler" className="w-full py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-background">
       <div className="max-w-5xl mx-auto">
-        <ScrollReveal className="mb-12 sm:mb-16 text-center flex flex-col items-center">
+        <ScrollReveal className="mb-8 sm:mb-10 text-center flex flex-col items-center">
           <span className="text-xs font-bold tracking-[0.2em] text-brand-red dark:text-rose-400 uppercase block mb-3 font-sans text-center">
             {t(translations.projects.eyebrow)}
           </span>
@@ -102,14 +147,49 @@ export function ProjectsSection({ githubReposNode }: ProjectsSectionProps = {}) 
           </p>
         </ScrollReveal>
 
+        <div
+          role="tablist"
+          aria-label={locale === "en" ? "Project categories" : "Proje kategorileri"}
+          className="mb-8 sm:mb-12 flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+        >
+          {categoryTabs.map((tab) => {
+            const isActive = activeCategory === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveCategory(tab.id)}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer border ${
+                  isActive
+                    ? "bg-brand-red text-white border-brand-red shadow-md shadow-brand-red/20"
+                    : "bg-[#FAF9F6] dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 border-zinc-300/80 dark:border-zinc-800/70 hover:border-brand-red/50 hover:text-brand-red dark:hover:text-rose-400"
+                }`}
+              >
+                <span>{t(tab.labelKey)}</span>
+                <span
+                  className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold ${
+                    isActive
+                      ? "bg-white/20 text-white"
+                      : "bg-zinc-200/80 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400"
+                  }`}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
-          {projects.map((project, index) => {
+          {filteredProjects.map((project, index) => {
             const currentImagePath = typeof project.imagePath === "object"
               ? (project.imagePath[locale] || project.imagePath.tr)
               : project.imagePath;
 
             return (
-            <ScrollReveal key={project.slug} delay={index * 0.2} className="h-full">
+            <ScrollReveal key={`${activeCategory}-${project.slug}`} delay={Math.min(index * 0.1, 0.35)} className="h-full">
               <Link href={localizedProjectPath(project.slug, locale)} className="group block h-full relative z-10 cursor-pointer">
                 <div className="p-4 sm:p-6 rounded-2xl sm:rounded-xl border border-zinc-300/80 dark:border-zinc-800/50 bg-[#FAF9F6] dark:bg-zinc-950 flex flex-col justify-between h-full min-h-0 sm:min-h-[380px] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-brand-red/50 dark:hover:border-brand-red/40 hover:shadow-md dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
                   <div>

@@ -99,6 +99,26 @@ export const translations = {
       tr: "Finansal verileri doğrulama katmanlarıyla işleyen analiz sistemi.",
       en: "An analytics system that processes financial data through validation layers.",
     } as TranslationValue,
+    fiyatTakipTitle: {
+      tr: "Otonom Fiyat & HTML5 Canvas İstihbarat Motoru",
+      en: "Autonomous Price & HTML5 Canvas Intelligence Engine",
+    } as TranslationValue,
+    fiyatTakipDesc: {
+      tr: "4.395+ e-ticaret kategorisinde 365 günlük HTML5 Canvas fiyat grafiklerini Coarse-to-Fine piksel taramasıyla çözen Playwright botu ve Chrome Manifest V3 uzantısı.",
+      en: "Playwright batch bot and Chrome Manifest V3 extension decoding 365-day HTML5 Canvas price charts across 4,395+ e-commerce categories via Coarse-to-Fine pixel sweeping.",
+    } as TranslationValue,
+    b2bIstihbaratTitle: {
+      tr: "Çok Kanallı B2B Satıcı & Kurumsal Lead İstihbarat Paketi",
+      en: "Multi-Channel B2B Seller & Corporate Lead Intelligence Suite",
+    } as TranslationValue,
+    b2bIstihbaratDesc: {
+      tr: "9 deterministik AI Agent aracına sahip Pazaryeri Satıcı Keşif Motoru, 5-sinyalli varlık doğrulama (0–100), DNS/MX/SPF şelale denetimi ve Unicode NFKC TikTok niş keşif paneli.",
+      en: "Marketplace Seller Intelligence Agent with 9 deterministic AI tools, 5-signal entity verification (0–100), credit-saving DNS/MX waterfall enrichment, and a Unicode NFKC TikTok niche discovery panel.",
+    } as TranslationValue,
+    catAll: { tr: "Tümü", en: "All" } as TranslationValue,
+    catSaas: { tr: "SaaS & Web", en: "SaaS & Web" } as TranslationValue,
+    catBots: { tr: "Botlar & Otomasyon", en: "Bots & Automation" } as TranslationValue,
+    catData: { tr: "Veri, AI & API", en: "Data, AI & API" } as TranslationValue,
   },
 
   // ─── Contact Page ────────────────────────────────────

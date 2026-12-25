@@ -1203,6 +1203,338 @@ export const FETHIYESPOR_ENGINEERING_DATA: EngineeringCaseStudyData = {
   ],
 };
 
+export const FIYAT_TAKIP_ENGINEERING_DATA: EngineeringCaseStudyData = {
+  metrics: [
+    {
+      value: "4,395+",
+      label: { tr: "İşlenen E-Ticaret Kategorisi", en: "E-Commerce Categories Indexed" },
+      subtext: { tr: "3,978 aktif URL kuyruğuyla tam katalog kapsamı", en: "Full catalog coverage across 3,978 URL queues" },
+      icon: Layers,
+      color: "red",
+    },
+    {
+      value: "365 Gün",
+      label: { tr: "HTML5 Canvas Zaman Serisi", en: "HTML5 Canvas Time-Series" },
+      subtext: { tr: "DOM’da olmayan grafik verisinin piksel okuması", en: "Pixel-level extraction of non-DOM canvas charts" },
+      icon: TrendingUp,
+      color: "emerald",
+    },
+    {
+      value: "2-Pass",
+      label: { tr: "Coarse-to-Fine Tarama", en: "Coarse-to-Fine Sweep" },
+      subtext: { tr: "Önce sınır tespiti, sonra 1px hassas okuma", en: "Boundary lock first, then 1px precision sweep" },
+      icon: Gauge,
+      color: "blue",
+    },
+    {
+      value: "10x Lock",
+      label: { tr: "Stabilite & Tekilleştirme", en: "Stability & Deduplication" },
+      subtext: { tr: "Sıfır gürültülü net fiyat kırılım noktaları", en: "Noise-free net price-change points only" },
+      icon: ShieldCheck,
+      color: "amber",
+    },
+    {
+      value: "Bot + MV3",
+      label: { tr: "Çift Çalışma Modu", en: "Dual Execution Mode" },
+      subtext: { tr: "Playwright toplu bot + Chrome/Edge uzantısı", en: "Playwright batch bot + Chrome/Edge extension" },
+      icon: Zap,
+      color: "purple",
+    },
+  ],
+  architectureSteps: [
+    {
+      step: "01",
+      title: { tr: "Otonom Kategori Haritalama (Urlbot.mjs)", en: "Autonomous Category Mapping (Urlbot.mjs)" },
+      desc: {
+        tr: "Playwright Chromium ile katalog ağacı taranır; ürün detay linkleri ayıklanıp 3.978+ temiz kategori URL’si klasör adlarıyla urls.txt kuyruğuna yazılır.",
+        en: "Playwright Chromium maps the catalog tree, filtering out individual product links and persisting 3,978+ clean category URLs with sanitized folder names into urls.txt.",
+      },
+      badge: { tr: "Keşif", en: "Discovery" },
+    },
+    {
+      step: "02",
+      title: { tr: "Sonsuz Scroll & Çoklu Sayfa Varyantları", en: "Infinite Scroll & Pagination Variants" },
+      desc: {
+        tr: "akakce_bot.mjs dinamik yüklenen listeleri autoScroll ile sonuna kadar açar ve ,2.html, ,3.html sayfalama varyantlarını otomatik üreterek ürünleri sıraya alır.",
+        en: "akakce_bot.mjs exhausts lazy-loaded product lists via autoScroll and dynamically builds ,2.html, ,3.html pagination variants to queue every product.",
+      },
+      badge: { tr: "Katalog Hattı", en: "Crawl Pipeline" },
+    },
+    {
+      step: "03",
+      title: { tr: "HTML5 Canvas Coarse-to-Fine Piksel Taraması", en: "HTML5 Canvas Coarse-to-Fine Pixel Sweep" },
+      desc: {
+        tr: "365 günlük grafik sekmesi (data-len=\"365\") etkinleştirilir; canvas#PG_C üzerinde önce kaba adımla sınırlar (firstValidX/lastValidX), ardından 1px mousemove ile tüm noktalar okunur.",
+        en: "Activates the 365-day chart tab (data-len=\"365\"), probes canvas#PG_C bounds coarsely (firstValidX/lastValidX), and sweeps pixel-by-pixel with synthetic mousemove events.",
+      },
+      badge: { tr: "Canvas Engine", en: "Canvas Engine" },
+    },
+    {
+      step: "04",
+      title: { tr: "Türkçe Fiyat Normalizasyonu & Stabilite Kilidi", en: "Turkish Price Normalization & Stability Lock" },
+      desc: {
+        tr: "Ham tooltip metinleri (9.199,00 TL) sayısal float (9199.00) ve yıl/ay/gün sütunlarına ayrılır; Chrome MV3 uzantısında 10 ardışık piksel kararlılık kuralıyla gürültü elenir.",
+        en: "Raw tooltip strings (9.199,00 TL) are parsed into numeric floats (9199.00) and year/month/day columns; Chrome MV3 enforces a 10-pixel stability lock to eliminate flicker.",
+      },
+      badge: { tr: "Normalizasyon", en: "Sanitization" },
+    },
+    {
+      step: "05",
+      title: { tr: "Mükerrersiz CSV & BI/ERP Zaman Serisi Teslimi", en: "Deduplicated CSV & BI/ERP Time-Series Export" },
+      desc: {
+        tr: "Yalnızca gerçek fiyat kırılım noktaları (date|priceNumber) saklanır; kategori bazlı klasörlenmiş UTF-8 CSV dosyaları doğrudan ERP, repricing veya BI araçlarına aktarılır.",
+        en: "Only true price-change events (date|priceNumber) are retained, exporting category-organized UTF-8 CSV time-series ready for ERP, repricing, or BI systems.",
+      },
+      badge: { tr: "Teslimat", en: "Delivery" },
+    },
+  ],
+  warStories: [
+    {
+      title: {
+        tr: "DOM’da Bulunmayan HTML5 Canvas Grafik Verisini Kırmadan Okuma",
+        en: "Extracting Historical Price Series Locked Inside HTML5 Canvas",
+      },
+      subtitle: {
+        tr: "CANVAS MÜHENDİSLİĞİ · COARSE-TO-FINE MOUSE SWEEP",
+        en: "CANVAS ENGINEERING · COARSE-TO-FINE MOUSE SWEEP",
+      },
+      problem: {
+        tr: "Fiyat karşılaştırma platformları 1 yıllık geçmiş fiyat verisini düz HTML tablosu veya açık JSON yerine doğrudan HTML5 <canvas> elemanı içine çiziyor; klasik HTTP scraper’lar bu veriyi hiç göremiyordu.",
+        en: "Price comparison platforms render 365-day historical price series directly inside HTML5 <canvas> elements rather than plain DOM tables, leaving traditional HTTP scrapers completely blind.",
+      },
+      solution: {
+        tr: "Canvas üzerine sentetik MouseEvent('mousemove') akışı gönderen iki aşamalı bir tarayıcı geliştirildi: Kaba tarama boş kenar piksellerini hızla atlayıp aktif grafiği (firstValidX → lastValidX) kilitler, ince tarama ise aktif aralığı 1px adımlarla okuyup canlı tooltip DOM’undan tarih ve fiyatı ayrıştırır.",
+        en: "Engineered a two-pass synthetic MouseEvent('mousemove') scanner: the coarse pass skips empty canvas padding to lock onto active data bounds (firstValidX → lastValidX), and the fine pass sweeps 1px-by-1px while reading live tooltip DOM nodes.",
+      },
+      impact: {
+        tr: "Normalde erişilemeyen 365 günlük fiyat trendleri sıfır kayıpla makine-okunur sayısal zaman serilerine dönüştürüldü; tarama süresi boş alanların elenmesiyle dramatik biçimde kısaldı.",
+        en: "Unlocked previously inaccessible 365-day price curves into machine-readable numeric time-series while slashing per-product scan time by skipping dead margins.",
+      },
+    },
+    {
+      title: {
+        tr: "Binlerce Piksellik Ham Okumadan Sıfır Gürültülü Fiyat Kırılımı Üretme",
+        en: "Compressing Thousands of Pixel Reads Into Clean Price-Change Events",
+      },
+      subtitle: {
+        tr: "VERİ HİJYENİ · 10-ADIM STABİLİTE & DEDUPLICATION",
+        en: "DATA HYGIENE · 10-STEP STABILITY & DEDUPLICATION",
+      },
+      problem: {
+        tr: "Bir grafik üzerinde 1.000+ piksel tarandığında aynı tarih ve fiyat onlarca kez tekrarlanıyor, geçiş piksellerinde ise anlık boş veya yarım tooltip okumaları veri setini kirletiyordu.",
+        en: "Sweeping 1,000+ pixels across a chart repeats identical date/price tuples dozens of times and occasionally captures half-rendered transition tooltips that corrupt analytics.",
+      },
+      solution: {
+        tr: "Chrome MV3 uzantısında aynı (tarih + fiyat) değerinin en az 10 ardışık pikselde sabit kalmasını zorunlu kılan uniqueStable kuralı, toplu botta ise date|priceNumber anahtarlı tekilleştirme ve Türkçe ondalık normalizasyonu uygulandı.",
+        en: "Implemented a 10-pixel consecutive stability lock (uniqueStable) in the Chrome MV3 extension alongside date|priceNumber deduplication and strict Turkish decimal normalization in the batch bot.",
+      },
+      impact: {
+        tr: "Ürün başına binlerce ham piksel okuması 30–60 satırlık tertemiz, sıfır mükerrer ve doğrudan Excel/SQL/BI’a beslenebilir fiyat kırılım tablosuna indirgendi.",
+        en: "Reduced thousands of noisy pixel samples per product into 30–60 crystal-clear, zero-duplicate price-change rows ready for Excel, SQL, or BI ingestion.",
+      },
+    },
+    {
+      title: {
+        tr: "4.395+ Kategoride Çift Modlu Operasyon: Toplu Bot + Anlık Uzantı",
+        en: "Dual-Mode Operation Across 4,395+ Categories: Batch Bot + Live Extension",
+      },
+      subtitle: {
+        tr: "OPERASYONEL ESNEKLİK · NODE.JS PLAYWRIGHT & CHROME MV3",
+        en: "OPERATIONAL FLEXIBILITY · NODE.JS PLAYWRIGHT & CHROME MV3",
+      },
+      problem: {
+        tr: "E-ticaret ekipleri bazen gecelik binlerce kategoriyi otomatik taramak isterken, bazen de rakibin tek bir yeni ürününü toplantı sırasında 10 saniyede analiz edip Excel’e indirmek istiyordu.",
+        en: "E-commerce teams needed unattended overnight batch crawling across thousands of categories as well as instant 10-second ad-hoc price history exports during pricing meetings.",
+      },
+      solution: {
+        tr: "Aynı Canvas çözümleme mantığı hem Node.js + Playwright tabanlı otonom toplu bota (Urlbot.mjs + akakce_bot.mjs) hem de sunucu gerektirmeyen Manifest V3 Chrome/Edge eklentisine (content.js + popup.js) paketlendi.",
+        en: "Packaged the identical Canvas extraction core into both an unattended Node.js + Playwright batch pipeline (Urlbot.mjs + akakce_bot.mjs) and a zero-server Manifest V3 Chrome/Edge extension.",
+      },
+      impact: {
+        tr: "4.395+ kategori klasöründe doğrulanmış yüksek ölçekli toplu üretim ve analistler için sıfır kurulumlu tek tık tarayıcı aracı tek mimaride birleşti.",
+        en: "Delivered verified large-scale batch extraction across 4,395+ category folders alongside a zero-setup one-click browser tool for pricing analysts.",
+      },
+    },
+  ],
+};
+
+export const B2B_ISTIHBARAT_ENGINEERING_DATA: EngineeringCaseStudyData = {
+  metrics: [
+    {
+      value: "9 Araç",
+      label: { tr: "Deterministik AI Agent Katmanı", en: "Deterministic AI Agent Tools" },
+      subtext: { tr: "Durum makineli FastAPI orkestrasyonu", en: "State-machine FastAPI orchestration" },
+      icon: Cpu,
+      color: "red",
+    },
+    {
+      value: "0–100",
+      label: { tr: "5-Sinyalli Varlık Doğrulama", en: "5-Signal Entity Verification" },
+      subtext: { tr: "≥80 HIGH · Kanıta dayalı güven skoru", en: "≥80 HIGH · Explainable provenance score" },
+      icon: ShieldCheck,
+      color: "emerald",
+    },
+    {
+      value: "4-Tier",
+      label: { tr: "Kredi Koruyan Şelale Motoru", en: "Credit-Saving Waterfall Engine" },
+      subtext: { tr: "SQLite + Site/KVKK + DNS/MX + API", en: "SQLite + Site/KVKK + DNS/MX + API" },
+      icon: Database,
+      color: "blue",
+    },
+    {
+      value: "NFKC",
+      label: { tr: "Unicode Biyografi Çözücü", en: "Unicode Bio Decoder" },
+      subtext: { tr: "Süslü/gizli fontları ASCII’ye normalizasyon", en: "Decodes obfuscated fonts to clean ASCII" },
+      icon: Sparkles,
+      color: "purple",
+    },
+    {
+      value: "9 Suite",
+      label: { tr: "Otomatik Pytest Kapsamı", en: "Automated Pytest Coverage" },
+      subtext: { tr: "E.164 telefon, state machine, SSRF & Excel", en: "E.164 phone, state machine, SSRF & Excel" },
+      icon: Zap,
+      color: "amber",
+    },
+  ],
+  architectureSteps: [
+    {
+      step: "01",
+      title: { tr: "Çok Kanallı Keşif (Pazaryeri + TikTok + KOBİ)", en: "Multi-Channel Discovery (Marketplace + TikTok + SMB)" },
+      desc: {
+        tr: "Source Adapter katmanı pazaryerlerinden yalnızca kurumsal satıcı kimliklerini keşfeder; paralel Playwright worker’ları HTTP/SOCKS5 proxy rotasyonuyla niş TikTok iş profillerini tarar.",
+        en: "Source Adapters discover merchant entities cleanly from marketplaces while parallel Playwright workers with HTTP/SOCKS5 proxy rotation scan niche business profiles on TikTok.",
+      },
+      badge: { tr: "Keşif Katmanı", en: "Discovery" },
+    },
+    {
+      step: "02",
+      title: { tr: "Kredi Koruyan Şelale (Waterfall) Zenginleştirme", en: "Credit-Saving Waterfall Enrichment" },
+      desc: {
+        tr: "Önce yerel SQLite önbelleği (intel.db) ve SSRF-güvenli resmi site /iletisim + KVKK + KEP/MERSİS tarayıcısı çalışır; gereksiz üçüncü taraf API kredisi tüketilmez.",
+        en: "Queries local SQLite cache (intel.db) and SSRF-safe official /contact + KVKK + KEP/MERSIS crawlers first, eliminating redundant paid API credit burn.",
+      },
+      badge: { tr: "Waterfall", en: "Waterfall" },
+    },
+    {
+      step: "03",
+      title: { tr: "Canlı DNS / MX / SPF / DMARC & KOBİ Radarı", en: "Live DNS / MX / SPF / DMARC & SMB Tech Radar" },
+      desc: {
+        tr: "Kurumsal alan adlarının e-posta altyapısı (Microsoft 365, Google Workspace, Proofpoint, Trend Micro) ve CMS/satış açıkları (WooCommerce, Ticimax, ikas, PDF katalog, SSL) denetlenir.",
+        en: "Audits corporate mail security (Microsoft 365, Google Workspace, Proofpoint, Trend Micro) alongside CMS and digital sales gaps (WooCommerce, Ticimax, ikas, PDF catalogs, SSL).",
+      },
+      badge: { tr: "Altyapı Denetimi", en: "Infra Audit" },
+    },
+    {
+      step: "04",
+      title: { tr: "5-Sinyalli Varlık Doğrulama, E.164 & NFKC", en: "5-Signal Entity Verification, E.164 & NFKC" },
+      desc: {
+        tr: "Marka (+35), geri link (+30), kategori (+15), şehir (+10) ve A.Ş./Ltd. unvan (+10) sinyalleriyle 0–100 güven skoru hesaplanır; telefonlar E.164’e, süslü biyografi mailleri NFKC ile ASCII’ye çevrilir.",
+        en: "Computes 0–100 confidence scores across Brand (+35), Backlink (+30), Category (+15), City (+10), and Legal Suffix (+10); normalizes phones to E.164 and obfuscated emails via Unicode NFKC.",
+      },
+      badge: { tr: "Doğrulama", en: "Verification" },
+    },
+    {
+      step: "05",
+      title: { tr: "Tekilleştirilmiş PostgreSQL/SQLite & OpenPyXL Teslimi", en: "Deduplicated PostgreSQL/SQLite & OpenPyXL Export" },
+      desc: {
+        tr: "Bileşik anahtarlar ve UNIQUE(email) kısıtıyla sıfır mükerrer sağlanır; verified_public ile aday kalıplar ayrılarak otomatik filtreli, donuk başlıklı profesyonel .xlsx raporları üretilir.",
+        en: "Composite keys and UNIQUE(email) constraints ensure zero duplicates; verified_public records are strictly separated from pattern candidates and exported to styled .xlsx spreadsheets.",
+      },
+      badge: { tr: "CRM Çıktısı", en: "CRM Export" },
+    },
+  ],
+  warStories: [
+    {
+      title: {
+        tr: "Gizlilik-Öncelikli Pazaryeri Mimarisi & 5-Sinyalli Varlık Eşleştirme",
+        en: "Privacy-First Marketplace Architecture & 5-Signal Entity Resolution",
+      },
+      subtitle: {
+        tr: "SELLER INTELLIGENCE AGENT · DETERMINISTIC SCORING",
+        en: "SELLER INTELLIGENCE AGENT · DETERMINISTIC SCORING",
+      },
+      problem: {
+        tr: "Pazaryerleri satıcı telefonlarını ve kurumsal e-postalarını kamuya açık sayfalarda yayınlamaz; gelişigüzel arama yapan botlar ise benzer isimli yanlış firmaları eşleştirerek hatalı B2B listeleri üretir.",
+        en: "Marketplaces never expose corporate phones or emails on public store pages, while naive search scripts mismatch similarly named companies and poison B2B outreach lists.",
+      },
+      solution: {
+        tr: "Pazaryeri yalnızca Source Adapter olarak ayrıştırıldı; resmi kurumsal sitelerden SSRF-güvenli toplanan veriler 5 ağırlıklı sinyalle (Marka 35, Mağaza Geri Linki 30, Kategori 15, Şehir 10, A.Ş./Ltd. Unvan 10) puanlandı ve yalnız ≥80 HIGH kayıtlar kanıt URL’siyle onaylandı.",
+        en: "Decoupled the marketplace strictly as a Source Adapter, enriched leads solely via SSRF-safe public corporate pages, and scored every match across 5 deterministic signals (Brand 35, Backlink 30, Category 15, City 10, Legal Suffix 10) accepting only ≥80 HIGH provenance matches.",
+      },
+      impact: {
+        tr: "Sıfır kişisel veri ihlali, %100 kanıtlanabilir kurumsal kaynak izi (evidence_type + source_url) ve 9 otomatik pytest paketiyle doğrulanmış üretim kalitesi.",
+        en: "Zero private-data violations, 100% auditable provenance trails (evidence_type + source_url), and production reliability backed by 9 automated pytest suites.",
+      },
+    },
+    {
+      title: {
+        tr: "Şelale (Waterfall) Önbellek & Canlı DNS/MX Denetimiyle API Maliyetini Sıfırlama",
+        en: "Slashing API Spend via Waterfall Caching & Live DNS/MX Auditing",
+      },
+      subtitle: {
+        tr: "B2B İSTİHBARAT MOTORU · WATERFALL & ZERO-HALLUCINATION",
+        en: "B2B INTELLIGENCE ENGINE · WATERFALL & ZERO-HALLUCINATION",
+      },
+      problem: {
+        tr: "Doğrudan Hunter.io veya Apollo.io gibi ücretli API’lere yüklenmek her taramada yüksek kredi yakıyor; dahası doğrulanmamış tahmin maillerine gönderim yapmak domain itibarını (bounce rate) bozuyordu.",
+        en: "Calling paid enrichment APIs like Hunter.io or Apollo.io on every target burns credits rapidly, while sending outreach to unverified guessed emails damages sender domain reputation.",
+      },
+      solution: {
+        tr: "Önce yerel SQLite önbelleği (intel.db), resmi site KVKK/künye/KEP/MERSİS taraması ve canlı DNS/MX/SPF/DMARC denetimini (Microsoft 365, Google Workspace, Proofpoint, Trend Micro) koşturan 4 katmanlı şelale motoru kuruldu; verified_public ile pattern_candidates kesin olarak ayrıldı.",
+        en: "Architected a 4-tier waterfall checking local SQLite cache (intel.db), official KVKK/KEP/MERSIS site crawls, and live DNS/MX/SPF/DMARC audits before falling back to paid APIs, enforcing a hard separation between verified_public and pattern_candidates.",
+      },
+      impact: {
+        tr: "Aynı domain/kişi için tekrar kredi harcaması sıfırlandı; canlı MX/SPF doğrulamasıyla yüksek teslimat oranlı ve halüsinasyonsuz B2B veri setleri üretildi.",
+        en: "Eliminated repeat credit burn across domains and produced zero-hallucination, high-deliverability B2B datasets enriched with mail-security intelligence.",
+      },
+    },
+    {
+      title: {
+        tr: "Unicode NFKC İle Gizlenmiş TikTok Biyografi E-Postalarını Çözme",
+        en: "Decoding Obfuscated TikTok Business Bios via Unicode NFKC",
+      },
+      subtitle: {
+        tr: "NİŞ KEŞİF MOTORU · PLAYWRIGHT WORKERS & SOCKS5 PROXY",
+        en: "NICHE DISCOVERY ENGINE · PLAYWRIGHT WORKERS & SOCKS5 PROXY",
+      },
+      problem: {
+        tr: "Sosyal medya içerik üreticileri ve niş markalar işbirliği e-postalarını standart regex’lerden kaçmak veya estetik görünüm için tam genişlikli/süslü Unicode karakterler (ｇｍａｉｌ.ｃｏｍ) ve görünmez zero-width boşluklarla yazıyordu.",
+        en: "Niche brands and creators frequently format business collaboration emails using full-width/fancy Unicode fonts (ｇｍａｉｌ.ｃｏｍ) and invisible zero-width characters that evade standard regex extractors.",
+      },
+      solution: {
+        tr: "extractor.py içinde zero-width karakter temizliği + Unicode NFKC normalizasyonu + dosya uzantısı filtresi (.png/.mp4 eleme) kuruldu; paralel Playwright worker’ları, HTTP/SOCKS5 proxy rotasyonu ve SQLite UNIQUE(email) tablosuyla hem Web Dashboard hem CLI olarak paketlendi.",
+        en: "Built a sanitizer in extractor.py combining zero-width stripping, Unicode NFKC normalization, and media-extension filtering, paired with parallel Playwright workers, HTTP/SOCKS5 proxy rotation, and SQLite UNIQUE(email) deduplication across Web Dashboard and CLI.",
+      },
+      impact: {
+        tr: "Klasik botların kaçırdığı gizlenmiş niş marka iletişimleri tek seferde yakalandı; çoklu taramalarda sıfır mükerrer kayıtla temiz CSV/Excel çıktısı elde edildi.",
+        en: "Captured obfuscated niche brand contacts missed by standard scrapers while guaranteeing zero duplicate records across multi-session runs.",
+      },
+    },
+    {
+      title: {
+        tr: "Çökme Toleranslı İş Durum Makinesi & 9 Tipli AI Agent Araç Arayüzü",
+        en: "Crash-Resilient Job State Machine & 9-Tool AI Agent Interface",
+      },
+      subtitle: {
+        tr: "OTONOM ORKESTRASYON · FASTAPI + SQLALCHEMY 2 + DOCKER",
+        en: "AUTONOMOUS ORCHESTRATION · FASTAPI + SQLALCHEMY 2 + DOCKER",
+      },
+      problem: {
+        tr: "Uzun süren yüzlerce satıcılık taramalarda ağ kopması veya rate-limit yaşandığında tek parça script’ler baştan başlıyor, harcanan zaman ve veriler kayboluyordu.",
+        en: "Long-running scrapes across hundreds of merchants lost all progress whenever network hiccups or rate limits hit monolithic scripts.",
+      },
+      solution: {
+        tr: "PENDING → DISCOVERING → ENRICHING → VERIFYING → EXPORTING → COMPLETED aşamalı idempotent durum makinesi ve AI ajanlarının pause_job/resume_job/export_job çağırabildiği 9 deterministik FastAPI aracı geliştirildi.",
+        en: "Implemented an idempotent job state machine (PENDING → DISCOVERING → ENRICHING → VERIFYING → EXPORTING → COMPLETED) exposed through 9 typed FastAPI agent tools supporting safe pause_job, resume_job, and export_job.",
+      },
+      impact: {
+        tr: "Yarıda kesilen işler tek satır veri veya emek kaybetmeden kaldığı satıcıdan devam edebiliyor; Docker ile tek komutta üretim ortamına alınıyor.",
+        en: "Interrupted jobs resume cleanly from the exact pending seller with zero duplicated rows and deploy to production in one Docker Compose command.",
+      },
+    },
+  ],
+};
+
 interface Props {
   data: EngineeringCaseStudyData;
   locale?: Locale;

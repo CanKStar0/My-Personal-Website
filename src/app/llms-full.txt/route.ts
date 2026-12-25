@@ -131,6 +131,26 @@ ${s.sections.map((sec) => `  - **${sec.title}**: ${sec.body}`).join("\n")}
   - One-Click Polyglot Code Synthesis: Live compilation of headers and query parameters into copy-pasteable cURL, TypeScript/Fetch, and Python snippets.
   - Curated Architecture Stacks: Pre-packaged bundles for specialized domain implementations.
 
+### Otonom Fiyat & HTML5 Canvas İstihbarat Motoru (Autonomous Price & HTML5 Canvas Intelligence Engine)
+- URL (TR): ${SITE_URL}/projeler/fiyat-takip-motoru
+- URL (EN): ${SITE_URL}/en/projects/fiyat-takip-motoru
+- Tech: Node.js ESM, Playwright Chromium, HTML5 Canvas Pixel Sweep, Coarse-to-Fine Scanner, Chrome Manifest V3 Extension, Turkish Numeric Normalizer, Deduplicated UTF-8 CSV
+- Production Engineering Benchmarks:
+  - 4,395+ E-Commerce Categories Indexed: Automated category taxonomy mapping (3,978+ active URL queues) with infinite scroll and ,N.html pagination variant handling.
+  - 365-Day Non-DOM HTML5 Canvas Extraction: Two-pass Coarse-to-Fine synthetic mousemove sweep reading historical price series rendered exclusively inside canvas#PG_C.
+  - 10-Step Stability Lock & Deduplication: Eliminates pixel flicker and duplicate tuples into clean numeric time-series CSV exports ready for ERP/BI pipelines.
+  - Dual Execution Mode: Shared deterministic extraction core powering both an unattended Playwright batch crawler and a zero-server Chrome/Edge Manifest V3 extension.
+
+### Çok Kanallı B2B Satıcı & Kurumsal Lead İstihbarat Paketi (Multi-Channel B2B Seller & Corporate Lead Intelligence Suite)
+- URL (TR): ${SITE_URL}/projeler/b2b-istihbarat-motoru
+- URL (EN): ${SITE_URL}/en/projects/b2b-istihbarat-motoru
+- Tech: Python 3.12+, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL, SQLite, AI Agent Tools (9), 5-Signal Entity Verification, E.164 Phone Normalization, DNS/MX/SPF/DMARC Audit, Playwright, HTTP/SOCKS5 Proxy Rotation, Unicode NFKC, OpenPyXL, Docker, Pytest (9 Suites)
+- Production Engineering Benchmarks:
+  - 9 Deterministic AI Agent Tools & Job State Machine: Crash-resilient PENDING-to-COMPLETED workflow with safe pause/resume, idempotent deduplication, and 9 automated pytest suites.
+  - 5-Signal Entity Verification (0-100): Explainable multi-signal confidence scoring (Brand +35, Backlink +30, Category +15, City +10, Legal Suffix +10) accepting only >=80 HIGH provenance-backed corporate matches.
+  - 4-Tier Credit-Saving Waterfall & Live DNS/MX Audit: Local SQLite cache, SSRF-safe official site KVKK/KEP/MERSIS crawling, live mail-security detection (M365, Google Workspace, Proofpoint, Trend Micro), and SMB CMS/sales-gap radar.
+  - Unicode NFKC & Parallel Proxy Discovery: Decodes obfuscated full-width/zero-width social bio emails into clean ASCII across parallel Playwright workers with HTTP/SOCKS5 proxy rotation and SQLite UNIQUE(email) deduplication.
+
 ---
 
 ## 4. Complete Technical Articles (Turkish - ${blogPosts.length} Articles)

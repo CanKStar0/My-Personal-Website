@@ -4,10 +4,17 @@ export type CodeSnippet = {
   filename?: string;
 };
 
+export type ComparisonTable = {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+};
+
 export type BlogSection = {
   title: string;
   paragraphs: string[];
   items?: string[];
+  comparisonTable?: ComparisonTable;
   codeSnippet?: CodeSnippet;
   callout?: {
     type?: "tip" | "info" | "warning";
@@ -37,6 +44,7 @@ export type BlogPost = {
   readingTime: string;
   serviceHref: string;
   serviceAnchor: string;
+  keywords?: string[];
   directAnswer?: string;
   keyTakeaways?: string[];
   sourcesCited?: SourceCitation[];
@@ -711,20 +719,29 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "uretken-motor-optimizasyonu-geo-rehberi",
-    title: "Üretken Motor Optimizasyonu (GEO) Rehberi: AI Arama Motorları İçin Hazırlık Kontrol Listesi ve Best Practices",
-    description: "ChatGPT, Perplexity ve Google AI Overviews gibi yapay zeka arama motorlarında öne çıkmak, atıf almak ve doğrudan kaynak olarak alıntılanmak için kapsamlı GEO mimarisi, teknik şema ve strateji rehberi.",
+    title: "GEO SEO Rehberi: Üretken Motor Optimizasyonu ile ChatGPT ve Google AI Overviews'ta Öne Çıkma",
+    description: "GEO SEO nedir, klasik SEO'dan farkı nedir? ChatGPT, Perplexity, Gemini ve Google AI Overviews'ta kaynak olarak alıntılanmak için teknik GEO kontrol listesi, llms.txt, Schema.org ve otorite stratejisi.",
     publishedAt: "2026-09-08",
-    modifiedAt: "2026-09-08",
+    modifiedAt: "2026-12-25",
     category: "Yapay Zeka",
-    readingTime: "5 dk",
+    readingTime: "8 dk",
     serviceHref: "/hizmetler/yapay-zeka-otomasyon",
-    serviceAnchor: "Yapay zekâ otomasyonu ve GEO danışmanlık hizmetlerini inceleyin",
-    directAnswer: "Üretken Motor Optimizasyonu (GEO); web sitelerinin ve içeriklerin ChatGPT, Perplexity, Claude ve Google AI Overviews gibi üretken yapay zeka motorları tarafından kolayca taranmasını, anlaşılmasını ve kullanıcı sorularına doğrudan atıf yapılan güvenilir kaynak olarak seçilmesini sağlayan yeni nesil semantik optimizasyon disiplinidir.",
+    serviceAnchor: "Yapay zekâ otomasyonu ve GEO SEO danışmanlık hizmetlerini inceleyin",
+    keywords: [
+      "geo seo",
+      "geo nedir",
+      "generative engine optimization",
+      "yapay zeka seo",
+      "ai overviews optimizasyonu",
+      "llms.txt",
+      "aeo ve geo farki",
+    ],
+    directAnswer: "GEO SEO (Generative Engine Optimization / Üretken Motor Optimizasyonu); web sitelerinin ChatGPT Search, Perplexity, Gemini ve Google AI Overviews gibi yapay zekâ yanıt motorları tarafından taranmasını, doğrulanmasını ve kullanıcı sorularında doğrudan atıf (citation) alan güvenilir kaynak olarak seçilmesini sağlayan optimizasyon disiplinidir.",
     keyTakeaways: [
-      "Klasik SEO'dan GEO'ya Geçiş: Anahtar kelime yoğunluğu yerine semantik varlık grafiği (Entity Knowledge Graph), doğrulanabilir veri ve doğrudan yanıt blokları esastır.",
-      "llms.txt ve Yapısal Şemalar: llms.txt dosyası ve Schema.org JSON-LD (HowTo, TechArticle, Citation) yapay zeka motorlarının sayfayı halüsinasyonsuz alıntılamasını sağlar.",
-      "Platforma Özgü Taktikler: Perplexity için gerçek zamanlı kaynak atıfları ve istatistikler, ChatGPT için derin bağlam ve rehberlik, Google AI Overviews için net H2/H3 soru blokları gerekir.",
-      "E-E-A-T ve Birincil Veri: Birinci elden deneyimler, vaka çalışmaları ve doğrulanabilir metrikler AI algoritmalarının güven skorunu doğrudan artırır."
+      "GEO SEO vs Klasik SEO: Klasik SEO mavi bağlantıya tıklama odaklıyken, GEO SEO sentezlenen yapay zekâ yanıtının içine marka ve kaynak linki olarak girmeyi hedefler.",
+      "İlk 2 Cümlede Net Cevap (Answer-First) + Tablo: Google AI Overviews ve Perplexity, başlık altında doğrudan tanım veren ve karşılaştırma tablosu/nicel metrik sunan sayfaları önceliklendirir.",
+      "Teknik Temel Tek Başına Yetmez: robots.txt (OAI-SearchBot, PerplexityBot, ClaudeBot izni), llms.txt ve JSON-LD Schema şarttır; ancak yüksek organik sıralama ve 3. parti co-citation (GitHub, dizinler, inceleme yazıları) olmadan AI görünürlüğü sıfır kalır.",
+      "Ölçülebilir Takip: GA4 üzerinde chatgpt.com / perplexity.ai referans trafiği ve Semrush AI Visibility / Position Tracking ile AI Overview kazanımları haftalık izlenmelidir."
     ],
     sourcesCited: [
       { name: "GEO: Generative Engine Optimization (Princeton University, Georgia Tech, IIT Delhi Research)", url: "https://arxiv.org/abs/2311.09735" },
@@ -734,75 +751,97 @@ export const blogPosts: BlogPost[] = [
     ],
     sections: [
       {
-        title: "1. GEO (Generative Engine Optimization) Nedir ve SEO'dan Nasıl Farklıdır?",
+        title: "1. GEO SEO (Generative Engine Optimization) Nedir ve Klasik SEO'dan Farkı Nedir?",
         paragraphs: [
-          "Geleneksel SEO, web sitelerini Google gibi klasik arama motorlarının dizinine sokmak, anahtar kelime sıralamalarında yükselmek ve arama sonuçları sayfasından (SERP) tıklama almak üzerine odaklanır.",
-          "Üretken Motor Optimizasyonu (GEO) ise arama yapan kullanıcıya doğrudan sentezlenmiş bir yanıt üreten yapay zeka modellerinin (ChatGPT, Perplexity, Google AI Overviews) içerikleri nasıl okuduğunu, doğruladığını ve atıf yaptığını hedefler. Tıklama sayısından ziyade doğrudan güvenilir kaynak (primary source citation) olarak önerilmek esastır."
+          "Geleneksel SEO, web sitelerini Google gibi arama motorlarının organik sonuçlarında üst sıraya taşıyıp mavi bağlantılardan tıklama almayı amaçlar. GEO SEO (Üretken Motor Optimizasyonu) ise arama sorgusuna doğrudan sentezlenmiş yanıt üreten ChatGPT, Perplexity, Gemini ve Google AI Overviews sistemlerinin sayfanızı kaynak olarak alıntılamasına (citation) ve markanızı önermesine odaklanır.",
+          "İki disiplin birbirinin rakibi değil, doğrudan tamamlayıcısıdır: ChatGPT Search (OAI-SearchBot) ve Google AI Overviews, yanıt üretmeden önce arka planda klasik arama sorguları (fan-out queries) çalıştırır. Organik ilk 10–20 içinde yer almayan ve domain otoritesi temiz olmayan siteler, teknik olarak kusursuz bir llms.txt dosyasına sahip olsalar bile AI yanıtlarında alıntılanamazlar."
         ],
+        comparisonTable: {
+          caption: "Klasik SEO vs AEO vs GEO SEO Karşılaştırması",
+          headers: ["Kriter", "Klasik SEO", "AEO (Answer Engine Opt.)", "GEO SEO (Generative Engine Opt.)"],
+          rows: [
+            ["Ana Hedef", "Google organik ilk 3 sıralama ve tıklama (CTR)", "Featured Snippet, Sesli Arama ve Sıfır Tıklama kutusu", "ChatGPT, Perplexity, Gemini ve AI Overviews içinde alıntı & marka önerisi"],
+            ["Birincil Sinyaller", "Backlink otoritesi, teknik tarama, arama niyeti uyumu", "Kısa soru-cevap blokları, FAQPage ve HowTo şeması", "Organik otorite + Entity grafiği (sameAs) + 3. parti co-citation + nicel veri"],
+            ["İçerik Formatı", "Kapsamlı pillar rehberler ve iç link kümeleri", "40–60 kelimelik doğrudan tanım paragrafları", "Answer-First özet, HTML karşılaştırma tabloları, doğrulanabilir vaka metrikleri"],
+            ["Başarı Metriği", "Organik trafik, sıralama pozisyonu, tıklama", "Snippet kazanım oranı, gösterim payı", "AI Mention oranı, Cited Page sayısı, AI referans dönüşümü (GA4)"],
+          ],
+        },
         callout: {
           type: "tip",
-          title: "Temel Fark",
-          text: "SEO 'Mavi bağlantıya tıkla' derken, GEO 'Kullanıcının sorusuna doğrudan cevap ver ve doğrulanabilir kaynak olarak senteze gir' mantığıyla çalışır."
+          title: "Temel Kural",
+          text: "SEO olmadan GEO eksik kalır: Yapay zekâ motorları önce temiz backlink profiline ve yüksek organik güvene sahip sayfaları tarar, ardından en net yapılandırılmış veriyi (tablo, tanım, metrik) alıntılar."
         }
       },
       {
         title: "2. Yapay Zeka Motorları İçeriği Nasıl Seçer ve Atıf Yapar?",
         paragraphs: [
-          "Princeton Üniversitesi ve önde gelen araştırmacıların yayımladığı ampirik GEO araştırmaları, yapay zeka modellerinin alıntı yapma ihtimalini artıran en kritik faktörlerin şunlar olduğunu ortaya koymuştur:",
-          "Birincisi, içeriğin başında doğrudan yanıt veren kristal netlikte özet paragrafların bulunması. İkincisi, istatistiki ve nicel verilerin somut sayılarla verilmesi. Üçüncüsü ise resmi teknik kaynaklara açık atıf yapılmasıdır."
+          "Princeton Üniversitesi, Georgia Tech ve IIT Delhi tarafından yayımlanan ampirik GEO araştırması, yapay zekâ yanıtlarında görünürlüğü istatistiksel olarak %30–%40 bandında artıran en güçlü içerik faktörlerini göstermiştir.",
+          "Genel geçer ve tekrarlı blog metinleri LLM'lerin ilgisini çekmez. Bunun yerine her sayfanın ilk 2 cümlesinde net bir tanım sunması, iddiaları somut sayısal verilerle desteklemesi, HTML tablolarla karşılaştırma yapması ve resmî kaynaklara atıf vermesi gerekir."
         ],
         items: [
-          "Doğrudan Yanıt Blokları (directAnswer): Soruyu ilk 2-3 cümlede eksiksiz özetleyen cevaplar.",
-          "Nicel Kanıtlar ve İstatistikler: 'Hızlı' demek yerine '<30ms gecikme süresi' gibi ampirik veriler.",
-          "Dış Kaynak Atıfları: Resmî dokümantasyon, GitHub repoları ve akademik araştırmalara açık linkler.",
-          "Modüler Yapı: Madde işaretleri, tablolar ve taranabilir hiyerarşik başlıklar."
+          "Doğrudan Yanıt Blokları (Answer-First): Başlıktan hemen sonra soruyu 2–3 cümlede net yanıtlayan özet kutuları.",
+          "Nicel Kanıtlar ve Benchmark Verileri: 'Yüksek performanslı' yerine '<20ms Redis önbellek yanıtı' veya '150+ kaynaktan 60.000+ kayıt' gibi doğrulanabilir rakamlar.",
+          "Yapısal HTML Tablolar: Karşılaştırma, fiyat/kapsam ve yöntem matrislerini düz paragraf yerine semantik <table> yapısında sunmak.",
+          "Dış Kaynak Atıfları ve E-E-A-T: Resmî dokümantasyon, GitHub repoları ve gerçek üretim vaka çalışmalarıyla kanıtlanmış uzmanlık."
         ]
       },
       {
-        title: "3. Teknik GEO Mimarisi: llms.txt, Robots.txt ve Schema.org",
+        title: "3. Teknik GEO Mimarisi: robots.txt, llms.txt ve Schema.org Entity Grafiği",
         paragraphs: [
-          "Teknik altyapı bir sitenin GEO hazırlığının temel taşıdır. Robots.txt dosyasında GPTBot, ClaudeBot, PerplexityBot ve Applebot gibi AI tarayıcılarına açık izin verilmeli, aynı zamanda özel rotalar sınırlandırılmalıdır.",
-          "Ayrıca sitenin kök dizininde yer alan llms.txt ve llms-full.txt dosyaları, LLM'lerin web sitesini devasa HTML karmaşası yerine saf ve yapılandırılmış Markdown formatında anlamasını sağlar. Schema.org JSON-LD (TechArticle, HowTo, FAQPage, Citation) ise yapay zekanın varlık grafiğini (Entity Graph) kesinleştirmesine yardımcı olur."
+          "Teknik erişilebilirlik GEO'nun ön koşuludur. robots.txt içinde yalnızca klasik Googlebot değil; OAI-SearchBot (ChatGPT canlı arama), ChatGPT-User, PerplexityBot, ClaudeBot ve Applebot açıkça izinli olmalıdır. OAI-SearchBot'un engellenmesi sitenizin ChatGPT aramalarında hiç görünmemesine yol açar.",
+          "Kök dizindeki /llms.txt ve /llms-full.txt dosyaları sitenizin uzmanlık haritasını temiz Markdown formatında sunar. Buna ek olarak Organization, Person, Service, BlogPosting ve FAQPage JSON-LD şemaları @id ve sameAs (GitHub, LinkedIn, sektörel dizinler) üzerinden birbirine bağlanarak yapay zekânın varlık grafiği (Entity Graph) kesinleştirilir."
         ]
       },
       {
-        title: "4. Platforma Özgü Optimizasyon Stratejileri",
+        title: "4. Platforma Özgü GEO Optimizasyon Matrisi",
         paragraphs: [
-          "Her yapay zeka platformunun bilgi işleme ve kaynak gösterme mimarisi farklıdır:",
-          "Perplexity AI gerçek zamanlı web araması yapar; güncel tarihlere, doğrulanabilir sayılara ve resmi atıflara en yüksek ağırlığı verir. ChatGPT/SearchGPT konuşma diline, derin bağlama ve kapsamlı rehberliğe odaklanır. Google AI Overviews ise geleneksel SEO sinyalleri, öne çıkan snippet'lar ve FAQ/HowTo şemalarıyla doğrudan beslenir."
+          "Her yapay zekâ platformu kaynak seçerken farklı ağırlıklar uygular. Tek tip optimizasyon yerine aşağıdaki platform matrisine göre hareket edilmelidir:"
+        ],
+        comparisonTable: {
+          caption: "Yapay Zekâ Arama Platformlarına Göre GEO Öncelikleri",
+          headers: ["AI Platformu", "Birincil Veri Kaynağı", "Öne Çıkan Alıntı Sinyali", "Öncelikli Aksiyon"],
+          rows: [
+            ["Google AI Overviews", "Google organik indeks + Knowledge Graph", "Temiz teknik SEO, Answer-First özet, HTML tablo, FAQPage", "KD <%20 ticari/bilgi sorgularında ilk 5 + yapısal tablo"],
+            ["ChatGPT Search", "Bing/Web arama fan-out (OAI-SearchBot) + 3. parti listeler", "Marka co-citation, karşılaştırma rehberleri, güvenilir dizinler", "OAI-SearchBot izni + Dev.to/GitHub/dizin co-citation"],
+            ["Perplexity AI", "Gerçek zamanlı canlı web taraması (PerplexityBot)", "Güncel tarih (modifiedAt), birincil istatistik ve teknik kaynak linki", "Tarihli benchmark tabloları ve birincil vaka verileri"],
+            ["Google Gemini", "Google Search + YouTube + Entity Graph", "Tutarlı marka varlığı (sameAs), çok dilli hreflang paritesi", "TR/EN tam hreflang eşleşmesi + güçlü Organization/Person şeması"],
+          ],
+        }
+      },
+      {
+        title: "5. Off-Site GEO: Neden 3. Parti Kaynaklarda Yer Almak Şart?",
+        paragraphs: [
+          "Birçok site sahibi yalnızca kendi sitesine llms.txt ve Schema ekleyerek ChatGPT veya Gemini'de önerilmeyi bekler. Oysa LLM'ler bir markayı kendi sitesindeki övgülerden değil, bağımsız 3. parti kaynakların (GitHub, sektörel inceleme listeleri, Dev.to/Medium teknik makaleleri, Clutch/GoodFirms/R10/LinkedIn profilleri) o markayı hangi uzmanlıkla birlikte andığından (co-citation) doğrular.",
+          "Aynı zamanda toksik/spam backlink profili hem Google otorite skorunu (Authority Score) sıfıra çeker hem de sitenizin AI arama fan-out sonuçlarından elenmesine neden olur. Bu yüzden GEO stratejisi; toksik link temizliği (Disavow) + yüksek kaliteli teknik yayın/dizin varlığı ile birlikte yürütülmelidir."
         ]
       },
       {
-        title: "5. İzleme, Analitik ve Dönüşüm Takibi",
+        title: "6. GEO Başarısını Ölçme: GA4, Semrush AI Visibility ve Prompt Testleri",
         paragraphs: [
-          "GEO çalışmalarının başarısı yalnızca sıralamayla değil, AI trafik kaynaklarından gelen dönüşümlerle ölçülür. Google Analytics 4 üzerinde özel referans filtreleri (chatgpt.com, perplexity.ai, claude.ai) ve UTM etiketleri kurularak AI ziyaretçilerinin dönüşüm oranları (CRO) adım adım takip edilmelidir."
+          "GEO çalışmalarının getirisi yalnızca organik sıralamayla değil; GA4 üzerinde chatgpt.com, perplexity.ai, claude.ai ve gemini.google.com referans trafiğinin dönüşüm oranıyla ve Semrush AI Visibility / Position Tracking üzerinden hedefli sorgulardaki AI Overview görünürlüğüyle ölçülür."
         ]
       }
     ],
     faqs: [
       {
-        question: "GEO hazırlığı nedir ve içeriğim için neden önemlidir?",
-        answer: "GEO hazırlığı, içeriğinizin ve sitenizin yapay zeka modelleri tarafından kolayca taranabilir, anlaşılabilir ve yanıt motorlarında birincil kaynak olarak atıf yapılabilir hale getirilmesi sürecidir. Klasik arama tıklamaları yapay zeka özetleriyle dönüşürken, marka bilinirliği ve organik lead kazanımı için GEO hazırlığı kritik bir zorunluluktur."
+        question: "GEO SEO nedir ve klasik SEO'nun yerini mi alıyor?",
+        answer: "GEO SEO (Generative Engine Optimization), içeriklerinizin ChatGPT, Perplexity, Gemini ve Google AI Overviews gibi yapay zekâ yanıt motorlarında kaynak olarak alıntılanmasını sağlayan optimizasyon sürecidir. Klasik SEO'nun yerini almaz; aksine güçlü bir teknik SEO ve temiz otorite temeli üzerine inşa edilir."
       },
       {
-        question: "Web sitemin yapay zeka arama optimizasyonuna hazır olup olmadığını nasıl anlarım?",
-        answer: "Web sitenizin robots.txt dosyasında AI botlarına izin verilmesi, llms.txt standardının bulunması, JSON-LD yapısal şemalarının eksiksiz olması ve blog içeriklerinizin soru-cevap formatında doğrudan yanıtlar (directAnswer) içermesi sitenizin GEO'ya hazır olduğunun temel göstergeleridir."
+        question: "Sadece llms.txt eklemek ChatGPT veya AI Overviews'ta çıkmak için yeterli mi?",
+        answer: "Hayır. llms.txt AI botlarının sitenizi anlamasını kolaylaştırır ancak tek başına sıralama veya alıntı garantisi vermez. Alıntılanmak için organik arama görünürlüğü, temiz backlink profili, HTML karşılaştırma tabloları, Answer-First içerik yapısı ve 3. parti kaynaklarda marka bahsi (co-citation) birlikte gerekir."
       },
       {
-        question: "GEO hazırlık kontrol listesindeki en kritik unsurlar nelerdir?",
-        answer: "En kritik unsurlar: AI botlarına açık robots.txt, llms.txt dosyası, zenginleştirilmiş Schema.org JSON-LD (HowTo, FAQPage, TechArticle, Citation), doğrudan yanıt blokları, birinci elden vaka verileri ve GA4 AI trafik izleme mekanizmasıdır."
+        question: "GEO hazırlık kontrol listesindeki en kritik 5 adım nedir?",
+        answer: "1) robots.txt'de OAI-SearchBot, PerplexityBot ve ClaudeBot izni, 2) 404/hreflang hatalarının ve toksik backlinklerin temizlenmesi, 3) Sayfa başında net Answer-First özet ve HTML karşılaştırma tabloları, 4) sameAs bağlantılı Organization/Person/Service/FAQPage JSON-LD şeması, 5) GitHub, teknik bloglar ve sektörel dizinlerde tutarlı marka varlığı."
       },
       {
-        question: "Tam GEO hazırlığına ulaşmak ne kadar sürer?",
-        answer: "Teknik altyapı (robots.txt, llms.txt, şemalar, analitik) birkaç gün içinde kurulabilir. İçeriklerin optimize edilmesi ve AI arama motorlarında tutarlı atıflar alınması ise genellikle 1 ila 3 aylık düzenli yayın ve veri beslemesi gerektirir."
+        question: "GEO SEO sonuçları ne kadar sürede görülür?",
+        answer: "Teknik GEO altyapısı ve 404/Schema düzeltmeleri birkaç günde tamamlanır. Düşük rekabetli (KD <%15) AI Overview sorgularında ilk kazanımlar 3–6 haftada, ChatGPT ve Perplexity'de düzenli marka alıntıları ise 3. parti yayınlarla birlikte 1–3 ayda görünmeye başlar."
       },
       {
-        question: "ChatGPT vs Perplexity vs Google AI için GEO hazırlığı arasındaki fark nedir?",
-        answer: "Perplexity gerçek zamanlı canlı web indeksine ve resmi alıntı bağlantılarına odaklanır. ChatGPT konuşma derinliğine ve kapsamlı bağlama önem verir. Google AI Overviews ise geleneksel SEO otoritesi, öne çıkan snippet'lar ve yapısal şema etiketlerini birincil sinyal kabul eder."
-      },
-      {
-        question: "GEO hazırlık ilerlememi nasıl ölçer ve takip ederim?",
-        answer: "GA4 üzerinden chatgpt.com ve perplexity.ai yönlendirme trafiği takip edilerek, hedefli 20+ sorguluk test prompt kütüphanesiyle AI modellerinde marka ses payı (Share of Voice) ölçülerek ve AI ziyaretçilerinin form/iletişim dönüşümleri analiz edilerek takip edilir."
+        question: "GEO ilerlemesi hangi araçlarla ölçülür?",
+        answer: "Google Analytics 4 (chatgpt.com ve perplexity.ai yönlendirme segmenti), Google Search Console, Semrush AI Visibility / Position Tracking (AI Overview takibi) ve düzenli 15–20 soruluk marka/niş prompt testleriyle ölçülür."
       }
     ]
   },
@@ -3800,7 +3839,7 @@ $$;`
     modifiedAt: "2026-08-17",
     category: "Full-Stack Web",
     readingTime: "3 dk",
-    serviceHref: "/hizmetler/modern-web-gelistirme",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
     serviceAnchor: "Next.js 15 ve modern frontend geliştirme hizmetlerimiz",
     sections: [
       {
@@ -3844,7 +3883,7 @@ export default async function ProjectDetailPage({ params }: Props) {
     modifiedAt: "2026-08-17",
     category: "Full-Stack Web",
     readingTime: "3 dk",
-    serviceHref: "/hizmetler/modern-web-gelistirme",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
     serviceAnchor: "AI arayüzleri ve streaming web uygulamaları çözümlerimiz",
     sections: [
       {
@@ -3880,7 +3919,7 @@ export async function POST(req: Request) {
     modifiedAt: "2026-08-17",
     category: "Full-Stack Web",
     readingTime: "4 dk",
-    serviceHref: "/hizmetler/modern-web-gelistirme",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
     serviceAnchor: "İnteraktif Generative UI ve React bileşen geliştirme",
     sections: [
       {
@@ -3899,7 +3938,7 @@ export async function POST(req: Request) {
     modifiedAt: "2026-08-17",
     category: "Full-Stack Web",
     readingTime: "3 dk",
-    serviceHref: "/hizmetler/modern-web-gelistirme",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
     serviceAnchor: "Full-Stack Next.js ve Server Actions mimari danışmanlığı",
     sections: [
       {
@@ -3937,7 +3976,7 @@ export async function POST(req: Request) {
     modifiedAt: "2026-08-17",
     category: "Full-Stack Web",
     readingTime: "3 dk",
-    serviceHref: "/hizmetler/modern-web-gelistirme",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
     serviceAnchor: "Multi-tenant SaaS mimarisi ve altyapı geliştirme",
     sections: [
       {
@@ -3956,7 +3995,7 @@ export async function POST(req: Request) {
     modifiedAt: "2026-08-17",
     category: "Karşılaştırma",
     readingTime: "3 dk",
-    serviceHref: "/hizmetler/modern-web-gelistirme",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
     serviceAnchor: "Frontend durum yönetimi ve performans analizi",
     sections: [
       {
@@ -3975,7 +4014,7 @@ export async function POST(req: Request) {
     modifiedAt: "2026-08-17",
     category: "Full-Stack Web",
     readingTime: "3 dk",
-    serviceHref: "/hizmetler/modern-web-gelistirme",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
     serviceAnchor: "Core Web Vitals ve web hız optimizasyonu çözümlerimiz",
     sections: [
       {
@@ -3994,7 +4033,7 @@ export async function POST(req: Request) {
     modifiedAt: "2026-08-17",
     category: "Full-Stack Web",
     readingTime: "3 dk",
-    serviceHref: "/hizmetler/modern-web-gelistirme",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
     serviceAnchor: "Tasarım sistemleri ve modern UI/UX geliştirme",
     sections: [
       {
@@ -4013,7 +4052,7 @@ export async function POST(req: Request) {
     modifiedAt: "2026-08-17",
     category: "DevOps & Altyapı",
     readingTime: "3 dk",
-    serviceHref: "/hizmetler/modern-web-gelistirme",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
     serviceAnchor: "Edge computing ve küresel düşük gecikmeli mimariler",
     sections: [
       {
@@ -4204,7 +4243,7 @@ export async function POST(req: Request) {
     modifiedAt: "2026-08-17",
     category: "Karşılaştırma",
     readingTime: "3 dk",
-    serviceHref: "/hizmetler/modern-web-gelistirme",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
     serviceAnchor: "React ve frontend mimarisi teknoloji seçimi",
     sections: [
       {
@@ -4223,7 +4262,7 @@ export async function POST(req: Request) {
     modifiedAt: "2026-08-17",
     category: "Karşılaştırma",
     readingTime: "3 dk",
-    serviceHref: "/hizmetler/modern-web-gelistirme",
+    serviceHref: "/hizmetler/nextjs-gelistirme",
     serviceAnchor: "Tailwind CSS v4 migrasyonu ve tasarım sistemi kurulumu",
     sections: [
       {

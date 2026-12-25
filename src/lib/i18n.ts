@@ -19,11 +19,9 @@ const routePairs = [
   ["/projeler/free-api", "/en/projects/free-api"],
   ["/projeler/haber-portali", "/en/projects/haber-portali"],
   ["/projeler/bist-ai", "/en/projects/bist-ai"],
+  ["/projeler/fiyat-takip-motoru", "/en/projects/fiyat-takip-motoru"],
+  ["/projeler/b2b-istihbarat-motoru", "/en/projects/b2b-istihbarat-motoru"],
   ["/blog", "/en/blog"],
-  ["/blog/web-scraping-nedir", "/en/blog/what-is-web-scraping"],
-  ["/blog/ai-otomasyon-nedir", "/en/blog/what-is-ai-automation"],
-  ["/blog/rest-api-nedir", "/en/blog/what-is-rest-api"],
-  ["/blog/uretken-motor-optimizasyonu-geo-rehberi", "/en/blog/generative-engine-optimization-geo-guide"],
   ["/iletisim", "/en/contact"],
   ["/gizlilik", "/en/privacy"],
   ["/gizli-repo", "/en/private-repository"],
@@ -35,7 +33,7 @@ export const localizedRoutePairs = routePairs.map(([tr, en]) => ({ tr, en }));
 const trToEn = new Map<string, string>(routePairs);
 const enToTr = new Map<string, string>(routePairs.map(([tr, en]) => [en, tr]));
 
-// Bilateral mapping for all 104 blog post slugs
+// Bilateral mapping for all 120 blog post slugs
 for (const [trSlug, enSlug] of blogSlugPairs) {
   trToEn.set(`/blog/${trSlug}`, `/en/blog/${enSlug}`);
   enToTr.set(`/en/blog/${enSlug}`, `/blog/${trSlug}`);

@@ -40,6 +40,18 @@ const PROJECTS_METADATA: Record<string, { title: string; description: string; im
     image: "/images/bist-ai-cover.png",
     category: "FinanceApplication",
   },
+  "fiyat-takip-motoru": {
+    title: "Otonom Fiyat & HTML5 Canvas İstihbarat Motoru - Playwright Bot + Chrome MV3",
+    description: "4.395+ e-ticaret kategorisinde 365 günlük HTML5 Canvas fiyat grafiklerini Coarse-to-Fine piksel taramasıyla çözen Playwright botu ve Chrome Manifest V3 uzantısı.",
+    image: "/images/fiyat-takip-motoru-cover.png",
+    category: "BusinessApplication",
+  },
+  "b2b-istihbarat-motoru": {
+    title: "Çok Kanallı B2B Satıcı & Kurumsal Lead İstihbarat Paketi",
+    description: "9 deterministik AI Agent aracına sahip Pazaryeri Satıcı Keşif Motoru, 5-sinyalli varlık doğrulama (0-100), DNS/MX/SPF şelale denetimi ve Unicode NFKC TikTok niş keşif paneli.",
+    image: "/images/b2b-istihbarat-motoru-cover.png",
+    category: "BusinessApplication",
+  },
 };
 
 type Props = {
@@ -78,18 +90,13 @@ export default async function ProjectLayout({ children, params }: {
     <>
       <JsonLd data={{
         "@context": "https://schema.org",
-        "@type": ["SoftwareApplication", "WebApplication"],
+        "@type": "CreativeWork",
         name: project.title,
+        headline: project.title,
         description: project.description,
         url: `${SITE_URL}/projeler/${slug}`,
         image: `${SITE_URL}${project.image}`,
-        applicationCategory: project.category,
-        operatingSystem: "All / Web Browser",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
+        genre: project.category,
         author: {
           "@type": "Person",
           "@id": `${SITE_URL}/#person`,
@@ -100,6 +107,12 @@ export default async function ProjectLayout({ children, params }: {
           "@type": "Person",
           "@id": `${SITE_URL}/#person`,
           name: SITE_NAME,
+          url: SITE_URL,
+        },
+        publisher: {
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+          name: "Canpolat Kaya Tech & Automation",
           url: SITE_URL,
         },
         inLanguage: "tr-TR",

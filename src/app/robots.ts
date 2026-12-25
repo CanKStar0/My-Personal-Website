@@ -8,6 +8,11 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: [
           "/api/",
+          "/cdn-cgi/",
+          "/iletisim?*",
+          "/en/contact?*",
+          "/blog?*q=",
+          "/en/blog?*q=",
           "/gizli-repo",
           "/canli-yok",
           "/en/private-repository",
@@ -35,6 +40,11 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: [
           "/api/",
+          "/cdn-cgi/",
+          "/iletisim?*",
+          "/en/contact?*",
+          "/blog?*q=",
+          "/en/blog?*q=",
           "/gizli-repo",
           "/canli-yok",
           "/en/private-repository",

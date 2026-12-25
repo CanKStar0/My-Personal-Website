@@ -19,6 +19,8 @@ import {
   FREE_API_ENGINEERING_DATA,
   MY_BUSINESS_BOSS_ENGINEERING_DATA,
   FETHIYESPOR_ENGINEERING_DATA,
+  FIYAT_TAKIP_ENGINEERING_DATA,
+  B2B_ISTIHBARAT_ENGINEERING_DATA,
 } from "@/components/project-engineering-case-study";
 
 function GithubIcon({ className }: { className?: string }) {
@@ -235,7 +237,7 @@ const PROJECTS_DATA: ProjectData[] = [
     },
     relatedServices: [
       { label: { tr: "Özel Yazılım Geliştirme", en: "Custom Software Development" }, href: "/hizmetler/ozel-yazilim-gelistirme" },
-      { label: { tr: "Web Scraping ve Otomasyon", en: "Web Scraping & Automation" }, href: "/hizmetler/web-scraping-ve-otomasyon" },
+      { label: { tr: "Web Scraping ve Otomasyon", en: "Web Scraping & Automation" }, href: "/hizmetler/web-scraping" },
     ],
   },
   {
@@ -588,6 +590,208 @@ const PROJECTS_DATA: ProjectData[] = [
       { label: { tr: "Özel Yazılım Geliştirme", en: "Custom Software Development" }, href: "/hizmetler/ozel-yazilim-gelistirme" },
     ],
   },
+  {
+    slug: "fiyat-takip-motoru",
+    titleKey: translations.projects.fiyatTakipTitle,
+    summaryKey: translations.projects.fiyatTakipDesc,
+    techStack: [
+      "Node.js ESM",
+      "Playwright Chromium",
+      "HTML5 Canvas Pixel Sweep",
+      "Coarse-to-Fine Scanner",
+      "Chrome Manifest V3 Extension",
+      "4,395+ Category Pipelines",
+      "10-Step Stability Lock",
+      "Turkish Numeric Normalizer",
+      "Deduplicated UTF-8 CSV",
+      "Pagination Variant Engine",
+    ],
+    liveUrl: "/canli-yok",
+    githubUrl: "/gizli-repo",
+    features: [
+      {
+        titleKey: {
+          tr: "01 - HTML5 Canvas 365 Günlük Coarse-to-Fine Tarama Motoru",
+          en: "01 - HTML5 Canvas 365-Day Coarse-to-Fine Sweep Engine",
+        },
+        descKey: {
+          tr: "DOM’da yer almayan ve doğrudan HTML5 canvas#PG_C üzerine çizilen 1 yıllık fiyat grafiklerini sentetik mousemove taramasıyla okur. Önce kaba adımla veri sınırlarını (firstValidX → lastValidX) kilitler, ardından 1px hassasiyetle canlı tooltip verisini çıkarır.",
+          en: "Reads 365-day price history charts rendered exclusively inside HTML5 canvas#PG_C via synthetic mousemove sweeps. Locks onto active data boundaries coarsely (firstValidX → lastValidX) before sweeping 1px-by-1px to capture live tooltips.",
+        },
+        imagePath: {
+          tr: "/images/fiyat-takip-motoru-1.png",
+          en: "/images/fiyat-takip-motoru-1-en.png",
+        },
+      },
+      {
+        titleKey: {
+          tr: "02 - 4.395+ Kategori Keşif & Çoklu Sayfa Katalog Hattı",
+          en: "02 - 4,395+ Category Discovery & Multi-Page Crawl Pipeline",
+        },
+        descKey: {
+          tr: "Urlbot.mjs ile tüm kategori ağacını haritalayıp 3.978+ temiz kuyruk satırı üretir; akakce_bot.mjs sonsuz scroll, Türkçe karakter güvenli klasörleme ve ,N.html sayfalama varyantlarıyla kesintisiz toplu üretim yapar.",
+          en: "Maps the complete category taxonomy into 3,978+ clean queue entries via Urlbot.mjs, while akakce_bot.mjs runs infinite scroll, Turkish-safe folder normalization, and ,N.html pagination variants at scale.",
+        },
+        imagePath: {
+          tr: "/images/fiyat-takip-motoru-2.png",
+          en: "/images/fiyat-takip-motoru-2-en.png",
+        },
+      },
+      {
+        titleKey: {
+          tr: "03 - Chrome / Edge Manifest V3 Anlık Grafik Uzantısı",
+          en: "03 - Chrome / Edge Manifest V3 Live Chart Extension",
+        },
+        descKey: {
+          tr: "Toplu bot çalıştırmadan tek bir ürün sayfasında anında geçmiş fiyat serisi çıkarmak isteyen ekipler için sıfır sunucu bağımlı Manifest V3 eklentisi. 10 ardışık piksel kararlılık kuralıyla (uniqueStable) anlık Excel/CSV indirir.",
+          en: "Zero-server Manifest V3 browser extension for instant single-product price history extraction directly in Chrome or Edge. Applies a 10-pixel consecutive stability lock (uniqueStable) for one-click Excel/CSV export.",
+        },
+        imagePath: {
+          tr: "/images/fiyat-takip-motoru-3.png",
+          en: "/images/fiyat-takip-motoru-3-en.png",
+        },
+      },
+      {
+        titleKey: {
+          tr: "04 - Türkçe Fiyat Normalizasyonu & BI/ERP Zaman Serisi",
+          en: "04 - Turkish Price Normalization & BI/ERP Time-Series",
+        },
+        descKey: {
+          tr: "Binlerce piksellik ham tooltip okumalarını (9.199,00 TL) deterministik float sayısal değerlere (9199.00) ve yıl/ay/gün sütunlarına çevirir; date|priceNumber tekilleştirmesiyle yalnızca gerçek fiyat değişimlerini CSV’ye yazar.",
+          en: "Transforms raw tooltip reads (9.199,00 TL) into deterministic float values (9199.00) and year/month/day columns, deduplicating via date|priceNumber keys so only true price changes reach your CSV/BI stack.",
+        },
+        imagePath: {
+          tr: "/images/fiyat-takip-motoru-4.png",
+          en: "/images/fiyat-takip-motoru-4-en.png",
+        },
+      },
+    ],
+    caseStudy: {
+      problem: {
+        tr: "E-ticaret satıcıları ve fiyat analistleri, fiyat karşılaştırma platformlarının HTML5 Canvas içine gömdüğü 365 günlük geçmiş fiyat trendlerini klasik HTTP scraper’larla okuyamıyor; manuel takip ise binlerce kategoride imkânsız hale geliyordu.",
+        en: "E-commerce sellers and pricing analysts could not extract 365-day historical price series rendered inside HTML5 Canvas charts using conventional scrapers, while manual tracking across thousands of categories was impossible.",
+      },
+      solution: {
+        tr: "Hem 4.395+ kategoriyi otonom tarayan Node.js + Playwright Coarse-to-Fine Canvas botunu hem de tek tıkla anlık ürün grafiği indiren Chrome/Edge Manifest V3 uzantısını aynı deterministik normalizasyon çekirdeğiyle geliştirdim.",
+        en: "Engineered both a Node.js + Playwright Coarse-to-Fine Canvas batch bot covering 4,395+ categories and a one-click Chrome/Edge Manifest V3 extension sharing the same deterministic normalization core.",
+      },
+      architecture: {
+        tr: "Urlbot.mjs (Kategori Haritalama) → urls.txt Kuyruğu → akakce_bot.mjs (Playwright + AutoScroll + ,N.html) → Coarse-to-Fine Canvas Sweep + Chrome MV3 Uzantısı → Sayısal Normalizasyon & Mükerrersiz CSV.",
+        en: "Urlbot.mjs (Category Discovery) → urls.txt Queue → akakce_bot.mjs (Playwright + AutoScroll + ,N.html) → Coarse-to-Fine Canvas Sweep + Chrome MV3 Extension → Numeric Sanitization & Deduplicated CSV.",
+      },
+      dataFlow: {
+        tr: "Kategori URL’leri keşfedilir → ürün sayfalarında 365 günlük Canvas grafiği kaba+ince piksel taramasıyla okunur → Türkçe fiyatlar float’a çevrilip tekilleştirilir → kategori klasörlü UTF-8 CSV zaman serileri üretilir.",
+        en: "Category URLs are mapped → 365-day Canvas charts are swept via coarse-to-fine mousemove passes → Turkish prices normalize into floats and deduplicate → structured category-level UTF-8 CSV time-series are exported.",
+      },
+    },
+    relatedServices: [
+      { label: { tr: "Rakip Fiyat Takip Sistemi", en: "Competitor Price Tracking" }, href: "/hizmetler/rakip-fiyat-takip-sistemi" },
+      { label: { tr: "Web Scraping Hizmeti", en: "Web Scraping Service" }, href: "/hizmetler/web-scraping" },
+      { label: { tr: "E-Ticaret Ürün Veri Aktarımı", en: "E-Commerce Product Data Extraction" }, href: "/hizmetler/e-ticaret-urun-veri-aktarimi" },
+    ],
+  },
+  {
+    slug: "b2b-istihbarat-motoru",
+    titleKey: translations.projects.b2bIstihbaratTitle,
+    summaryKey: translations.projects.b2bIstihbaratDesc,
+    techStack: [
+      "Python 3.12+ & FastAPI",
+      "AI Agent Tools (9)",
+      "SQLAlchemy 2 & Alembic",
+      "PostgreSQL & SQLite",
+      "5-Signal Entity Scoring",
+      "E.164 Phone & WhatsApp Verify",
+      "DNS / MX / SPF / DMARC Audit",
+      "Waterfall Credit Enricher",
+      "Playwright + HTTP/SOCKS5 Proxy",
+      "Unicode NFKC Decoder",
+      "OpenPyXL Styled Excel",
+      "Docker & 9 Pytest Suites",
+    ],
+    liveUrl: "/canli-yok",
+    githubUrl: "/gizli-repo",
+    features: [
+      {
+        titleKey: {
+          tr: "01 - AI Agent Orkestratör & Pazaryeri Satıcı Keşif Hattı",
+          en: "01 - AI Agent Orchestrator & Marketplace Seller Discovery",
+        },
+        descKey: {
+          tr: "FastAPI, SQLAlchemy 2 ve Alembic üzerine kurulu durum makineli (PENDING → COMPLETED) keşif motoru. 9 deterministik AI Agent aracıyla iş başlatma, duraklatma, sürdürme ve SSRF-güvenli resmi kurumsal site zenginleştirmesi yürütür.",
+          en: "State-machine discovery platform (PENDING → COMPLETED) built on FastAPI, SQLAlchemy 2, and Alembic. Exposes 9 deterministic AI Agent tools for job lifecycle control and SSRF-safe public corporate website enrichment.",
+        },
+        imagePath: {
+          tr: "/images/b2b-istihbarat-motoru-1.png",
+          en: "/images/b2b-istihbarat-motoru-1-en.png",
+        },
+      },
+      {
+        titleKey: {
+          tr: "02 - 5-Sinyalli Varlık Doğrulama (0–100) & E.164 Telefon Motoru",
+          en: "02 - 5-Signal Entity Verification (0–100) & E.164 Phone Engine",
+        },
+        descKey: {
+          tr: "Marka (+35), mağaza geri linki (+30), kategori (+15), şehir (+10) ve A.Ş./Ltd. unvan (+10) sinyalleriyle satıcı-firma kimliğini matematiksel kanıtlar; Türk telefonlarını E.164 formatına çevirip hat tipini (GSM/Sabit/0850/444) ve WhatsApp varlığını doğrular.",
+          en: "Proves marketplace seller-to-company identity across 5 weighted signals (Brand +35, Backlink +30, Category +15, City +10, Legal Suffix +10), normalizes Turkish phones to E.164 with line-type classification, and runs WhatsApp checks.",
+        },
+        imagePath: {
+          tr: "/images/b2b-istihbarat-motoru-2.png",
+          en: "/images/b2b-istihbarat-motoru-2-en.png",
+        },
+      },
+      {
+        titleKey: {
+          tr: "03 - Kredi Koruyan Şelale Zenginleştirme, DNS/MX & KOBİ Radarı",
+          en: "03 - Credit-Saving Waterfall Enrichment, DNS/MX & SMB Radar",
+        },
+        descKey: {
+          tr: "Önce yerel SQLite önbelleği (intel.db), resmi site KVKK/KEP/MERSİS tarayıcısı ve canlı DNS/MX/SPF/DMARC denetimini (Microsoft 365, Google Workspace, Proofpoint) çalıştırır; KOBİ Teknoloji Radarı ile WooCommerce/Ticimax/ikas/PDF katalog açıklarını puanlar.",
+          en: "Executes local SQLite cache (intel.db), official KVKK/KEP/MERSIS crawling, and live DNS/MX/SPF/DMARC auditing (Microsoft 365, Google Workspace, Proofpoint) before paid APIs, while the SMB Radar fingerprints CMS and digital sales gaps.",
+        },
+        imagePath: {
+          tr: "/images/b2b-istihbarat-motoru-3.png",
+          en: "/images/b2b-istihbarat-motoru-3-en.png",
+        },
+      },
+      {
+        titleKey: {
+          tr: "04 - TikTok Niş Keşif Paneli, Unicode NFKC & Proxy Rotasyonu",
+          en: "04 - TikTok Niche Discovery Panel, Unicode NFKC & Proxy Rotation",
+        },
+        descKey: {
+          tr: "Paralel Playwright worker’ları, HTTP/SOCKS5 proxy rotasyonu, rate-limited Web Dashboard ve CLI arayüzüyle niş işbirliği profillerini tarar. Unicode NFKC çözücü ile süslü/gizlenmiş fontlu e-postaları ASCII’ye çevirip SQLite UNIQUE(email) üzerinde tekilleştirir.",
+          en: "Scans niche brand/creator business profiles via parallel Playwright workers, HTTP/SOCKS5 proxy rotation, a rate-limited Web Dashboard, and CLI. Decodes obfuscated Unicode bio fonts into ASCII via NFKC with global SQLite UNIQUE(email) deduplication.",
+        },
+        imagePath: {
+          tr: "/images/b2b-istihbarat-motoru-4.png",
+          en: "/images/b2b-istihbarat-motoru-4-en.png",
+        },
+      },
+    ],
+    caseStudy: {
+      problem: {
+        tr: "B2B satış ekipleri ve ajanslar; pazaryerlerindeki kurumsal satıcıların doğrulanmış iletişim bilgilerine ulaşamıyor, ücretli zenginleştirme API’lerinde yüksek kredi yakıyor ve sosyal medyadaki gizlenmiş Unicode biyografiler yüzünden nitelikli niş markaları kaçırıyordu.",
+        en: "B2B sales teams and agencies struggled to verify corporate contacts for marketplace sellers, burned excessive credits on paid enrichment APIs, and missed niche brands using obfuscated Unicode characters in social bios.",
+      },
+      solution: {
+        tr: "Üç uzman motoru tek kurumsal B2B veri mimarisinde birleştirdim: 9 araçlı Seller Intelligence Agent (FastAPI + 5-sinyalli doğrulama), kredi koruyan DNS/MX Şelale İstihbarat Motoru ve Unicode NFKC + SOCKS5 proxy destekli TikTok Niş Keşif Paneli.",
+        en: "Unified three specialized engines into one corporate B2B intelligence architecture: a 9-tool Seller Intelligence Agent (FastAPI + 5-signal verification), a credit-saving DNS/MX Waterfall Enricher, and a Unicode NFKC + SOCKS5 TikTok Niche Discovery Suite.",
+      },
+      architecture: {
+        tr: "AI Agent Orchestrator (9 Typed Tools) → FastAPI + Job State Machine (PostgreSQL/SQLite) → Source Adapters & Parallel Playwright + Proxy Pool → Waterfall Enricher (KVKK/KEP + DNS/MX/SPF + NFKC) → 0–100 Entity Scorer → OpenPyXL & CSV Export.",
+        en: "AI Agent Orchestrator (9 Typed Tools) → FastAPI + Job State Machine (PostgreSQL/SQLite) → Source Adapters & Parallel Playwright + Proxy Pool → Waterfall Enricher (KVKK/KEP + DNS/MX/SPF + NFKC) → 0–100 Entity Scorer → OpenPyXL & CSV Export.",
+      },
+      dataFlow: {
+        tr: "Pazaryeri veya niş kanallardan kamuya açık kurumsal varlıklar keşfedilir → şelale önbellek, resmi site ve DNS/MX taramasından geçer → 5-sinyalli doğrulama, E.164 ve NFKC ile temizlenir → sıfır mükerrer, kanıt URL’li Excel/CSV olarak teslim edilir.",
+        en: "Public corporate entities are discovered across marketplaces and niche channels → enriched via cache, official sites, and live DNS/MX audits → verified via 5-signal scoring, E.164, and NFKC → exported as zero-duplicate, provenance-backed Excel/CSV.",
+      },
+    },
+    relatedServices: [
+      { label: { tr: "Web Scraping Hizmeti", en: "Web Scraping Service" }, href: "/hizmetler/web-scraping" },
+      { label: { tr: "Yapay Zekâ Otomasyon", en: "AI Automation" }, href: "/hizmetler/yapay-zeka-otomasyon" },
+      { label: { tr: "API Geliştirme", en: "API Development" }, href: "/hizmetler/api-gelistirme" },
+    ],
+  },
 ];
 
 export default function ProjeDetayPage() {
@@ -704,6 +908,16 @@ export default function ProjeDetayPage() {
           ) : project.slug === "free-api" ? (
             <ProjectEngineeringCaseStudy
               data={FREE_API_ENGINEERING_DATA}
+              locale={locale}
+            />
+          ) : project.slug === "fiyat-takip-motoru" ? (
+            <ProjectEngineeringCaseStudy
+              data={FIYAT_TAKIP_ENGINEERING_DATA}
+              locale={locale}
+            />
+          ) : project.slug === "b2b-istihbarat-motoru" ? (
+            <ProjectEngineeringCaseStudy
+              data={B2B_ISTIHBARAT_ENGINEERING_DATA}
               locale={locale}
             />
           ) : (

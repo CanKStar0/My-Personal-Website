@@ -354,6 +354,58 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     },
+    {
+      url: absoluteUrl("/projeler/fiyat-takip-motoru"),
+      lastModified: SITE_CONTENT_UPDATED_AT,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          tr: absoluteUrl("/projeler/fiyat-takip-motoru"),
+          en: absoluteUrl("/en/projects/fiyat-takip-motoru"),
+          "x-default": absoluteUrl("/projeler/fiyat-takip-motoru"),
+        },
+      },
+    },
+    {
+      url: absoluteUrl("/en/projects/fiyat-takip-motoru"),
+      lastModified: SITE_CONTENT_UPDATED_AT,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          tr: absoluteUrl("/projeler/fiyat-takip-motoru"),
+          en: absoluteUrl("/en/projects/fiyat-takip-motoru"),
+          "x-default": absoluteUrl("/projeler/fiyat-takip-motoru"),
+        },
+      },
+    },
+    {
+      url: absoluteUrl("/projeler/b2b-istihbarat-motoru"),
+      lastModified: SITE_CONTENT_UPDATED_AT,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          tr: absoluteUrl("/projeler/b2b-istihbarat-motoru"),
+          en: absoluteUrl("/en/projects/b2b-istihbarat-motoru"),
+          "x-default": absoluteUrl("/projeler/b2b-istihbarat-motoru"),
+        },
+      },
+    },
+    {
+      url: absoluteUrl("/en/projects/b2b-istihbarat-motoru"),
+      lastModified: SITE_CONTENT_UPDATED_AT,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          tr: absoluteUrl("/projeler/b2b-istihbarat-motoru"),
+          en: absoluteUrl("/en/projects/b2b-istihbarat-motoru"),
+          "x-default": absoluteUrl("/projeler/b2b-istihbarat-motoru"),
+        },
+      },
+    },
   ];
 
   // Service items (TR & EN with reciprocal alternates)

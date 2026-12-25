@@ -40,6 +40,18 @@ const projects: Record<string, { title: string; description: string; image: stri
     image: "/images/bist-ai-cover-en.png",
     category: "FinanceApplication",
   },
+  "fiyat-takip-motoru": {
+    title: "Autonomous Price & HTML5 Canvas Intelligence Engine - Playwright Bot + Chrome MV3",
+    description: "Playwright batch bot and Chrome Manifest V3 extension decoding 365-day HTML5 Canvas price charts across 4,395+ e-commerce categories via Coarse-to-Fine pixel sweeping.",
+    image: "/images/fiyat-takip-motoru-cover-en.png",
+    category: "BusinessApplication",
+  },
+  "b2b-istihbarat-motoru": {
+    title: "Multi-Channel B2B Seller & Corporate Lead Intelligence Suite",
+    description: "Marketplace Seller Intelligence Agent with 9 deterministic AI tools, 5-signal entity verification (0-100), credit-saving DNS/MX waterfall enrichment, and a Unicode NFKC TikTok niche discovery panel.",
+    image: "/images/b2b-istihbarat-motoru-cover-en.png",
+    category: "BusinessApplication",
+  },
 };
 
 type Props = { params: Promise<{ slug: string }> };
@@ -55,18 +67,13 @@ export default async function EnglishProjectLayout({ children, params }: { child
     <>
       <JsonLd data={{
         "@context": "https://schema.org",
-        "@type": ["SoftwareApplication", "WebApplication"],
+        "@type": "CreativeWork",
         name: project.title,
+        headline: project.title,
         description: project.description,
         url: `${SITE_URL}/en/projects/${slug}`,
         image: `${SITE_URL}${project.image}`,
-        applicationCategory: project.category,
-        operatingSystem: "All / Web Browser",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
+        genre: project.category,
         author: {
           "@type": "Person",
           "@id": `${SITE_URL}/#person`,
@@ -77,6 +84,12 @@ export default async function EnglishProjectLayout({ children, params }: { child
           "@type": "Person",
           "@id": `${SITE_URL}/#person`,
           name: SITE_NAME,
+          url: SITE_URL,
+        },
+        publisher: {
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+          name: "Canpolat Kaya Tech & Automation",
           url: SITE_URL,
         },
         inLanguage: "en",

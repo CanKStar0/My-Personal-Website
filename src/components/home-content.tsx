@@ -95,14 +95,17 @@ export function HomeContent({ locale: propLocale }: { locale?: Locale } = {}) {
         },
         {
           "@context": "https://schema.org",
-          "@type": ["Organization", "ProfessionalService"],
+          "@type": "Organization",
           "@id": `${SITE_URL}/#organization`,
           name: "Canpolat Kaya Tech & Automation",
           legalName: "Canpolat Kaya",
           url: SITE_URL,
-          logo: `${SITE_URL}/images/canpolat-kaya.jpg`,
+          image: `${SITE_URL}/images/canpolat-kaya.jpg`,
+          logo: {
+            "@type": "ImageObject",
+            url: `${SITE_URL}/images/canpolat-kaya.jpg`,
+          },
           founder: { "@id": `${SITE_URL}/#person` },
-          provider: { "@id": `${SITE_URL}/#person` },
           areaServed: [
             { "@type": "Place", name: "Global / Remote Worldwide" },
             { "@type": "Country", name: "Turkey" },
@@ -116,7 +119,6 @@ export function HomeContent({ locale: propLocale }: { locale?: Locale } = {}) {
             addressRegion: "Muğla",
             addressCountry: "TR",
           },
-          inLanguage: ["tr", "en"],
           sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
           contactPoint: {
             "@type": "ContactPoint",
@@ -133,7 +135,7 @@ export function HomeContent({ locale: propLocale }: { locale?: Locale } = {}) {
                 itemOffered: {
                   "@type": "Service",
                   name: isEnglish ? "Web Scraping Systems" : "Web Scraping Sistemleri",
-                  url: `${SITE_URL}/hizmetler/web-scraping`,
+                  url: `${SITE_URL}${isEnglish ? "/en/services/web-scraping" : "/hizmetler/web-scraping"}`,
                 },
               },
               {
@@ -141,7 +143,7 @@ export function HomeContent({ locale: propLocale }: { locale?: Locale } = {}) {
                 itemOffered: {
                   "@type": "Service",
                   name: isEnglish ? "AI Automation & Workflows" : "Yapay Zekâ Otomasyon Çözümleri",
-                  url: `${SITE_URL}/hizmetler/yapay-zeka-otomasyon`,
+                  url: `${SITE_URL}${isEnglish ? "/en/services/ai-automation" : "/hizmetler/yapay-zeka-otomasyon"}`,
                 },
               },
               {
@@ -149,7 +151,7 @@ export function HomeContent({ locale: propLocale }: { locale?: Locale } = {}) {
                 itemOffered: {
                   "@type": "Service",
                   name: isEnglish ? "Custom Software Development" : "Özel Yazılım Geliştirme",
-                  url: `${SITE_URL}/hizmetler/ozel-yazilim-gelistirme`,
+                  url: `${SITE_URL}${isEnglish ? "/en/services/custom-software-development" : "/hizmetler/ozel-yazilim-gelistirme"}`,
                 },
               },
               {
@@ -157,7 +159,7 @@ export function HomeContent({ locale: propLocale }: { locale?: Locale } = {}) {
                 itemOffered: {
                   "@type": "Service",
                   name: isEnglish ? "High-Performance API Development" : "API Geliştirme ve Entegrasyon",
-                  url: `${SITE_URL}/hizmetler/api-gelistirme`,
+                  url: `${SITE_URL}${isEnglish ? "/en/services/api-development" : "/hizmetler/api-gelistirme"}`,
                 },
               },
               {
@@ -165,7 +167,7 @@ export function HomeContent({ locale: propLocale }: { locale?: Locale } = {}) {
                 itemOffered: {
                   "@type": "Service",
                   name: isEnglish ? "Next.js Web Application Development" : "Next.js Web Geliştirme",
-                  url: `${SITE_URL}/hizmetler/nextjs-gelistirme`,
+                  url: `${SITE_URL}${isEnglish ? "/en/services/nextjs-development" : "/hizmetler/nextjs-gelistirme"}`,
                 },
               },
             ],

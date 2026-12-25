@@ -9,6 +9,13 @@ export type ServiceFaq = {
   answer: string;
 };
 
+export type ServiceComparisonTable = {
+  title: string;
+  subtitle?: string;
+  headers: string[];
+  rows: string[][];
+};
+
 export type Service = {
   slug: string;
   shortTitle: string;
@@ -17,6 +24,8 @@ export type Service = {
   description: string;
   eyebrow: string;
   intro: string;
+  directAnswer?: string;
+  comparisonTable?: ServiceComparisonTable;
   sections: ServiceSection[];
   technologies: string[];
   relatedServices: string[];
@@ -34,10 +43,21 @@ export const services: Service[] = [
     slug: "web-scraping",
     shortTitle: "Web Scraping",
     title: "Web Scraping ve Otomatik Veri Toplama Hizmeti",
-    metadataTitle: "Web Scraping Hizmeti ve Veri Toplama",
+    metadataTitle: "Web Scraping Hizmeti ve Otomatik Veri Toplama",
     description: "Dinamik web sitelerinden güvenilir veri toplama, temizleme, zamanlama ve API ya da veritabanına aktarım için özel web scraping sistemleri.",
     eyebrow: "Veri toplama sistemleri",
     intro: "Kamuya açık web verilerini düzenli, kullanılabilir ve sürdürülebilir bir akışa dönüştüren özel sistemler geliştiriyorum. Çözüm; hedef sitenin yapısına, veri hacmine ve teslim biçimine göre tasarlanır.",
+    directAnswer: "Web scraping hizmeti; e-ticaret, pazar yeri, haber ve dizin sitelerindeki kamuya açık verileri Playwright, Python veya Node.js tabanlı otomatik veri hatlarıyla toplayıp temizleyerek doğrudan API, PostgreSQL, MongoDB veya Excel/JSON formatında sunan özel veri mühendisliği çözümüdür.",
+    comparisonTable: {
+      title: "Web Scraping Mimarisi Karşılaştırması: Hangi Senaryoda Hangisi?",
+      subtitle: "Hedef sitenin koruma seviyesi ve veri hacmine göre en düşük maliyetli, en kararlı mimari seçilir.",
+      headers: ["Yaklaşım", "Uygun Hedef Siteler", "Hız & Kaynak Maliyeti", "Dinamik JS / WAF Dayanımı"],
+      rows: [
+        ["Hafif HTTP / Protocol Intercept", "SSR sayfalar, JSON endpoint'ler, büyük kataloglar", "Çok yüksek (saniyede 50+ istek, düşük RAM)", "Düşük–Orta (TLS & header ayarı gerekir)"],
+        ["Playwright Async Pool + Stealth", "SPA, sonsuz kaydırma, oturum ve filtreli siteler", "Yüksek (eşzamanlı tarayıcı havuzu)", "Yüksek (gerçek tarayıcı motoru + proxy rotasyonu)"],
+        ["Hibrit Veri Hattı + Redis Kuyruk", "150+ kaynaklı kesintisiz 7/24 DaaS sistemleri", "Optimize (yalnızca değişen sayfalar taranır)", "Çok Yüksek (otomatik yeniden deneme & alarm)"],
+      ],
+    },
     sections: [
       {
         title: "Web scraping hangi problemi çözer?",
@@ -130,10 +150,23 @@ export const services: Service[] = [
     slug: "ozel-yazilim-gelistirme",
     shortTitle: "Özel Yazılım",
     title: "İşletmelere Özel Yazılım Geliştirme",
-    metadataTitle: "Özel Yazılım Geliştirme",
-    description: "Hazır araçların karşılamadığı iş ihtiyaçları için sürdürülebilir web uygulamaları, otomasyonlar, API sistemleri ve özel backend çözümleri.",
+    metadataTitle: "Özel Yazılım Geliştirme Hizmeti & Fiyatları",
+    description: "İşletmelere özel web uygulamaları, SaaS, ERP/CRM panelleri, otomasyon ve API sistemleri. Şeffaf kapsam, %100 kaynak kod sahipliği ve 2-4 haftada MVP teslimatı.",
     eyebrow: "Ana hizmet",
     intro: "Hazır yazılımların iş akışınıza uymadığı noktada, problemi ve mevcut sistemleri analiz ederek size özel bir çözüm geliştiriyorum. Hedef; yalnızca çalışan kod değil, işletmenin gerçek sürecine oturan sürdürülebilir bir ürün ortaya çıkarmaktır.",
+    directAnswer: "Özel yazılım geliştirme; hazır SaaS veya paket programların karşılayamadığı işletme süreçleri için sıfırdan tasarlanan, kaynak kodları tamamen şirkete ait web uygulamaları, yönetim panelleri, otomasyonlar ve API entegrasyonlarıdır. Odaklanmış MVP projeleri 2–4 hafta içinde canlıya alınır.",
+    comparisonTable: {
+      title: "Özel Yazılım Geliştirme vs Hazır Paket Yazılım (SaaS)",
+      subtitle: "İşletmeniz için hangi modelin uzun vadede daha kârlı olduğunu temel kriterlerle karşılaştırın.",
+      headers: ["Kriter", "Özel Yazılım Geliştirme", "Hazır Paket / SaaS"],
+      rows: [
+        ["İş Sürecine Uyum", "%100 şirket kurallarına ve mevcut ERP/API yapısına özel", "Sabit şablonlar; ekip yazılıma uymak zorunda kalır"],
+        ["Kaynak Kod & Veri Sahipliği", "%100 müşteriye ait, vendor lock-in yok", "Platforma bağımlı, abonelik bitince erişim kısıtlanır"],
+        ["Ölçekleme & Lisans Maliyeti", "Tek seferlik geliştirme + düşük sunucu gideri (kullanıcı başı lisans yok)", "Kullanıcı ve şube arttıkça katlanan aylık/yıllık abonelik"],
+        ["Teslim Süresi (MVP)", "2 – 4 hafta (aşamalı canlıya alma)", "Hızlı kurulum, ancak özel modül ekleme sınırlı veya imkânsız"],
+        ["Canlı Referans Örneği", "MyRestaurantBoss (SaaS + POS), MyBusinessBoss (ERP/CRM), BIST AI", "Genel amaçlı araçlar"],
+      ],
+    },
     sections: [
       { title: "Hangi yazılımları geliştiriyorum?", body: "İhtiyaca göre uçtan uca ürün veya mevcut sisteme bağlanan belirli bir katman geliştirilebilir.", items: ["Web uygulamaları ve SaaS ürünleri", "Yönetim panelleri ve özel backend sistemleri", "API ve sistem entegrasyonları", "Veri toplama ve otomasyon sistemleri", "AI destekli uygulamalar"] },
       { title: "Hangi problemleri çözüyorum?", body: "Manuel iş yükü, birbirinden kopuk araçlar, tekrar eden veri girişi, ölçeklenmeyen süreçler ve hazır ürünlerin karşılamadığı özel kurallar teknik çözüme dönüştürülür." },
@@ -279,10 +312,10 @@ export const services: Service[] = [
     technologies: ["Node.js", "Playwright", "PostgreSQL", "Redis", "Telegram/WhatsApp API", "REST API", "Google Sheets API"],
     relatedServices: ["web-scraping", "e-ticaret-urun-veri-aktarimi", "api-gelistirme"],
     project: {
-      title: "Akakçe Fiyat Takip & Scraper Motoru",
-      description: "E-ticaret fiyat geçmişi ve ürün verilerini yüksek frekansla toplayan açık kaynaklı fiyat takip mimarisini inceleyin.",
-      href: "/projeler/haber-portali",
-      anchor: "Fiyat takip ve scraping mimarisi detaylarını inceleyin",
+      title: "Otonom Fiyat & HTML5 Canvas İstihbarat Motoru",
+      description: "4.395+ e-ticaret kategorisinde 365 günlük HTML5 Canvas fiyat grafiklerini Coarse-to-Fine piksel taramasıyla çözen Playwright botu ve Chrome Manifest V3 uzantısını inceleyin.",
+      href: "/projeler/fiyat-takip-motoru",
+      anchor: "Fiyat takip ve HTML5 Canvas scraping mimarisini inceleyin",
     },
     faqs: [
       {
@@ -342,10 +375,10 @@ export const services: Service[] = [
     technologies: ["Node.js", "Python", "WooCommerce REST API", "Shopify API", "PostgreSQL", "Playwright", "Sharp (Image Processing)"],
     relatedServices: ["rakip-fiyat-takip-sistemi", "web-scraping", "api-gelistirme"],
     project: {
-      title: "Otomatik Haber & İçerik Portalı",
-      description: "Çoklu kaynaktan yüksek hacimli veriyi ayrıştırıp yapılandırılmış olarak sunan içerik ve veri hattı mimarisi.",
-      href: "/projeler/haber-portali",
-      anchor: "Büyük ölçekli veri toplama ve aktarma mimarisini inceleyin",
+      title: "Çok Kanallı B2B Satıcı & Kurumsal Lead İstihbarat Paketi",
+      description: "Pazaryeri satıcı keşfi, 5-sinyalli varlık doğrulama (0-100), şelale DNS/MX denetimi ve KOBİ teknoloji radarı mimarisini inceleyin.",
+      href: "/projeler/b2b-istihbarat-motoru",
+      anchor: "B2B pazaryeri ve veri zenginleştirme mimarisini inceleyin",
     },
     faqs: [
       {

@@ -9,7 +9,7 @@ import { ServiceCalculator } from "@/components/service-calculator";
 import type { Service } from "@/lib/services";
 import { serviceBySlug } from "@/lib/services";
 import { englishServiceBySlug } from "@/lib/services-en";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 import type { Locale } from "@/lib/translations";
 import { localizedServicePath } from "@/lib/i18n";
 import { TrackedLink } from "@/components/tracked-link";
@@ -60,15 +60,19 @@ export function ServicePage({
       "@context": "https://schema.org",
       "@type": "Service",
       name: service.title,
-      description: service.description,
+      serviceType: service.shortTitle,
+      description: service.directAnswer || service.description,
       url: `${SITE_URL}${path}`,
       provider: {
-        "@type": "Person",
-        "@id": `${SITE_URL}/#person`,
-        name: SITE_NAME,
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Canpolat Kaya Tech & Automation",
         url: SITE_URL,
       },
-      areaServed: "Global",
+      areaServed: [
+        { "@type": "Country", name: "Turkey" },
+        { "@type": "Place", name: "Global / Remote Worldwide" },
+      ],
       inLanguage: isEnglish ? "en" : "tr",
     },
   ];
@@ -143,6 +147,60 @@ export function ServicePage({
 
         <div className="mx-auto grid max-w-5xl gap-12 sm:gap-16 px-4 sm:px-6 py-14 sm:py-20 md:px-12 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-20 lg:py-28">
           <article className="space-y-16">
+            {service.directAnswer && (
+              <section
+                aria-label={isEnglish ? "Quick Summary" : "Kısa Özet"}
+                className="rounded-3xl border border-brand-red/30 bg-brand-red/[0.03] p-6 md:p-8 dark:border-red-900/40 dark:bg-red-950/20"
+              >
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-red dark:text-rose-400">
+                  {isEnglish ? "Direct Answer & Scope Overview" : "Kısa Özet & Kapsam"}
+                </p>
+                <p className="mt-3 text-base font-medium leading-7 text-foreground md:text-lg">
+                  {service.directAnswer}
+                </p>
+              </section>
+            )}
+
+            {service.comparisonTable && (
+              <section>
+                <h2 className="font-jakarta text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+                  {service.comparisonTable.title}
+                </h2>
+                {service.comparisonTable.subtitle && (
+                  <p className="mt-3 text-base font-light leading-7 text-muted-foreground">
+                    {service.comparisonTable.subtitle}
+                  </p>
+                )}
+                <div className="mt-6 overflow-x-auto rounded-2xl border border-border/70 bg-card/40">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-border/60 bg-muted/40 text-foreground">
+                        {service.comparisonTable.headers.map((header) => (
+                          <th key={header} scope="col" className="px-4 py-3 font-semibold">
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border/50 text-muted-foreground">
+                      {service.comparisonTable.rows.map((row, rowIdx) => (
+                        <tr key={rowIdx} className="hover:bg-muted/20">
+                          {row.map((cell, cellIdx) => (
+                            <td
+                              key={cellIdx}
+                              className={`px-4 py-3 align-top ${cellIdx === 0 ? "font-medium text-foreground" : ""}`}
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
             {service.sections.map((section) => (
               <section key={section.title}>
                 <h2 className="font-jakarta text-2xl font-bold tracking-tight text-foreground md:text-3xl">

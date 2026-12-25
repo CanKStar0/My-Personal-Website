@@ -117,6 +117,21 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/hizmetler/modern-web-gelistirme",
+        destination: "/hizmetler/nextjs-gelistirme",
+        permanent: true,
+      },
+      {
+        source: "/hizmetler/web-scraping-ve-otomasyon",
+        destination: "/hizmetler/web-scraping",
+        permanent: true,
+      },
+      {
+        source: "/en/services/seo-performance",
+        destination: "/en/services/nextjs-development",
+        permanent: true,
+      },
+      {
         source: "/en/web-scraping-service",
         destination: "/en/services/web-scraping",
         permanent: true,
