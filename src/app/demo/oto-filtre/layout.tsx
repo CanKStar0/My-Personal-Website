@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Oto Filtre & Yedek Parça | Canlı B2B Katalog & Araç Seçici Demo",
+    absolute:
+      "Oto Filtre OEM, Çapraz Kod & Araç Uyumluluk Veritabanı | Canlı Veri Vitrini",
   },
   description:
-    "172+ araç markası, 21.517 araç, 108.140 MANN eşleşmesi ve 222.000+ OEM/çapraz kod içeren canlı B2B oto filtre katalog ve araç seçici demosu.",
+    "Oto filtre toptancıları ve e-ticaret satıcıları için 3.124 filtre ürünü, 114.117 OEM & rakip çapraz kod (491 marka) ve 21.517 araç eşleştirmesi içeren hazır veri seti.",
   robots: { index: false, follow: false },
 };
 

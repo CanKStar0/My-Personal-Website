@@ -13,6 +13,10 @@ export interface B2BWunderProduct {
   list_price: number;
   discount_percent: number;
   net_price: number;
+  oem_count: number;
+  rival_count: number;
+  sample_oems: { brand: string; code: string }[];
+  sample_rivals: { brand: string; code: string }[];
 }
 
 export interface B2BProductVehicle {
@@ -82,6 +86,10 @@ function toB2B(p: CompactProduct): B2BWunderProduct {
     list_price: p.lp,
     discount_percent: p.d,
     net_price: p.np,
+    oem_count: p.o.length,
+    rival_count: p.r.length,
+    sample_oems: p.o.slice(0, 3).map(([brand, code]) => ({ brand, code })),
+    sample_rivals: p.r.slice(0, 3).map(([brand, code]) => ({ brand, code })),
   };
 }
 
@@ -114,8 +122,12 @@ function loadVehicleTree(): CompactVehicleTree {
 export interface B2BCatalogStats {
   totalProducts: number;
   totalSearchCodes: number;
+  totalOemCodes: number;
+  totalRivalCodes: number;
+  totalRivalBrands: number;
   totalVehicleBrands: number;
   totalVehicles: number;
+  topRivalBrands: { brand: string; count: number }[];
   categoryCounts: {
     all: number;
     yag: number;
@@ -135,16 +147,36 @@ export function getB2BCatalogStats(): B2BCatalogStats {
     }
   }
   const uniqueTokens = new Set<string>();
+  const rivalBrandCounts = new Map<string, number>();
+  let totalOemCodes = 0;
+  let totalRivalCodes = 0;
   const counts = { all: all.length, yag: 0, hava: 0, kabin: 0, yakit: 0 };
+
   for (const p of all) {
     counts[p.c] += 1;
+    totalOemCodes += p.o.length;
+    totalRivalCodes += p.r.length;
+    for (const [brand] of p.r) {
+      if (!brand) continue;
+      rivalBrandCounts.set(brand, (rivalBrandCounts.get(brand) ?? 0) + 1);
+    }
     for (const t of p.t) uniqueTokens.add(t);
   }
+
+  const topRivalBrands = [...rivalBrandCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 14)
+    .map(([brand, count]) => ({ brand, count }));
+
   return {
     totalProducts: all.length,
     totalSearchCodes: uniqueTokens.size,
+    totalOemCodes,
+    totalRivalCodes,
+    totalRivalBrands: rivalBrandCounts.size,
     totalVehicleBrands: Object.keys(tree).length,
     totalVehicles,
+    topRivalBrands,
     categoryCounts: counts,
   };
 }
@@ -152,7 +184,6 @@ export function getB2BCatalogStats(): B2BCatalogStats {
 function isUniquePhoto(p: CompactProduct): boolean {
   if (!p.img) return false;
   if (p.img.includes("supabase.co") || p.img.includes("motoec.com")) return true;
-  // Local studio photo specific to this product (not one of the 4 category fallbacks unless it's that product itself)
   const fallbackMap: Record<string, string> = {
     "wy-800": "/images/demo/wunder/wy-800.png",
     "wh-303": "/images/demo/wunder/wh-303.jpg",
@@ -166,17 +197,23 @@ function isUniquePhoto(p: CompactProduct): boolean {
   return false;
 }
 
-function sortByPhotoAndStock(list: CompactProduct[]): CompactProduct[] {
+function sortByDataRichness(list: CompactProduct[]): CompactProduct[] {
   return [...list].sort((a, b) => {
-    const aScore = (isUniquePhoto(a) ? 2 : 0) + (a.stk > 0 ? 1 : 0);
-    const bScore = (isUniquePhoto(b) ? 2 : 0) + (b.stk > 0 ? 1 : 0);
+    const aScore =
+      (isUniquePhoto(a) ? 200 : 0) +
+      Math.min(a.r.length, 60) +
+      Math.min(a.o.length, 40);
+    const bScore =
+      (isUniquePhoto(b) ? 200 : 0) +
+      Math.min(b.r.length, 60) +
+      Math.min(b.o.length, 40);
     return bScore - aScore;
   });
 }
 
 export function getB2BProducts(limit = 48): B2BWunderProduct[] {
   const all = loadCompactProducts();
-  return sortByPhotoAndStock(all).slice(0, limit).map(toB2B);
+  return sortByDataRichness(all).slice(0, limit).map(toB2B);
 }
 
 export function getB2BCategoryProducts(
@@ -189,7 +226,7 @@ export function getB2BCategoryProducts(
     category && category !== "all"
       ? all.filter((p) => p.c === category)
       : all;
-  const prioritized = sortByPhotoAndStock(filtered);
+  const prioritized = sortByDataRichness(filtered);
   const safePage = Math.max(1, page);
   const start = (safePage - 1) * limit;
   const end = start + limit;
@@ -287,7 +324,8 @@ const MAKE_DISPLAY_OVERRIDES: Record<string, string> = {
   "MERCEDES-BENZ": "Mercedes-Benz",
   "DACIA (RENAULT GROUP)": "Dacia",
   "MINI (BMW GROUP)": "Mini",
-  "CHEVROLET EUROPE / DAEWOO (GM)": "Chevrolet",
+  "CHEVROLET EUROPE / DAEWOO (GM)": "Chevrolet (Avrupa / Daewoo)",
+  "CHEVROLET": "Chevrolet",
   "LADA (SHIGULI)": "Lada",
   "LANCIA (LANCIA AUTOBIANCHI)": "Lancia",
   "MG (SAIC)": "MG",
@@ -298,13 +336,45 @@ const MAKE_DISPLAY_OVERRIDES: Record<string, string> = {
   "LAND ROVER": "Land Rover",
   "SSANGYONG": "SsangYong",
   "ROLLS-ROYCE": "Rolls-Royce",
+  "FIAT": "Fiat",
+  "FORD": "Ford",
+  "OPEL": "Opel",
+  "AUDI": "Audi",
+  "SEAT": "Seat",
+  "JEEP": "Jeep",
+  "KIA": "Kia",
+  "BMW": "BMW",
+  "BYD": "BYD",
+  "DS": "DS",
+  "MAN": "MAN",
+  "DAF": "DAF",
+  "GMC": "GMC",
+  "JAC": "JAC",
 };
+
+const POPULAR_TR_MAKES_ORDER = [
+  "Fiat",
+  "Renault",
+  "Volkswagen",
+  "Ford",
+  "Opel",
+  "Hyundai",
+  "Toyota",
+  "Peugeot",
+  "Citroen",
+  "Mercedes-Benz",
+  "BMW",
+  "Audi",
+  "Dacia",
+  "Honda",
+  "Skoda",
+];
 
 function formatMakeDisplayName(raw: string): string {
   const upper = raw.trim().toUpperCase();
   if (MAKE_DISPLAY_OVERRIDES[upper]) return MAKE_DISPLAY_OVERRIDES[upper];
   const noParens = raw.replace(/\s*\([^)]*\)/g, "").trim();
-  if (noParens.length <= 4 && noParens === noParens.toUpperCase()) return noParens;
+  if (noParens.length <= 3 && noParens === noParens.toUpperCase()) return noParens;
   return noParens
     .toLowerCase()
     .replace(/\b\w/g, (c) => c.toUpperCase());
@@ -316,7 +386,14 @@ export function getB2BVehiclesIndex(): {
   const tree = loadVehicleTree();
   const makes = Object.keys(tree)
     .map((make) => ({ make, displayName: formatMakeDisplayName(make) }))
-    .sort((a, b) => a.displayName.localeCompare(b.displayName, "tr"));
+    .sort((a, b) => {
+      const idxA = POPULAR_TR_MAKES_ORDER.indexOf(a.displayName);
+      const idxB = POPULAR_TR_MAKES_ORDER.indexOf(b.displayName);
+      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+      if (idxA !== -1) return -1;
+      if (idxB !== -1) return 1;
+      return a.displayName.localeCompare(b.displayName, "tr");
+    });
   return { makes };
 }
 
@@ -398,4 +475,111 @@ export function queryB2BVehicleCascade(
     engines: [...enginesSet].sort((a, b) => a.localeCompare(b, "tr")),
     products,
   };
+}
+
+export interface SampleExportRow {
+  referans_kodu: string;
+  kategori: string;
+  aciklama: string;
+  toplam_oem_sayisi: number;
+  ornek_oem_kodlari: string;
+  toplam_rakip_kod_sayisi: number;
+  ornek_rakip_muadiller: string;
+  gorsel_dosyasi: string;
+}
+
+export function getSampleDatasetRows(limit = 32): SampleExportRow[] {
+  const all = loadCompactProducts();
+  const categories: CompactProduct["c"][] = ["yag", "hava", "kabin", "yakit"];
+  const perCategory = Math.max(1, Math.floor(limit / categories.length));
+  const picked: CompactProduct[] = [];
+
+  for (const cat of categories) {
+    const rich = sortByDataRichness(all.filter((p) => p.c === cat));
+    picked.push(...rich.slice(0, perCategory));
+  }
+
+  return picked.slice(0, limit).map((p) => ({
+    referans_kodu: p.w,
+    kategori: p.cl,
+    aciklama: p.sub,
+    toplam_oem_sayisi: p.o.length,
+    ornek_oem_kodlari: p.o
+      .slice(0, 6)
+      .map(([brand, code]) => `${brand}: ${code}`)
+      .join(" | "),
+    toplam_rakip_kod_sayisi: p.r.length,
+    ornek_rakip_muadiller: p.r
+      .slice(0, 8)
+      .map(([brand, code]) => `${brand}: ${code}`)
+      .join(" | "),
+    gorsel_dosyasi: p.img ? path.basename(p.img) : "",
+  }));
+}
+
+function escapeCsvCell(value: string | number): string {
+  const str = String(value ?? "");
+  if (str.includes(";") || str.includes('"') || str.includes("\n")) {
+    return `"${str.replaceAll('"', '""')}"`;
+  }
+  return str;
+}
+
+export function buildSampleCsv(limit = 32): string {
+  const rows = getSampleDatasetRows(limit);
+  const headers = [
+    "Referans Kodu",
+    "Kategori",
+    "Açıklama",
+    "Toplam OEM Sayısı",
+    "Örnek OEM Kodları (İlk 6)",
+    "Toplam Rakip Kod Sayısı",
+    "Örnek Rakip / Muadil Kodları (İlk 8)",
+    "Görsel Dosyası",
+  ];
+  const lines = [
+    headers.map(escapeCsvCell).join(";"),
+    ...rows.map((r) =>
+      [
+        r.referans_kodu,
+        r.kategori,
+        r.aciklama,
+        r.toplam_oem_sayisi,
+        r.ornek_oem_kodlari,
+        r.toplam_rakip_kod_sayisi,
+        r.ornek_rakip_muadiller,
+        r.gorsel_dosyasi,
+      ]
+        .map(escapeCsvCell)
+        .join(";")
+    ),
+  ];
+  return `\uFEFF${lines.join("\r\n")}`;
+}
+
+export function buildSampleSql(limit = 16): string {
+  const rows = getSampleDatasetRows(limit);
+  const escapeSql = (val: string) => `'${val.replaceAll("'", "''")}'`;
+  const ddl = [
+    "-- Oto Filtre OEM, Rakip Çapraz Kod & Araç Uyumluluk Örnek SQL Şeması",
+    "-- Kaynak: canpolatkaya.com/demo/oto-filtre (Tam set: 3.124 ürün, 114.117 kod, 21.517 araç)",
+    "",
+    "CREATE TABLE IF NOT EXISTS filter_products (",
+    "  id SERIAL PRIMARY KEY,",
+    "  referans_kodu VARCHAR(64) NOT NULL UNIQUE,",
+    "  kategori VARCHAR(64) NOT NULL,",
+    "  aciklama TEXT,",
+    "  toplam_oem_sayisi INTEGER NOT NULL DEFAULT 0,",
+    "  toplam_rakip_kod_sayisi INTEGER NOT NULL DEFAULT 0,",
+    "  ornek_oem_kodlari TEXT,",
+    "  ornek_rakip_muadiller TEXT,",
+    "  gorsel_dosyasi VARCHAR(255)",
+    ");",
+    "",
+  ];
+  const inserts = rows.map(
+    (r) =>
+      `INSERT INTO filter_products (referans_kodu, kategori, aciklama, toplam_oem_sayisi, toplam_rakip_kod_sayisi, ornek_oem_kodlari, ornek_rakip_muadiller, gorsel_dosyasi) VALUES (${escapeSql(r.referans_kodu)}, ${escapeSql(r.kategori)}, ${escapeSql(r.aciklama)}, ${r.toplam_oem_sayisi}, ${r.toplam_rakip_kod_sayisi}, ${escapeSql(r.ornek_oem_kodlari)}, ${escapeSql(r.ornek_rakip_muadiller)}, ${escapeSql(r.gorsel_dosyasi)});`
+  );
+  return [...ddl, ...inserts].join("\n");
 }

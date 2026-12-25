@@ -1,17 +1,17 @@
-import { B2BStoreClient } from "@/components/demo/b2b/b2b-store-client";
+import { DataShowcaseClient } from "@/components/demo/b2b/data-showcase-client";
 import {
   getB2BCatalogStats,
   getB2BProducts,
   getB2BVehiclesIndex,
 } from "@/lib/wunder-demo";
 
-export default function OtoFiltreB2BDemoPage() {
-  const products = getB2BProducts(48);
+export default function OtoFiltreDataShowcasePage() {
+  const products = getB2BProducts(24);
   const { makes } = getB2BVehiclesIndex();
   const stats = getB2BCatalogStats();
 
   return (
-    <B2BStoreClient
+    <DataShowcaseClient
       initialProducts={products}
       vehicleMakes={makes}
       stats={stats}

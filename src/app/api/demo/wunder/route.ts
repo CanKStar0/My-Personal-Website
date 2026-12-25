@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
+  buildSampleCsv,
+  buildSampleSql,
   getB2BCategoryProducts,
   getB2BProductDetail,
+  getSampleDatasetRows,
   queryB2BVehicleCascade,
   searchB2BProductsByCode,
 } from "@/lib/wunder-demo";
@@ -52,6 +55,41 @@ export async function GET(request: NextRequest) {
       engine || undefined
     );
     return NextResponse.json(result);
+  }
+
+  if (action === "sample-export") {
+    const format = (searchParams.get("format") ?? "csv").toLowerCase();
+    if (format === "json") {
+      const rows = getSampleDatasetRows(32);
+      return new NextResponse(JSON.stringify(rows, null, 2), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Disposition":
+            'attachment; filename="oto-filtre-ornek-veri-32-satir.json"',
+        },
+      });
+    }
+    if (format === "sql") {
+      const sql = buildSampleSql(16);
+      return new NextResponse(sql, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Content-Disposition":
+            'attachment; filename="oto-filtre-ornek-sema.sql"',
+        },
+      });
+    }
+    const csv = buildSampleCsv(32);
+    return new NextResponse(csv, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Disposition":
+          'attachment; filename="oto-filtre-ornek-veri-32-satir.csv"',
+      },
+    });
   }
 
   return NextResponse.json({ error: "Geçersiz işlem" }, { status: 400 });

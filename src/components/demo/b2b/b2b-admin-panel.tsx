@@ -201,6 +201,10 @@ export function B2BAdminPanel({
       list_price: lp,
       discount_percent: 53.2,
       net_price: Number((lp * (1 - 0.532)).toFixed(2)),
+      oem_count: 0,
+      rival_count: 0,
+      sample_oems: [],
+      sample_rivals: [],
     });
     setNewCode("");
     setNewSubtitle("");
