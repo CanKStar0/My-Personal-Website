@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/translations";
 import { blogSlugPairs } from "@/lib/blog-slug-map";
+import { generatedSlugPairs } from "@/lib/generated-posts";
 import { PROJECT_ROUTE_PAIRS } from "@/lib/projects-seo";
 
 const routePairs: [string, string][] = [
@@ -28,8 +29,8 @@ export const localizedRoutePairs = routePairs.map(([tr, en]) => ({ tr, en }));
 const trToEn = new Map<string, string>(routePairs);
 const enToTr = new Map<string, string>(routePairs.map(([tr, en]) => [en, tr]));
 
-// Bilateral mapping for all 120 blog post slugs
-for (const [trSlug, enSlug] of blogSlugPairs) {
+// Bilateral mapping for all static + n8n generated blog post slugs
+for (const [trSlug, enSlug] of [...blogSlugPairs, ...generatedSlugPairs]) {
   trToEn.set(`/blog/${trSlug}`, `/en/blog/${enSlug}`);
   enToTr.set(`/en/blog/${enSlug}`, `/blog/${trSlug}`);
 }

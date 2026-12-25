@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/lib/blog";
+import { generatedPostsEn } from "@/lib/generated-posts";
 
-export const blogPostsEn: BlogPost[] = [
+const staticBlogPostsEn: BlogPost[] = [
   {
     slug: "ecommerce-checkout-conversion-and-speed-guide",
     title: "5 Fixes That Reduce E-Commerce Cart Abandonment Without Spending More on Ads",
@@ -4733,6 +4734,8 @@ export default async function ProductPage({ params }: Props) {
     ],
   },
 ];
+
+export const blogPostsEn: BlogPost[] = [...generatedPostsEn, ...staticBlogPostsEn];
 
 export const blogPostEnBySlug = Object.fromEntries(
   blogPostsEn.map((post) => [post.slug, post]),

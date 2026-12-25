@@ -1,3 +1,5 @@
+import { generatedPostsTr } from "@/lib/generated-posts";
+
 export type CodeSnippet = {
   language: string;
   code: string;
@@ -52,7 +54,7 @@ export type BlogPost = {
   faqs?: FAQItem[];
 };
 
-export const blogPosts: BlogPost[] = [
+const staticBlogPosts: BlogPost[] = [
   {
     slug: "e-ticaret-sepet-terk-etme-ve-donusum-artirma-rehberi",
     title: "E-Ticaret Sitelerinde Sepet Terk Etme Oranını Düşüren 5 Kritik İyileştirme",
@@ -5358,6 +5360,8 @@ export default async function ProductPage({ params }: Props) {
     ],
   },
 ];
+
+export const blogPosts: BlogPost[] = [...generatedPostsTr, ...staticBlogPosts];
 
 export const blogPostBySlug = Object.fromEntries(
   blogPosts.map((post) => [post.slug, post])
