@@ -83,24 +83,27 @@ const BilingualGeneratedEntrySchema = z.object({
   en: BlogPostSchema,
 });
 
-function parseGeneratedPosts(): Array<{ tr: BlogPost; en: BlogPost }> {
-  if (!Array.isArray(rawGeneratedPosts)) {
-    console.error("[generated-posts] generated-posts.json is not an array");
+export function parseBilingualPostsArray(
+  raw: unknown,
+  label = "generated-posts",
+): Array<{ tr: BlogPost; en: BlogPost }> {
+  if (!Array.isArray(raw)) {
+    console.error(`[${label}] JSON root is not an array`);
     return [];
   }
   const validEntries: Array<{ tr: BlogPost; en: BlogPost }> = [];
-  for (let i = 0; i < rawGeneratedPosts.length; i++) {
-    const parsed = BilingualGeneratedEntrySchema.safeParse(rawGeneratedPosts[i]);
+  for (let i = 0; i < raw.length; i++) {
+    const parsed = BilingualGeneratedEntrySchema.safeParse(raw[i]);
     if (parsed.success) {
       validEntries.push(parsed.data);
     } else {
-      console.error(`[generated-posts] Entry #${i} skipped:`, parsed.error.flatten());
+      console.error(`[${label}] Entry #${i} skipped:`, parsed.error.flatten());
     }
   }
   return validEntries;
 }
 
-const validatedEntries = parseGeneratedPosts();
+const validatedEntries = parseBilingualPostsArray(rawGeneratedPosts, "generated-posts");
 
 export const generatedPostsTr: BlogPost[] = validatedEntries.map((entry) => entry.tr);
 export const generatedPostsEn: BlogPost[] = validatedEntries.map((entry) => entry.en);

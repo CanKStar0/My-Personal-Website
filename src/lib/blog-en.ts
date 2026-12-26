@@ -1,5 +1,6 @@
 import type { BlogPost } from "@/lib/blog";
 import { generatedPostsEn } from "@/lib/generated-posts";
+import { enrichedPostsBySlugEn } from "@/lib/enriched-posts";
 
 const staticBlogPostsEn: BlogPost[] = [
   {
@@ -4735,7 +4736,10 @@ export default async function ProductPage({ params }: Props) {
   },
 ];
 
-export const blogPostsEn: BlogPost[] = [...generatedPostsEn, ...staticBlogPostsEn];
+export const blogPostsEn: BlogPost[] = [
+  ...generatedPostsEn,
+  ...staticBlogPostsEn.map((post) => enrichedPostsBySlugEn[post.slug] ?? post),
+];
 
 export const blogPostEnBySlug = Object.fromEntries(
   blogPostsEn.map((post) => [post.slug, post]),

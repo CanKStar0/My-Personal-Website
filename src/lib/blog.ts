@@ -1,4 +1,5 @@
 import { generatedPostsTr } from "@/lib/generated-posts";
+import { enrichedPostsBySlugTr } from "@/lib/enriched-posts";
 
 export type CodeSnippet = {
   language: string;
@@ -5361,7 +5362,10 @@ export default async function ProductPage({ params }: Props) {
   },
 ];
 
-export const blogPosts: BlogPost[] = [...generatedPostsTr, ...staticBlogPosts];
+export const blogPosts: BlogPost[] = [
+  ...generatedPostsTr,
+  ...staticBlogPosts.map((post) => enrichedPostsBySlugTr[post.slug] ?? post),
+];
 
 export const blogPostBySlug = Object.fromEntries(
   blogPosts.map((post) => [post.slug, post])
