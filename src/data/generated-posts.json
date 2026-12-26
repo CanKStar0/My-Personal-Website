@@ -2,255 +2,377 @@
   {
     "tr": {
       "slug": "n8n-nedir-self-hosted-is-akisi-otomasyonu-rehberi",
-      "title": "n8n Nedir? Self Hosted İş Akışı Otomasyonu Rehberi",
-      "description": "n8n self-hosted kurulumu, avantajları ve iş akışı otomasyonu için adım adım rehber. Can Polat Kaya AI otomasyon hizmetleriyle verimliliği artırın.",
-      "publishedAt": "2026-12-26T09:00:00+03:00",
-      "modifiedAt": "2026-12-26T09:00:00+03:00",
+      "title": "n8n Nedir? Self-Hosted İş Akışı Otomasyonu Rehberi",
+      "description": "n8n self-hosted kurulumu, Docker Compose mimarisi, maliyet karşılaştırması ve üretim ortamı güvenlik rehberi ile iş akışlarınızı otomatikleştirin.",
+      "publishedAt": "2026-12-26",
+      "modifiedAt": "2026-12-26",
       "category": "Otomatik İş Akışları",
-      "readingTime": "8 dakika",
+      "readingTime": "6 dakika",
       "serviceHref": "/hizmetler/yapay-zeka-otomasyon",
-      "serviceAnchor": "AI Otomasyon Hizmetlerimiz",
+      "serviceAnchor": "Yapay Zeka ve n8n Otomasyon Hizmetlerimiz",
       "keywords": [
         "n8n nedir",
         "n8n self hosted",
         "iş akışı otomasyonu",
         "workflow automation",
-        "n8n kurulumu",
-        "n8n workflow örnekleri",
-        "low code otomasyon"
+        "n8n docker compose kurulumu",
+        "n8n zapier karşılaştırması",
+        "yapay zeka iş akışı otomasyonu"
       ],
-      "directAnswer": "n8n, kendi sunucunuzda çalıştırılabilen (self-hosted), düşük kodlu bir iş akışı otomasyon platformudur. API'ları, veritabanlarını ve SaaS araçlarını bağlayarak tekrarlayan işlemleri otomatikleştirir.",
+      "directAnswer": "n8n, kendi sunucunuzda barındırabileceğiniz (self-hosted), görsel düğüm tabanlı ve JavaScript/Python kod desteği sunan açık kaynaklı bir iş akışı otomasyon platformudur. Zapier veya Make gibi bulut araçlarının aksine veri egemenliğini tamamen size bırakır ve yüksek hacimli API/AI otomasyonlarında abonelik maliyetlerini dramatik biçimde düşürür.",
       "keyTakeaways": [
-        "n8n self-hosted ile verileriniz kendi altyapınızda kalır ve GDPR uyumluluğu artırılır.",
-        "400'den fazla entegrasyon ile CRM, e-posta, veritabanı ve AI araçlarını birleştirebilirsiniz.",
-        "Gelişmiş mantık, koşullu akışlar ve webhook desteği sayesinde karmaşık iş süreçlerini otomatikleştirebilirsiniz.",
-        "Can Polat Kaya AI otomasyon hizmetleriyle n8n kurulumunuzu hızlandırıp ölçeklendirebilirsiniz."
+        "Self-hosted n8n kurulumunda müşteri verileri, API anahtarları ve webhook kayıtları yalnızca kendi VPS veya Kubernetes altyapınızda tutulur.",
+        "400'den fazla hazır entegrasyona ek olarak HTTP Request, Code ve Webhook düğümleriyle her özel API veya iç servis sisteme bağlanabilir.",
+        "Queue mode (Redis + Worker) mimarisiyle aynı anda binlerce paralel iş akışı gecikmesiz işlenebilir.",
+        "Yapay zeka ajanları, RAG boru hatları ve günlük SEO içerik üretimi gibi LLM tabanlı süreçler tek panelden orkestre edilebilir."
       ],
       "sourcesCited": [
-        "https://n8n.io/",
-        "https://docs.n8n.io/",
-        "https://canpolatkaya.com/hizmetler/yapay-zeka-otomasyon"
+        {
+          "name": "n8n Resmi Dokümantasyonu — Self-Hosting & Docker Compose",
+          "url": "https://docs.n8n.io/hosting/"
+        },
+        {
+          "name": "n8n GitHub Deposu ve Sürüm Notları",
+          "url": "https://github.com/n8n-io/n8n"
+        },
+        {
+          "name": "Canpolat Kaya — Yapay Zeka ve Otomasyon Hizmetleri",
+          "url": "https://canpolatkaya.com/hizmetler/yapay-zeka-otomasyon"
+        }
       ],
       "sections": [
         {
-          "title": "n8n Nedir ve Nasıl Çalışır?",
+          "title": "n8n Nedir ve Neden Self-Hosted Tercih Edilir?",
           "paragraphs": [
-            "n8n, modern işletmelerin tekrarlayan işlemlerini otomatikleştirmek için tasarlanmış açık kaynaklı bir workflow automation aracıdır. Self-hosted kurulum seçeneği sayesinde sunucu, veritabanı ve erişim kontrolü tamamen sizin elinizdedir. Trigger (etikkin), Node (işlem) ve Connection (bağlantı) kavramları üzerinden iş akışları oluşturulur."
+            "n8n (nodemation), modern yazılım ekiplerinin ve işletmelerin tekrarlayan operasyonel süreçlerini tek bir görsel tuval üzerinde otomatikleştirmesini sağlayan güçlü bir iş akışı (workflow) motorudur. Her adım bir düğüm (node) olarak modellenir; veriler JSON formatında düğümden düğüme akar ve gerektiğinde doğrudan JavaScript veya Python kodu ile dönüştürülebilir.",
+            "Bulut tabanlı SaaS otomasyon araçları küçük denemeler için hızlı başlangıç sunsa da, aylık görev (task/operation) sayısı arttığında maliyetler hızla yükselir ve hassas müşteri verileri üçüncü parti sunuculara taşınır. Self-hosted n8n kurulumu ise tek bir sabit sunucu maliyetiyle sınırsız iç akış çalıştırma esnekliği ve KVKK/GDPR uyumlu tam veri kontrolü sağlar."
+          ],
+          "items": [
+            "Tam veri egemenliği: Veritabanı, execution logları ve credential kasası kendi sunucunuzda şifrelenir.",
+            "Adil maliyet modeli: Adım veya webhook başına ek ücret ödemeden yalnızca sunucu kaynağınız kadar ödersiniz.",
+            "Hibrit geliştirme: Hazır entegrasyonların yetersiz kaldığı yerde doğrudan Code node ve özel npm paketleri kullanabilirsiniz.",
+            "Özel ağ erişimi: İnternete açık olmayan iç PostgreSQL, Redis veya şirket içi mikroservislere doğrudan bağlanabilirsiniz."
           ],
           "comparisonTable": {
+            "caption": "n8n Self-Hosted vs Bulut Tabanlı iPaaS Araçları",
             "headers": [
-              "Özellik",
+              "Kriter",
               "n8n Self-Hosted",
-              "Bulut tabanlı RPA / iPaaS"
+              "Zapier / Make (Bulut)"
             ],
             "rows": [
               [
-                "Veri sahipliği",
-                "Kendi sunucunuzda",
-                "Sağlayıcı sunucusunda"
+                "Veri Sahipliği ve KVKK",
+                "Tam kontrol (kendi VPS / VPC ortamınız)",
+                "Üçüncü parti ABD/AB bulut sunucuları"
               ],
               [
-                "Maliyet modeli",
-                "Kendi altyapı maliyeti",
-                "Abonelik / iş akışı başına ücret"
+                "Yüksek Hacim Maliyeti",
+                "Sabit sunucu maliyeti (sınırsız adım)",
+                "Görev/operasyon arttıkça katlanan fatura"
               ],
               [
-                "Özelleştirme",
-                "Tam kod erişimi ve özelleştirme",
-                "Sınırlı entegrasyon seti"
+                "Özel Kod ve API Esnekliği",
+                "Tam JavaScript/Python + sınırsız HTTP Request",
+                "Kısıtlı kod adımları ve üst paket şartı"
               ],
               [
-                "Güvenlik",
-                "Kendi güvenlik duvarınız ve VPN",
-                "Sağlayıcı güvenlik politikası"
+                "Ölçeklenebilirlik",
+                "Redis + Worker ile yatay ölçekleme (Queue Mode)",
+                "Platform tarafından belirlenen hız sınırları"
               ]
             ]
           }
         },
         {
-          "title": "n8n Self-Hosted Kurulum Adımları",
+          "title": "Üretim Ortamı İçin Docker Compose ve PostgreSQL Mimarisi",
           "paragraphs": [
-            "Docker Compose kullanarak n8n'i kendi sunucunuza kurabilirsiniz. Aşağıda temel kurulum komutları ve yapılandırma örneği bulunmaktadır."
+            "n8n'i yalnızca test etmek için SQLite ile tek konteyner olarak ayağa kaldırmak kolaydır; ancak gerçek üretim ortamında (production) mutlaka PostgreSQL veritabanı, kalıcı volume tanımı ve ters vekil (Traefik veya Nginx) arkasında HTTPS kullanmalısınız. SQLite, eşzamanlı webhook trafiği arttığında veritabanı kilitlenmelerine (SQLITE_BUSY) yol açabilir.",
+            "Aşağıdaki yapılandırmada n8n'in şifreleme anahtarı (N8N_ENCRYPTION_KEY), zaman dilimi (Europe/Istanbul) ve PostgreSQL bağlantısı ayrı ortam değişkenleriyle tanımlanmıştır. N8N_ENCRYPTION_KEY değerini ilk kurulumdan sonra mutlaka güvenli bir kasada yedeklemelisiniz; aksi halde yeni bir sunucuya taşınırken kayıtlı API credential'ları çözülemez."
           ],
           "codeSnippet": {
             "language": "yaml",
-            "code": "version: '3.8'\nservices:\n  n8n:\n    image: n8nio/n8n\n    restart: always\n    ports:\n      - \"5678:5678\"\n    environment:\n      - N8N_HOST=n8n.example.com\n      - N8N_PORT=5678\n      - N8N_PROTOCOL=https\n      - NODE_ENV=production\n    volumes:\n      - n8n_data:/home/node/.n8n\nvolumes:\n  n8n_data:"
+            "filename": "docker-compose.yml",
+            "code": "services:\n  postgres:\n    image: postgres:16-alpine\n    restart: always\n    environment:\n      POSTGRES_USER: n8n\n      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}\n      POSTGRES_DB: n8n\n    volumes:\n      - pg_data:/var/lib/postgresql/data\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U n8n\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n\n  n8n:\n    image: docker.n8n.io/n8nio/n8n:latest\n    restart: always\n    depends_on:\n      postgres:\n        condition: service_healthy\n    ports:\n      - \"5678:5678\"\n    environment:\n      DB_TYPE: postgresdb\n      DB_POSTGRESDB_HOST: postgres\n      DB_POSTGRESDB_PORT: 5432\n      DB_POSTGRESDB_DATABASE: n8n\n      DB_POSTGRESDB_USER: n8n\n      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD}\n      N8N_HOST: n8n.sirketiniz.com\n      N8N_PROTOCOL: https\n      WEBHOOK_URL: https://n8n.sirketiniz.com/\n      GENERIC_TIMEZONE: Europe/Istanbul\n      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}\n    volumes:\n      - n8n_data:/home/node/.n8n\n\nvolumes:\n  pg_data:\n  n8n_data:"
+          },
+          "callout": {
+            "type": "warning",
+            "title": "Kritik Üretim Kuralı: Execution Log Saklama Politikası",
+            "text": "Her çalıştırmanın tüm JSON çıktısını süresiz saklamak PostgreSQL diskini haftalar içinde doldurabilir. Ortam değişkenlerine EXECUTIONS_DATA_PRUNE=true ve EXECUTIONS_DATA_MAX_AGE=168 ekleyerek 7 günden eski başarılı kayıtları otomatik temizleyin."
           }
         },
         {
-          "title": "Pratik n8n Workflow Örnekleri",
+          "title": "Gerçek Dünya n8n Otomasyon Senaryoları",
           "paragraphs": [
-            "n8n ile lead yönetimi, fatura onayı, e-posta pazarlaması ve AI destekli içerik üretimi gibi akışlar kurabilirsiniz. Webhook tetikleyicileri sayışı dış sistemlerden gelen verileri anlık olarak işleyebilirsiniz."
+            "n8n'in asıl gücü yalnızca iki SaaS uygulamasını birbirine bağlamak değil, çok adımlı karar mekanizmaları ve yapay zeka destekli iş hatları (pipelines) kurmaktır. Örneğin bir B2B lead toplama akışında GitHub veya web kazıma kaynaklarından gelen adaylar tekilleştirilir, LLM ile nitelik puanı hesaplanır ve yalnızca yüksek puanlı adaylara kişiselleştirilmiş e-posta gönderilir.",
+            "Benzer şekilde içerik ve SEO operasyonlarında n8n, Search Console veya Semrush verilerini çekip sitemap üzerinde kanibalizasyon kontrolü yaptıktan sonra taslak içerikleri otomatik olarak GitHub deposuna commit atabilir ve CI/CD üzerinden canlıya alabilir."
           ],
           "comparisonTable": {
+            "caption": "Yüksek ROI Sağlayan n8n İş Akışı Mimarileri",
             "headers": [
-              "Kullanım Senaryosu",
+              "Otomasyon Türü",
               "Tetikleyici",
-              "İşlem Nodları",
-              "Sonuç"
+              "Çekirdek Düğümler",
+              "İş Çıktısı"
             ],
             "rows": [
               [
-                "Web sitesi form lead'i",
-                "Webhook",
-                "Google Sheets, Slack, Gmail",
-                "CRM'ye kayıt ve ekibe bildirim"
+                "B2B Lead Zenginleştirme",
+                "Zamanlayıcı (Cron)",
+                "HTTP Request + Code + LLM + Resend",
+                "Nitelikli adaylara otomatik kişiselleştirilmiş outreach"
               ],
               [
-                "Fatura onay akışı",
-                "Schedule (Cron)",
-                "HTTP Request, IF, Email",
-                "Otomatik onay ve hatırlatma"
+                "SEO & GEO İçerik Hattı",
+                "Günlük 09:00 Cron",
+                "Sitemap XML + Semrush API + LLM + GitHub API",
+                "Otomatik iki dilli makale yayını ve indeksleme"
               ],
               [
-                "AI destekli içerik özeti",
-                "Webhook",
-                "OpenAI, Notion, Telegram",
-                "Özetlenmiş içerik paylaşımı"
+                "Müşteri Destek Triyajı",
+                "Webhook (Form / WhatsApp)",
+                "IF / Switch + Vektör Arama + Slack / CRM",
+                "Anında önceliklendirme ve otomatik yanıt taslağı"
+              ],
+              [
+                "Finans & Fatura Takibi",
+                "E-posta IMAP / Webhook",
+                "PDF Extract + Regex/LLM + Muhasebe API",
+                "Sıfır manuel veri girişi ile mutabakat"
               ]
             ]
+          }
+        },
+        {
+          "title": "Güvenlik, Hız Sınırı (Rate Limiting) ve Hata Yönetimi",
+          "paragraphs": [
+            "Üretim ortamındaki bir n8n akışı yalnızca mutlu senaryoda (happy path) değil, harici API'lar 429 Too Many Requests veya 503 hatası döndüğünde de ayakta kalmalıdır. HTTP Request düğümlerinde Retry On Fail seçeneğini aktif etmek ve döngüler arasına 1–3 saniyelik Wait (bekleme) düğümleri yerleştirmek hem hedef API kotasını korur hem de hesap engellemelerini önler.",
+            "Ayrıca her kritik iş akışına ayrı bir Error Workflow (hata bildirim akışı) bağlamak gerekir. Böylece gece yarısı çalışan bir cron akışı başarısız olduğunda Telegram, Slack veya e-posta üzerinden hangi düğümün, hangi hata koduyla durduğunu saniyeler içinde görebilirsiniz."
+          ],
+          "items": [
+            "Webhook uç noktalarında mutlaka Header Auth veya HMAC imza doğrulaması kullanın.",
+            "API anahtarlarını asla Code düğümünün içine düz metin olarak yazmayın; n8n Credentials kasasını kullanın.",
+            "Büyük veri dizilerinde Split In Batches ile 10'arlı veya 20'şerli paketler halinde işleyip bellek taşmasını önleyin.",
+            "Önemli iş akışlarını dışa aktarıp (JSON export) Git deposunda sürümleyin."
+          ]
+        },
+        {
+          "title": "Ne Zaman Özel n8n Mimarisi Kurmalısınız?",
+          "paragraphs": [
+            "Ekibiniz her hafta saatlerini CSV taşımaya, manuel rapor hazırlamaya, gelen formları CRM'e aktarmaya veya farklı yapay zeka API'ları arasında kopyala-yapıştır yapmaya harcıyorsa, n8n self-hosted kurulumu ilk ayda yatırımını geri öder. Özellikle özel scraper worker'lar, veri doğrulama kapıları ve çok dilli içerik sistemleriyle birleştirildiğinde ölçeklenebilir bir dijital çalışan ordusu oluşturur.",
+            "Doğru kurgulanmış bir n8n altyapısı; PostgreSQL yedeklemesi, hata yakalama akışları, ters vekil SSL sertifikası ve modüler alt iş akışlarıyla (sub-workflows) yıllarca bakım gerektirmeden çalışabilir."
+          ],
+          "callout": {
+            "type": "tip",
+            "title": "Profesyonel Kurulum ve Özel İş Akışı Desteği",
+            "text": "Şirketinize özel self-hosted n8n kurulumu, AI ajan entegrasyonları ve hataya dayanıklı API otomasyonları için doğrudan mimari danışmanlık ve anahtar teslim kurulum alabilirsiniz."
           }
         }
       ],
       "faqs": [
         {
-          "question": "n8n self-hosted nedir?",
-          "answer": "n8n'nin kendi sunucunuzda barındırıldığı, veri sahipliğinizin tamamen sizde olduğu kurulum şeklidir."
+          "question": "n8n kullanmak tamamen ücretsiz mi?",
+          "answer": "n8n'in Community Edition sürümü Fair-Code lisansı (Sustainable Use License) kapsamında kendi sunucunuzda ticari iç kullanım dahil ücretsiz barındırılabilir. Yalnızca kendi müşterilerinize beyaz etiketli (white-label) SaaS ürünü olarak sunmak veya gelişmiş SSO/kurumsal denetim özelliklerini kullanmak için ücretli lisans gerekir."
         },
         {
-          "question": "n8n ücretsiz mi?",
-          "answer": "n8n'nin fair-code sürümü self-hosted olarak kendi sunucunuzda ücretsiz kullanılabilir; bulut sürümü ise abonelik tabanlıdır."
+          "question": "n8n self-hosted için ne kadar güçlü bir sunucu gerekir?",
+          "answer": "Orta ölçekli 10–30 iş akışı için 2 vCPU ve 4 GB RAM'li bir Linux VPS (PostgreSQL dahil) fazlasıyla yeterlidir. Çok yüksek webhook trafiği veya yoğun paralel tarayıcı/AI işlemleri için 4 vCPU / 8 GB RAM ve Queue Mode (Redis + Worker) önerilir."
         },
         {
-          "question": "n8n hangi araçlarla entegre olabilir?",
-          "answer": "400'den fazla node ile Google Workspace, Slack, Telegram, PostgreSQL, MongoDB, OpenAI ve birçok SaaS aracına bağlanabilir."
+          "question": "Zapier veya Make'den n8n'e geçiş zor mu?",
+          "answer": "Temel mantık aynıdır: tetikleyici (trigger), veri dönüştürme ve aksiyon adımları. Webhook ve HTTP Request yapısı sayesinde Zapier'deki tüm akışlar n8n'e taşınabilir; üstelik döngüler, hata dalları ve JavaScript düğümleriyle daha temiz hale gelir."
+        },
+        {
+          "question": "n8n içinde yapay zeka modelleri nasıl kullanılır?",
+          "answer": "n8n, OpenAI uyumlu tüm API'ları (Umay Zeka, OpenAI, Anthropic, Gemini veya yerel Ollama modelleri) hem yerleşik AI Agent düğümleriyle hem de doğrudan HTTP Request düğümü üzerinden destekler."
         }
       ]
     },
     "en": {
       "slug": "what-is-n8n-self-hosted-workflow-automation-guide",
       "title": "What Is n8n? Self-Hosted Workflow Automation Guide",
-      "description": "Learn n8n self-hosted setup, benefits, and step-by-step workflow automation guide. Boost efficiency with Can Polat Kaya AI automation services.",
-      "publishedAt": "2026-12-26T09:00:00+03:00",
-      "modifiedAt": "2026-12-26T09:00:00+03:00",
-      "category": "Automated Workflows",
-      "readingTime": "8 minutes",
+      "description": "Complete guide to self-hosted n8n workflow automation: Docker Compose + PostgreSQL setup, cost comparison vs Zapier, security rules, and production AI pipelines.",
+      "publishedAt": "2026-12-26",
+      "modifiedAt": "2026-12-26",
+      "category": "Workflow Automation",
+      "readingTime": "6 min read",
       "serviceHref": "/en/services/ai-automation",
-      "serviceAnchor": "AI Automation Services",
+      "serviceAnchor": "AI & n8n Workflow Automation Services",
       "keywords": [
         "what is n8n",
         "n8n self hosted",
+        "n8n docker compose",
         "workflow automation",
-        "n8n installation",
-        "n8n workflow examples",
-        "low code automation",
-        "self hosted n8n guide"
+        "n8n vs zapier",
+        "ai workflow automation",
+        "n8n production architecture"
       ],
-      "directAnswer": "n8n is a self-hostable, low-code workflow automation platform that runs on your own server. It connects APIs, databases, and SaaS tools to automate repetitive tasks.",
+      "directAnswer": "n8n is a source-available, node-based workflow automation platform that you can self-host on your own infrastructure with full JavaScript and Python code support. Unlike cloud-only tools such as Zapier or Make, self-hosted n8n keeps sensitive data inside your own network and eliminates per-task pricing spikes at scale.",
       "keyTakeaways": [
-        "n8n self-hosted keeps your data on your own infrastructure and improves GDPR compliance.",
-        "With 400+ integrations, connect CRM, email, databases, and AI tools into unified workflows.",
-        "Advanced logic, conditional flows, and webhook support let you automate complex business processes.",
-        "Can Polat Kaya AI automation services help you deploy and scale your n8n setup quickly."
+        "Self-hosted n8n stores customer payloads, credentials, and execution logs exclusively on your own VPS or VPC.",
+        "400+ native integrations combine seamlessly with HTTP Request, Webhook, and Code nodes for custom internal APIs.",
+        "PostgreSQL + Redis Queue Mode lets n8n scale horizontally across multiple worker containers without bottlenecks.",
+        "AI agents, lead enrichment, and automated SEO publishing pipelines can be orchestrated from a single visual canvas."
       ],
       "sourcesCited": [
-        "https://n8n.io/",
-        "https://docs.n8n.io/",
-        "https://canpolatkaya.com/en/services/ai-automation"
+        {
+          "name": "n8n Official Self-Hosting & Docker Documentation",
+          "url": "https://docs.n8n.io/hosting/"
+        },
+        {
+          "name": "n8n Open Source Repository & Releases",
+          "url": "https://github.com/n8n-io/n8n"
+        },
+        {
+          "name": "Canpolat Kaya — AI & Workflow Automation Services",
+          "url": "https://canpolatkaya.com/en/services/ai-automation"
+        }
       ],
       "sections": [
         {
-          "title": "What Is n8n and How Does It Work?",
+          "title": "What Is n8n and Why Choose Self-Hosting?",
           "paragraphs": [
-            "n8n is an open-source workflow automation tool designed for modern businesses to automate repetitive processes. With the self-hosted deployment option, server, database, and access control remain fully under your control. Workflows are built using Trigger, Node, and Connection concepts."
+            "n8n (short for nodemation) is a fair-code workflow automation engine designed for engineering teams and operations-heavy businesses. Each step on the canvas is a node passing structured JSON arrays downstream, allowing you to mix visual no-code connectors with full JavaScript or Python transformations whenever custom logic is required.",
+            "While cloud iPaaS tools work well for lightweight prototypes, costs escalate rapidly as soon as your workflows run loops, process thousands of records, or call LLM APIs frequently. Self-hosting n8n replaces per-operation billing with predictable server costs and satisfies strict GDPR/data-residency requirements."
+          ],
+          "items": [
+            "Full data sovereignty: execution payloads and encrypted credentials never leave your server.",
+            "Predictable infrastructure billing: run complex loops and high-frequency schedules without task overages.",
+            "Code-first escape hatches: write JavaScript/Python directly inside Code nodes when off-the-shelf connectors fall short.",
+            "Private VPC access: connect directly to internal databases, Docker services, and private REST/GraphQL endpoints."
           ],
           "comparisonTable": {
+            "caption": "Self-Hosted n8n vs Cloud iPaaS Platforms",
             "headers": [
-              "Feature",
+              "Dimension",
               "n8n Self-Hosted",
-              "Cloud-based RPA / iPaaS"
+              "Zapier / Make (Cloud)"
             ],
             "rows": [
               [
-                "Data ownership",
-                "Your own server",
-                "Provider's server"
+                "Data Residency",
+                "100% on your VPS / VPC",
+                "Multi-tenant vendor cloud"
               ],
               [
-                "Pricing model",
-                "Your own infrastructure cost",
-                "Subscription / per-workflow fee"
+                "High-Volume Pricing",
+                "Flat server cost (unlimited steps)",
+                "Linear/exponential cost per task"
               ],
               [
-                "Customization",
-                "Full code access and customization",
-                "Limited integration set"
+                "Custom Code & Loops",
+                "Native JS/Python + unrestricted looping",
+                "Gated behind higher tiers or step limits"
               ],
               [
-                "Security",
-                "Your own firewall and VPN",
-                "Provider security policy"
+                "Horizontal Scaling",
+                "Queue Mode with Redis + Worker nodes",
+                "Vendor-enforced concurrency caps"
               ]
             ]
           }
         },
         {
-          "title": "n8n Self-Hosted Installation Steps",
+          "title": "Production Architecture with Docker Compose and PostgreSQL",
           "paragraphs": [
-            "You can install n8n on your own server using Docker Compose. Below are the basic installation commands and configuration example."
+            "Running n8n with its default SQLite database is acceptable for quick local experiments, but production workloads require PostgreSQL behind a TLS-terminating reverse proxy such as Traefik or Nginx. Concurrent webhook bursts quickly trigger SQLITE_BUSY locking errors when multiple workflows execute simultaneously.",
+            "In the Compose template below, PostgreSQL runs with a healthcheck before n8n boots, and N8N_ENCRYPTION_KEY is passed via environment variables. Always back up your N8N_ENCRYPTION_KEY in a secrets vault—without it, migrating to a new server renders stored credentials unreadable."
           ],
           "codeSnippet": {
             "language": "yaml",
-            "code": "version: '3.8'\nservices:\n  n8n:\n    image: n8nio/n8n\n    restart: always\n    ports:\n      - \"5678:5678\"\n    environment:\n      - N8N_HOST=n8n.example.com\n      - N8N_PORT=5678\n      - N8N_PROTOCOL=https\n      - NODE_ENV=production\n    volumes:\n      - n8n_data:/home/node/.n8n\nvolumes:\n  n8n_data:"
+            "filename": "docker-compose.yml",
+            "code": "services:\n  postgres:\n    image: postgres:16-alpine\n    restart: always\n    environment:\n      POSTGRES_USER: n8n\n      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}\n      POSTGRES_DB: n8n\n    volumes:\n      - pg_data:/var/lib/postgresql/data\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U n8n\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n\n  n8n:\n    image: docker.n8n.io/n8nio/n8n:latest\n    restart: always\n    depends_on:\n      postgres:\n        condition: service_healthy\n    ports:\n      - \"5678:5678\"\n    environment:\n      DB_TYPE: postgresdb\n      DB_POSTGRESDB_HOST: postgres\n      DB_POSTGRESDB_PORT: 5432\n      DB_POSTGRESDB_DATABASE: n8n\n      DB_POSTGRESDB_USER: n8n\n      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD}\n      N8N_HOST: n8n.yourcompany.com\n      N8N_PROTOCOL: https\n      WEBHOOK_URL: https://n8n.yourcompany.com/\n      GENERIC_TIMEZONE: UTC\n      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}\n    volumes:\n      - n8n_data:/home/node/.n8n\n\nvolumes:\n  pg_data:\n  n8n_data:"
+          },
+          "callout": {
+            "type": "warning",
+            "title": "Prevent Database Bloat with Execution Pruning",
+            "text": "Storing full JSON execution payloads indefinitely can fill a VPS disk within weeks. Set EXECUTIONS_DATA_PRUNE=true and EXECUTIONS_DATA_MAX_AGE=168 so successful runs older than 7 days are pruned automatically."
           }
         },
         {
-          "title": "Practical n8n Workflow Examples",
+          "title": "High-Impact Production n8n Use Cases",
           "paragraphs": [
-            "With n8n, you can build lead management, invoice approval, email marketing, and AI-powered content generation workflows. Webhook triggers allow you to process incoming data from external systems in real time."
+            "n8n shines when orchestrating multi-step business logic rather than simple two-app triggers. For instance, B2B growth teams use n8n to scrape developer directories, deduplicate leads against a local table, score product fit with an LLM, and dispatch personalized outreach via Resend with automatic 72-hour follow-ups.",
+            "Engineering and content teams also rely on n8n for automated SEO/GEO publishing: pulling live keyword metrics, checking existing sitemap slugs to prevent cannibalization, generating structured bilingual guides, and committing validated JSON directly to GitHub to trigger CI/CD deployments."
           ],
           "comparisonTable": {
+            "caption": "Production n8n Pipeline Patterns",
             "headers": [
               "Use Case",
               "Trigger",
-              "Operation Nodes",
-              "Outcome"
+              "Core Nodes",
+              "Business Outcome"
             ],
             "rows": [
               [
-                "Website form lead",
-                "Webhook",
-                "Google Sheets, Slack, Gmail",
-                "CRM record and team notification"
+                "B2B Lead Qualification",
+                "Scheduled Cron",
+                "HTTP Request + Code + LLM + Resend",
+                "Automated personalized outreach to verified leads"
               ],
               [
-                "Invoice approval flow",
-                "Schedule (Cron)",
-                "HTTP Request, IF, Email",
-                "Automatic approval and reminder"
+                "SEO & GEO Publishing",
+                "Daily 09:00 Cron",
+                "Sitemap XML + Semrush API + LLM + GitHub API",
+                "Consistent bilingual content commits & auto-deploy"
               ],
               [
-                "AI-powered content summary",
-                "Webhook",
-                "OpenAI, Notion, Telegram",
-                "Summarized content sharing"
+                "Support Ticket Triage",
+                "Webhook / Email",
+                "Switch + Vector Search + Slack / CRM",
+                "Instant routing and drafted technical replies"
+              ],
+              [
+                "Invoice & Ops Sync",
+                "IMAP / Webhook",
+                "PDF Extract + Validation + Accounting API",
+                "Zero manual data entry across finance tools"
               ]
             ]
+          }
+        },
+        {
+          "title": "Security, Rate Limiting, and Error Handling",
+          "paragraphs": [
+            "Reliable production workflows are designed for failure modes such as 429 rate limits, transient 502/503 responses, and malformed third-party payloads. Enable Retry On Fail on external HTTP Request nodes and insert short Wait nodes inside loops to stay well below upstream API quotas.",
+            "Every critical workflow should also attach a dedicated Error Workflow in its settings. Whenever a scheduled job fails, the Error Workflow immediately sends the failing node name, execution ID, and stack message to Slack, Telegram, or email so issues are resolved before data piles up."
+          ],
+          "items": [
+            "Protect public Webhook endpoints with Header Auth, Basic Auth, or HMAC signature verification.",
+            "Never hardcode API keys inside Code nodes; always reference n8n's encrypted Credentials store.",
+            "Use Split In Batches for large datasets so memory usage remains bounded.",
+            "Export and version-control production workflow JSON files in Git alongside your application code."
+          ]
+        },
+        {
+          "title": "When to Invest in Custom n8n Architecture",
+          "paragraphs": [
+            "If your team spends hours every week moving CSVs, syncing CRM records, monitoring APIs, or manually running AI prompts across tools, a self-hosted n8n stack typically pays for itself in the first month. Combining n8n with clean Zod-validated data contracts and automated deployments turns repetitive operations into auditable software pipelines.",
+            "With proper PostgreSQL backups, error alerting, and modular sub-workflows, a single n8n instance can reliably power dozens of revenue-critical automations."
+          ],
+          "callout": {
+            "type": "tip",
+            "title": "Need a Production n8n & AI Automation Setup?",
+            "text": "Get a hardened self-hosted n8n deployment, custom API/scraper connectors, and resilient LLM workflows tailored to your engineering stack."
           }
         }
       ],
       "faqs": [
         {
-          "question": "What is n8n self-hosted?",
-          "answer": "n8n self-hosted is the deployment model where n8n runs on your own server and you retain full data ownership."
+          "question": "Is self-hosted n8n completely free?",
+          "answer": "Yes, n8n's Community Edition is free to self-host for internal business and commercial operations under the Sustainable Use License. Paid licenses are only needed for white-labeling n8n to third-party customers or enterprise features such as SAML SSO and log streaming."
         },
         {
-          "question": "Is n8n free?",
-          "answer": "n8n's fair-code edition can be self-hosted on your own server at no license cost; the cloud edition is subscription-based."
+          "question": "What server specs are recommended for self-hosted n8n?",
+          "answer": "A 2 vCPU, 4 GB RAM Linux VPS running Docker Compose with PostgreSQL comfortably handles 10–30 typical workflows. High-concurrency webhook workloads benefit from 4 vCPU, 8 GB RAM, and Queue Mode with Redis workers."
         },
         {
-          "question": "Which tools can n8n integrate with?",
-          "answer": "With 400+ nodes, n8n connects to Google Workspace, Slack, Telegram, PostgreSQL, MongoDB, OpenAI, and many other SaaS tools."
+          "question": "How hard is migrating from Zapier or Make to n8n?",
+          "answer": "The core trigger-transform-action mental model is identical. Most Zapier Zaps map cleanly to n8n nodes, and multi-branch logic or array loops usually become simpler and faster thanks to native JavaScript Code nodes."
+        },
+        {
+          "question": "Can n8n integrate with any OpenAI-compatible LLM API?",
+          "answer": "Yes. n8n supports OpenAI, Anthropic, Gemini, local Ollama instances, and any OpenAI-compatible /v1/chat/completions endpoint via both built-in AI Agent nodes and HTTP Request nodes."
         }
       ]
     }
@@ -258,217 +380,317 @@
   {
     "tr": {
       "slug": "ozel-yazilim-firmasi-secerken-dikkat-edilmesi-gerekenler",
-      "title": "Özel Yazılım Firması Seçerken Dikkat Edilmesi Gerekenler",
-      "description": "Özel yazılım firması seçerken dikkat etmeniz gereken kriterler, fiyatlandırma modelleri ve karşılaştırma tablosu ile doğru kararı alın.",
+      "title": "Özel Yazılım Firması Seçerken Dikkat Edilecekler",
+      "description": "Özel yazılım firması seçerken teknik yeterlilik, kod mülkiyeti, fiyatlandırma modelleri, NDA ve SLA kriterlerini inceleyerek doğru yazılım ortağını seçin.",
       "publishedAt": "2026-12-25",
-      "modifiedAt": "2026-12-25",
+      "modifiedAt": "2026-12-26",
       "category": "Yazılım Danışmanlığı",
-      "readingTime": "8 dakika",
+      "readingTime": "6 dakika",
       "serviceHref": "/hizmetler/ozel-yazilim-gelistirme",
       "serviceAnchor": "Özel Yazılım Geliştirme Hizmetlerimiz",
       "keywords": [
         "özel yazılım firmaları",
         "özel yazılım geliştirme",
+        "yazılım firması seçerken dikkat edilmesi gerekenler",
+        "kurumsal yazılım fiyatları",
         "yazılım danışmanlığı",
-        "kurumsal yazılım",
-        "özel yazılım fiyatları"
+        "yazılım sözleşmesi sla"
       ],
-      "directAnswer": "Özel yazılım firması seçerken, sadece fiyat değil; sektör deneyimi, teknik altyapı, destek süreci ve sözleşme şartlarını değerlendirmelisiniz. Doğru ortağın seçimi, projenizin başarısını doğrudan etkiler.",
+      "directAnswer": "Özel yazılım firması veya mühendislik partneri seçerken yalnızca teklif tutarına değil; kod ve fikri mülkiyet devrine, mimari şeffaflığa, canlı referanslara ve teslim sonrası SLA bakım koşullarına bakmalısınız. En ucuz teklif genellikle gizli teknik borç ve yüksek bakım maliyetiyle sonuçlanır.",
       "keyTakeaways": [
-        "İhtiyaç analizi ve kapsam belgesi (SRS) hazırlayın",
-        "Firma referanslarını ve sektör deneyimini inceleyin",
-        "Fiyatlandırma modelini ve gizlilik sözleşmesini (NDA) onaylayın",
-        "Dağıtım sonrası destek ve bakım süresini netleştirin"
+        "Teklif almadan önce net bir kapsam özeti ve ölçülebilir iş hedefleri (SRS) çıkarın.",
+        "GitHub/GitLab deposunun en baştan sizin organizasyonunuz altında açılmasını ve tüm kaynak kodun size ait olmasını şart koşun.",
+        "Sabit fiyat (Fixed Scope), Time & Material ve Hibrit (Keşif + Sprint) modellerini proje belirsizliğinize göre seçin.",
+        "Teslim sonrası garanti süresi, hata düzeltme SLA'i ve dokümantasyon teslimini sözleşmeye yazın."
       ],
       "sourcesCited": [
-        "canpolatkaya.com - Özel Yazılım Geliştirme Hizmet Sayfası",
-        "İstanbul Ticaret Odası Yazılım Sektör Raporu 2025",
-        "Clutch.co - Türkiye Yazılım Geliştirme Firmaları Değerlendirmesi"
+        {
+          "name": "OWASP Application Security Verification Standard (ASVS)",
+          "url": "https://owasp.org/www-project-application-security-verification-standard/"
+        },
+        {
+          "name": "Canpolat Kaya — Özel Yazılım Geliştirme Hizmetleri",
+          "url": "https://canpolatkaya.com/hizmetler/ozel-yazilim-gelistirme"
+        },
+        {
+          "name": "Canpolat Kaya — Tamamlanan Projeler ve Teknik Vaka Analizleri",
+          "url": "https://canpolatkaya.com/projeler"
+        }
       ],
       "sections": [
         {
-          "title": "Özel Yazılım Neden Tercih Edilmeli?",
+          "title": "Hazır Paket Yazılım Yerine Ne Zaman Özel Yazılım Seçilmeli?",
           "paragraphs": [
-            "Hazır paket yazılımlar, genel iş ihtiyaçlarını karşılasa da, kurumsal süreçlerinize özel çözümler sunamayabilir. Özel yazılım, iş akışlarınıza uygun olarak geliştirildiği için verimliliği artırır ve ölçeklenebilir bir altyapı sağlar."
+            "Birçok işletme başlangıçta hazır SaaS ürünleriyle ilerler; ancak operasyonlar büyüdükçe ekipler farklı yazılımlar arasında manuel veri taşımaya, yüksek kullanıcı başı lisans ücretleri ödemeye ve iş kurallarını yazılımın kısıtlarına göre eğip bükmeye başlar. Bu noktada hazır paket yazılım verimlilik değil darboğaz üretir.",
+            "Özel yazılım geliştirme ise şirketinize özgü fiyatlandırma kurallarını, ERP/muhasebe entegrasyonlarını, otomasyon akışlarını ve performans hedeflerini tek bir sürdürülebilir mimaride toplar. Özellikle rekabet avantajınızın doğrudan iş akışınızda veya veri hızınızda olduğu alanlarda özel yazılım uzun vadede çok daha kârlıdır."
+          ],
+          "items": [
+            "Mevcut SaaS araçlarını birbirine bağlamak için haftada 10+ saat manuel iş yapılıyorsa",
+            "Kullanıcı veya işlem sayısı arttıkça aylık lisans maliyetleri kontrolsüz büyüyorsa",
+            "Sektöre özgü hesaplama, otomasyon veya KVKK/veri barındırma gereksinimi varsa",
+            "Müşterilerinize kendi markanızla hızlı ve benzersiz bir dijital deneyim sunmak istiyorsanız"
           ]
         },
         {
-          "title": "Firma Seçerken Dikkat Edilmesi Gereken 5 Kriter",
+          "title": "Yazılım Firması Değerlendirirken 6 Kritik Teknik Kriter",
           "paragraphs": [
-            "1. Sektör Deneyimi: Aynı sektörde benzer projeler yapmış mı?\n2. Teknik Altyapı: Kullandığı diller, frameworkler ve veritabanları güncel mi?\n3. Referanslar: Geçmiş müşteri geri bildirimleri ve case studyler mevcut mu?\n4. Destek Süreci: Dağıtım sonrası hata düzeltme ve güncelleme süresi nasıl?\n5. Sözleşme: NDA, telif hakları ve SLA şartları net mi?"
-          ]
+            "Bir yazılım ajansının veya kıdemli geliştiricinin yalnızca şık sunum slaytlarına bakarak karar vermek risklidir. Doğru partneri seçmek için geliştirme sürecini, kod kalitesini ve güvenlik disiplinini somut sorularla test etmelisiniz.",
+            "Özellikle projenin ilk gününden itibaren kodun kendi GitHub veya GitLab hesabınızda tutulması, CI/CD dağıtım hattının şeffaf olması ve otomatik test/tip kontrolü uygulanması sizi satıcı bağımlılığından (vendor lock-in) korur."
+          ],
+          "items": [
+            "Kod Mülkiyeti (IP Rights): Tüm kaynak kod, veritabanı şemaları ve Docker/altyapı dosyaları sözleşmede size devredilmelidir.",
+            "Canlı Referanslar: Daha önce yayına alınmış, çalışan ve hızı ölçülebilen projeleri inceleyin.",
+            "Güvenlik Hijyeni: Yetkilendirme (RBAC), SQL/NoSQL enjeksiyon koruması, rate limiting ve gizli anahtar yönetimi standart olmalı.",
+            "İletişim ve Sprint Şeffaflığı: 1–2 haftalık kısa sprintlerle çalışan, canlı test (staging) ortamı sunan ekiplerle ilerleyin.",
+            "Mimari Sürdürülebilirlik: Başka bir geliştirici projeyi devraldığında kolayca okuyup geliştirebileceği temiz bir yapı kurulmalıdır.",
+            "Teslim Sonrası Bakım (SLA): Canlıya çıkıştan sonraki hata müdahale süreleri netleştirilmelidir."
+          ],
+          "callout": {
+            "type": "warning",
+            "title": "Kırmızı Bayrak: Kaynak Kodu Paylaşmayan Firmalar",
+            "text": "Geliştirme süresince kodu yalnızca kendi kapalı sunucularında tutup sadece derlenmiş çıktı veya panel erişimi veren yapılardan uzak durun. Proje bittiğinde veya ekip değiştirmek istediğinizde tüm sisteminizi sıfırdan yazdırmak zorunda kalabilirsiniz."
+          }
         },
         {
-          "title": "Özel Yazılım Fiyatlandırma Modelleri Karşılaştırması",
+          "title": "Fiyatlandırma Modelleri Karşılaştırması",
           "paragraphs": [
-            "Farklı fiyatlandırma modelleri, proje bütçenize ve risk toleransınıza göre seçilmelidir."
+            "Özel yazılım projelerinde en sık yaşanan anlaşmazlıkların kaynağı yanlış fiyatlandırma modelidir. Gereksinimleri henüz tam netleşmemiş bir Ar-Ge veya yapay zeka projesini katı bir sabit fiyat sözleşmesine sıkıştırmak hem müşteriyi hem geliştiriciyi mutsuz eder.",
+            "Buna karşılık kapsamı netleşmiş bir MVP veya kurumsal portal için hibrit model (kısa ücretli keşif/mimari fazı + net kapsamlı geliştirme sprintleri) en sağlıklı bütçe ve kalite dengesini sağlar."
           ],
           "comparisonTable": {
+            "caption": "Özel Yazılım Sözleşme ve Fiyatlandırma Modelleri",
             "headers": [
               "Model",
               "Avantaj",
-              "Dezavantaj",
-              "Uygun Durum"
+              "Risk / Dezavantaj",
+              "En Uygun Senaryo"
             ],
             "rows": [
               [
-                "Sabit Fiyat",
-                "Bütçe kontrolü kolaydır",
-                "Değişikliklerde esneklik düşüktür",
-                "Kapsam net olan projeler"
+                "Sabit Fiyat (Fixed Scope)",
+                "Bütçe ve teslim tarihi baştan nettir",
+                "Sonradan eklenen her özellik ek sözleşme gerektirir",
+                "Kapsamı %100 net MVP ve web platformları"
               ],
               [
-                "Saatlik / T&M",
-                "Esnek değişiklik imkanı",
-                "Maliyet tahmini zor olabilir",
-                "Gelişen gereksinimler"
+                "Time & Material (Efor Bazlı)",
+                "Değişen önceliklere anında uyum sağlar",
+                "Net kontrol yoksa toplam bütçe uzayabilir",
+                "Sürekli gelişen SaaS ürünleri ve AI projeleri"
               ],
               [
-                "Abonelik / Retainer",
-                "Sürekli destek ve bakım",
-                "Aylık sabit maliyet",
-                "Uzun süreli iş ortaklığı"
+                "Hibrit (Keşif + Sprint)",
+                "Önce mimari netleşir, sonra bütçe kilitlenir",
+                "Başlangıçta 1 haftalık keşif fazı gerektirir",
+                "Orta ve büyük ölçekli kurumsal dönüşümler"
+              ],
+              [
+                "Aylık Retainer (Bakım + Geliştirme)",
+                "Öncelikli SLA desteği ve sürekli iyileştirme",
+                "Aylık sabit kapasite planlaması ister",
+                "Canlıda gelir üreten aktif sistemler"
               ]
             ]
           }
         },
         {
-          "title": "Proje Başlangıcı ve Geliştirme Süreci",
+          "title": "Teklif İsteme ve Teknik Değerlendirme Kontrol Listesi",
           "paragraphs": [
-            "Başarılı bir özel yazılım projesi, ihtiyaç analizi, tasarım, geliştirme, test ve dağıtım aşamalarından oluşur. Her aşamada müşteri onayı alınarak ilerleme sağlanmalıdır."
-          ]
-        },
-        {
-          "title": "Teknik Altyapı Örneği (Node.js + React)",
-          "paragraphs": [
-            "Aşağıda basit bir API endpoint örneği bulunmaktadır."
+            "Firmalardan elma ile elmayı karşılaştırabileceğiniz teklifler almak için her adaya aynı teknik kapsam özetini göndermelisiniz. Aşağıdaki JSON/YAML benzeri kapsam şablonu, gereksiz toplantıları azaltır ve tekliflerin gerçekçi süre/maliyet içermesini sağlar."
           ],
           "codeSnippet": {
-            "language": "javascript",
-            "code": "const express = require('express');\nconst app = express();\napp.get('/api/health', (req, res) => {\n  res.json({ status: 'ok', timestamp: new Date().toISOString() });\n});\napp.listen(3000, () => console.log('Sunucu 3000 portunda çalışıyor'));"
+            "language": "yaml",
+            "filename": "proje-kapsam-ozeti.yaml",
+            "code": "proje_adi: Kurumsal B2B Siparis & Otomasyon Portali\nhedef_teslim: 8 hafta (4 x 2 haftalik sprint)\nkullanici_rolleri:\n  - Admin (fiyat, stok, raporlama)\n  - Bayi / Musteri (siparis, fatura takibi)\nteknik_beklentiler:\n  stack: Next.js + TypeScript + PostgreSQL\n  auth: Rol bazli yetkilendirme (RBAC) + 2FA\n  entegrasyonlar: [ERP API, Iyzico/Stripe, n8n Webhook]\n  teslimat: GitHub repo + Docker Compose + CI/CD + API dokumani\n  sla: Canliya cikis sonrasi 30 gun hata garantisi"
+          }
+        },
+        {
+          "title": "Büyük Ajans mı, Kıdemli Butik Ekip / Mühendis mi?",
+          "paragraphs": [
+            "Büyük yazılım ajanslarında satış toplantısına kıdemli mimarlar katılırken, geliştirme aşamasında projenin genç (junior) geliştiricilere devredilmesi sık karşılaşılan bir durumdur. Bu da iletişim katmanlarını artırır ve mimari hatalara yol açar.",
+            "Doğrudan işi yazacak kıdemli full-stack mühendisle veya küçük, odaklanmış bir teknik ekiple çalışmak; daha az toplantı, daha hızlı karar alma ve çok daha temiz kod tabanı anlamına gelir. Özellikle Next.js, API mimarisi, veri kazıma ve yapay zeka otomasyonu projelerinde doğrudan teknik muhatapla çalışmak başarı oranını ciddi ölçüde artırır."
+          ],
+          "callout": {
+            "type": "tip",
+            "title": "Projenizi Netleştirmek İster misiniz?",
+            "text": "Kapsam belgeniz hazır olmasa bile 30 dakikalık teknik keşif görüşmesinde mimari seçenekleri, gerçekçi geliştirme süresini ve bütçe aralığını netleştirebiliriz."
           }
         }
       ],
       "faqs": [
         {
-          "question": "Özel yazılım geliştirme süreci ne kadar sürer?",
-          "answer": "Projenin karmaşıklığına bağlı olarak 4 haftadan 6 ay kadar sürebilir. Basit MVP'ler daha kısa, kurumsal sistemler daha uzun sürebilir."
+          "question": "Özel yazılım geliştirme maliyeti neye göre belirlenir?",
+          "answer": "Maliyet; kullanıcı rolleri, üçüncü parti API/ERP entegrasyon sayısı, veri güvenliği gereksinimleri, AI/otomasyon bileşenleri ve hedeflenen teslim süresine göre adam-gün (sprint) eforu üzerinden hesaplanır."
         },
         {
-          "question": "Özel yazılım fiyatları nasıl belirlenir?",
-          "answer": "Kapsam, kullanılan teknoloji stack'i, geliştirici sayısı ve destek süresine göre belirlenir. Sabit fiyat veya saatlik model seçilebilir."
+          "question": "Kaynak kodların tamamen bana ait olmasını nasıl garanti ederim?",
+          "answer": "Sözleşmeye fikri mülkiyet devri maddesi eklemeli ve projenin ilk gününden itibaren kodun kendi GitHub veya GitLab organizasyonunuzdaki depoya commit edilmesini şart koşmalısınız."
         },
         {
-          "question": "Gizlilik sözleşmesi (NDA) gerekli mi?",
-          "answer": "Evet, iş verilerinizin ve proje detaylarınızın korunması için NDA imzalanması şiddetle önerilir."
+          "question": "Bir MVP yazılımı ortalama kaç haftada canlıya çıkar?",
+          "answer": "Kapsamı iyi tanımlanmış bir SaaS veya B2B portal MVP'si modern stack (Next.js, TypeScript, PostgreSQL) ile genellikle 4 ila 8 hafta arasında canlıya alınabilir."
+        },
+        {
+          "question": "Teslimattan sonra bakım ve yeni özellik geliştirme nasıl ilerler?",
+          "answer": "Genellikle teslim sonrası 30 günlük hata düzeltme garantisi sunulur; ardından ihtiyaç yoğunluğuna göre aylık bakım/SLA paketi veya saatlik/sprint bazlı geliştirme modeliyle devam edilir."
         }
       ]
     },
     "en": {
       "slug": "how-to-choose-custom-software-development-partner",
-      "title": "How to Choose a Custom Software Development Agency",
-      "description": "Key criteria, pricing models, and comparison table for selecting the right custom software development partner for your business.",
+      "title": "How to Choose a Custom Software Development Partner",
+      "description": "Evaluate custom software development agencies and senior engineering partners using IP ownership, pricing models, security hygiene, and SLA checklists.",
       "publishedAt": "2026-12-25",
-      "modifiedAt": "2026-12-25",
+      "modifiedAt": "2026-12-26",
       "category": "Software Consulting",
-      "readingTime": "8 minutes",
+      "readingTime": "6 min read",
       "serviceHref": "/en/services/custom-software-development",
       "serviceAnchor": "Custom Software Development Services",
       "keywords": [
-        "custom software development agency",
-        "custom software development",
-        "software consulting",
-        "enterprise software",
-        "custom software pricing"
+        "custom software development partner",
+        "how to choose software development agency",
+        "software outsourcing checklist",
+        "fixed price vs time and material",
+        "software ip ownership contract",
+        "mvp development timeline"
       ],
-      "directAnswer": "When choosing a custom software development agency, evaluate not only price but also industry experience, technical stack, support process, and contract terms. The right partner directly impacts your project's success.",
+      "directAnswer": "When choosing a custom software development partner, look beyond the headline quote: verify full source-code and IP ownership from day one, inspect live production references, match the contract model to scope certainty, and require clear post-launch SLA terms. The lowest bid frequently hides expensive technical debt.",
       "keyTakeaways": [
-        "Prepare requirements analysis and SRS document",
-        "Review agency references and industry experience",
-        "Approve pricing model and NDA agreement",
-        "Clarify post-deployment support and maintenance period"
+        "Prepare a concise scope brief with measurable business goals before requesting quotes.",
+        "Require that the GitHub/GitLab repository lives inside your own organization from day one.",
+        "Choose Fixed Scope, Time & Material, or Hybrid (Discovery + Sprint) pricing based on requirement clarity.",
+        "Include post-launch bug warranty, SLA response times, and handover documentation in the contract."
       ],
       "sourcesCited": [
-        "canpolatkaya.com - Custom Software Development Service Page",
-        "Istanbul Chamber of Commerce Software Sector Report 2025",
-        "Clutch.co - Turkey Software Development Agency Reviews"
+        {
+          "name": "OWASP Application Security Verification Standard (ASVS)",
+          "url": "https://owasp.org/www-project-application-security-verification-standard/"
+        },
+        {
+          "name": "Canpolat Kaya — Custom Software Development Services",
+          "url": "https://canpolatkaya.com/en/services/custom-software-development"
+        },
+        {
+          "name": "Canpolat Kaya — Engineering Portfolio & Case Studies",
+          "url": "https://canpolatkaya.com/en/projects"
+        }
       ],
       "sections": [
         {
-          "title": "Why Choose Custom Software?",
+          "title": "When Custom Software Beats Off-the-Shelf SaaS",
           "paragraphs": [
-            "Off-the-shelf software may meet general business needs but often fails to address specific corporate processes. Custom software is built for your workflows, improving efficiency and providing scalable infrastructure."
+            "Most companies start with off-the-shelf SaaS tools, which is smart for generic back-office needs. However, as operations mature, teams end up glueing disconnected apps together with spreadsheets, paying steep per-seat licensing fees, and bending unique business rules around rigid software limits.",
+            "Custom software consolidates your exact pricing logic, ERP/accounting integrations, AI automation pipelines, and performance targets into one maintainable codebase. Whenever speed, proprietary workflows, or data ownership give you a market edge, custom engineering delivers far stronger long-term ROI."
+          ],
+          "items": [
+            "Your team spends 10+ hours weekly manually syncing data between SaaS tools",
+            "Per-user or per-transaction SaaS fees are eroding your operating margins",
+            "You require custom compliance, self-hosted data residency, or specialized integrations",
+            "You want a fast, branded digital portal tailored to your customers' exact workflow"
           ]
         },
         {
-          "title": "5 Criteria When Choosing an Agency",
+          "title": "6 Technical Criteria to Evaluate Any Software Partner",
           "paragraphs": [
-            "1. Industry Experience: Have they built similar projects in your sector?\n2. Technical Stack: Are their languages, frameworks, and databases up to date?\n3. References: Are past client feedback and case studies available?\n4. Support Process: How are bug fixes and updates handled after deployment?\n5. Contract: Are NDA, IP rights, and SLA terms clear?"
-          ]
+            "Polished sales decks rarely reflect day-to-day engineering quality. Before signing a contract, test how a candidate agency or senior engineer handles code ownership, automated verification, security hygiene, and staging deployments.",
+            "In particular, insisting on direct Git access inside your own organization and weekly staging previews prevents vendor lock-in and surfaces misunderstandings early while changes are inexpensive."
+          ],
+          "items": [
+            "Source Code & IP Ownership: All application code, database schemas, and Docker/CI configs must belong to you.",
+            "Live Production References: Inspect real deployed applications for speed, UX quality, and reliability.",
+            "Security Baseline: Role-based access control (RBAC), input validation, rate limiting, and secret isolation should be standard.",
+            "Transparent Sprint Cadence: Prefer 1–2 week sprints with live staging URLs over opaque multi-month reveals.",
+            "Maintainable Architecture: Any competent senior engineer should be able to onboard onto the repository cleanly.",
+            "Post-Launch SLA: Define response times for critical production incidents and handover documentation."
+          ],
+          "callout": {
+            "type": "warning",
+            "title": "Major Red Flag: Withholding Source Code Access",
+            "text": "Avoid vendors who develop exclusively in private internal repos and only hand over compiled builds or admin logins. If the relationship ends, you risk losing the ability to maintain or extend your own product."
+          }
         },
         {
-          "title": "Custom Software Pricing Model Comparison",
+          "title": "Comparing Pricing and Contract Models",
           "paragraphs": [
-            "Different pricing models should be selected based on your project budget and risk tolerance."
+            "Most software project disputes stem from picking the wrong contract structure rather than bad intent. Forcing an exploratory AI or R&D product into a rigid fixed-price contract pushes both sides into defensive change-order battles.",
+            "For most B2B portals and SaaS builds, a Hybrid model—starting with a short paid discovery/architecture phase followed by well-scoped delivery sprints—gives you predictable budgeting without sacrificing engineering quality."
           ],
           "comparisonTable": {
+            "caption": "Custom Software Contract Models Compared",
             "headers": [
               "Model",
-              "Advantage",
-              "Disadvantage",
-              "Best For"
+              "Key Advantage",
+              "Main Risk",
+              "Best Fit"
             ],
             "rows": [
               [
-                "Fixed Price",
-                "Easy budget control",
-                "Less flexibility for changes",
-                "Projects with clear scope"
+                "Fixed Scope",
+                "Predictable upfront budget and deadline",
+                "Every scope change requires renegotiation",
+                "Well-defined MVPs and company portals"
               ],
               [
-                "Time & Materials",
-                "Flexible changes allowed",
-                "Cost estimation can be difficult",
-                "Evolving requirements"
+                "Time & Material",
+                "Full flexibility as priorities evolve",
+                "Budget can drift without sprint caps",
+                "Evolving SaaS products and AI R&D"
               ],
               [
-                "Retainer / Subscription",
-                "Ongoing support and maintenance",
-                "Monthly fixed cost",
-                "Long-term partnership"
+                "Hybrid (Discovery + Sprints)",
+                "Architecture de-risked before locking sprint cost",
+                "Requires an initial 1-week discovery step",
+                "Mid-to-large B2B platforms & migrations"
+              ],
+              [
+                "Monthly Retainer",
+                "Guaranteed engineering capacity & SLA",
+                "Requires ongoing monthly commitment",
+                "Revenue-generating live systems"
               ]
             ]
           }
         },
         {
-          "title": "Project Kickoff and Development Process",
+          "title": "Technical RFP Brief Template",
           "paragraphs": [
-            "A successful custom software project includes requirements analysis, design, development, testing, and deployment. Customer approval should be obtained at each stage."
-          ]
-        },
-        {
-          "title": "Technical Stack Example (Node.js + React)",
-          "paragraphs": [
-            "Below is a simple API endpoint example."
+            "To receive apples-to-apples estimates from multiple vendors, send every candidate the same structured technical brief. A concise YAML or Markdown spec eliminates vague ballpark guesses and surfaces architectural assumptions immediately."
           ],
           "codeSnippet": {
-            "language": "javascript",
-            "code": "const express = require('express');\nconst app = express();\napp.get('/api/health', (req, res) => {\n  res.json({ status: 'ok', timestamp: new Date().toISOString() });\n});\napp.listen(3000, () => console.log('Server running on port 3000'));"
+            "language": "yaml",
+            "filename": "project-brief.yaml",
+            "code": "project_name: B2B Order & Automation Portal\ntarget_timeline: 8 weeks (4 x 2-week sprints)\nuser_roles:\n  - Admin (pricing, inventory, analytics)\n  - Partner / Client (orders, invoice history)\ntechnical_requirements:\n  stack: Next.js + TypeScript + PostgreSQL\n  auth: RBAC + 2FA\n  integrations: [ERP REST API, Stripe, n8n Webhooks]\n  deliverables: Client-owned GitHub repo + Docker Compose + CI/CD + Docs\n  warranty: 30-day post-launch defect warranty"
+          }
+        },
+        {
+          "title": "Large Agency vs Senior Boutique Engineer",
+          "paragraphs": [
+            "In large agencies, senior architects often lead the sales call while junior developers execute the actual build behind multiple account-manager layers. That handoff gap slows iteration and introduces avoidable architectural debt.",
+            "Working directly with the senior full-stack engineer or focused boutique team writing your code results in faster feedback loops, cleaner TypeScript/API architecture, and significantly lower total cost of ownership."
+          ],
+          "callout": {
+            "type": "tip",
+            "title": "Ready to Scope Your Build?",
+            "text": "Even if your spec is still rough, a 30-minute architecture call can clarify the right stack, realistic timeline, and budget range before you commit."
           }
         }
       ],
       "faqs": [
         {
-          "question": "How long does custom software development take?",
-          "answer": "Depending on project complexity, it can take from 4 weeks to 6 months. Simple MVPs are faster, enterprise systems take longer."
+          "question": "How is custom software development cost calculated?",
+          "answer": "Pricing depends on user roles, third-party API or ERP integrations, security/compliance scope, AI or automation components, and target delivery speed measured in engineering sprints."
         },
         {
-          "question": "How are custom software prices determined?",
-          "answer": "Prices are determined by scope, technology stack, number of developers, and support duration. Fixed price or time & materials models can be chosen."
+          "question": "How do I guarantee 100% ownership of my source code?",
+          "answer": "Include an explicit IP assignment clause in the agreement and require all commits from day one to push directly to a repository inside your own GitHub or GitLab organization."
         },
         {
-          "question": "Is an NDA necessary?",
-          "answer": "Yes, signing an NDA is strongly recommended to protect your business data and project details."
+          "question": "How long does it take to launch a production MVP?",
+          "answer": "A well-scoped SaaS or B2B portal MVP built on a modern stack (Next.js, TypeScript, PostgreSQL) typically launches in 4 to 8 weeks."
+        },
+        {
+          "question": "What happens after launch for maintenance and new features?",
+          "answer": "Most builds include a 30-day post-launch bug warranty, followed by an optional monthly SLA retainer or on-demand sprint capacity for new features."
         }
       ]
     }
