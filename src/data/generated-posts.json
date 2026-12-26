@@ -1,218 +1,256 @@
 [
   {
     "tr": {
-      "slug": "ozel-yazilim-firmasi-secerken-dikkat-edilmesi-gerekenler",
-      "title": "Özel Yazılım Firması Seçerken Dikkat Edilmesi Gerekenler",
-      "description": "Özel yazılım firması seçerken dikkat etmeniz gereken kriterler, fiyatlandırma modelleri ve karşılaştırma tablosu ile doğru kararı alın.",
-      "publishedAt": "2026-12-25",
-      "modifiedAt": "2026-12-25",
-      "category": "Yazılım Danışmanlığı",
+      "slug": "n8n-nedir-self-hosted-is-akisi-otomasyonu-rehberi",
+      "title": "n8n Nedir? Self Hosted İş Akışı Otomasyonu Rehberi",
+      "description": "n8n self-hosted kurulumu, avantajları ve iş akışı otomasyonu için adım adım rehber. Can Polat Kaya AI otomasyon hizmetleriyle verimliliği artırın.",
+      "publishedAt": "2026-12-26T09:00:00+03:00",
+      "modifiedAt": "2026-12-26T09:00:00+03:00",
+      "category": "Otomatik İş Akışları",
       "readingTime": "8 dakika",
-      "serviceHref": "/hizmetler/ozel-yazilim-gelistirme",
-      "serviceAnchor": "Özel Yazılım Geliştirme Hizmetlerimiz",
+      "serviceHref": "/hizmetler/yapay-zeka-otomasyon",
+      "serviceAnchor": "AI Otomasyon Hizmetlerimiz",
       "keywords": [
-        "özel yazılım firmaları",
-        "özel yazılım geliştirme",
-        "yazılım danışmanlığı",
-        "kurumsal yazılım",
-        "özel yazılım fiyatları"
+        "n8n nedir",
+        "n8n self hosted",
+        "iş akışı otomasyonu",
+        "workflow automation",
+        "n8n kurulumu",
+        "n8n workflow örnekleri",
+        "low code otomasyon"
       ],
-      "directAnswer": "Özel yazılım firması seçerken, sadece fiyat değil; sektör deneyimi, teknik altyapı, destek süreci ve sözleşme şartlarını değerlendirmelisiniz. Doğru ortağın seçimi, projenizin başarısını doğrudan etkiler.",
+      "directAnswer": "n8n, kendi sunucunuzda çalıştırılabilen (self-hosted), düşük kodlu bir iş akışı otomasyon platformudur. API'ları, veritabanlarını ve SaaS araçlarını bağlayarak tekrarlayan işlemleri otomatikleştirir.",
       "keyTakeaways": [
-        "İhtiyaç analizi ve kapsam belgesi (SRS) hazırlayın",
-        "Firma referanslarını ve sektör deneyimini inceleyin",
-        "Fiyatlandırma modelini ve gizlilik sözleşmesini (NDA) onaylayın",
-        "Dağıtım sonrası destek ve bakım süresini netleştirin"
+        "n8n self-hosted ile verileriniz kendi altyapınızda kalır ve GDPR uyumluluğu artırılır.",
+        "400'den fazla entegrasyon ile CRM, e-posta, veritabanı ve AI araçlarını birleştirebilirsiniz.",
+        "Gelişmiş mantık, koşullu akışlar ve webhook desteği sayesinde karmaşık iş süreçlerini otomatikleştirebilirsiniz.",
+        "Can Polat Kaya AI otomasyon hizmetleriyle n8n kurulumunuzu hızlandırıp ölçeklendirebilirsiniz."
       ],
       "sourcesCited": [
-        "canpolatkaya.com - Özel Yazılım Geliştirme Hizmet Sayfası",
-        "İstanbul Ticaret Odası Yazılım Sektör Raporu 2025",
-        "Clutch.co - Türkiye Yazılım Geliştirme Firmaları Değerlendirmesi"
+        "https://n8n.io/",
+        "https://docs.n8n.io/",
+        "https://canpolatkaya.com/hizmetler/yapay-zeka-otomasyon"
       ],
       "sections": [
         {
-          "title": "Özel Yazılım Neden Tercih Edilmeli?",
+          "title": "n8n Nedir ve Nasıl Çalışır?",
           "paragraphs": [
-            "Hazır paket yazılımlar, genel iş ihtiyaçlarını karşılasa da, kurumsal süreçlerinize özel çözümler sunamayabilir. Özel yazılım, iş akışlarınıza uygun olarak geliştirildiği için verimliliği artırır ve ölçeklenebilir bir altyapı sağlar."
-          ]
-        },
-        {
-          "title": "Firma Seçerken Dikkat Edilmesi Gereken 5 Kriter",
-          "paragraphs": [
-            "1. Sektör Deneyimi: Aynı sektörde benzer projeler yapmış mı?\n2. Teknik Altyapı: Kullandığı diller, frameworkler ve veritabanları güncel mi?\n3. Referanslar: Geçmiş müşteri geri bildirimleri ve case studyler mevcut mu?\n4. Destek Süreci: Dağıtım sonrası hata düzeltme ve güncelleme süresi nasıl?\n5. Sözleşme: NDA, telif hakları ve SLA şartları net mi?"
-          ]
-        },
-        {
-          "title": "Özel Yazılım Fiyatlandırma Modelleri Karşılaştırması",
-          "paragraphs": [
-            "Farklı fiyatlandırma modelleri, proje bütçenize ve risk toleransınıza göre seçilmelidir."
+            "n8n, modern işletmelerin tekrarlayan işlemlerini otomatikleştirmek için tasarlanmış açık kaynaklı bir workflow automation aracıdır. Self-hosted kurulum seçeneği sayesinde sunucu, veritabanı ve erişim kontrolü tamamen sizin elinizdedir. Trigger (etikkin), Node (işlem) ve Connection (bağlantı) kavramları üzerinden iş akışları oluşturulur."
           ],
           "comparisonTable": {
             "headers": [
-              "Model",
-              "Avantaj",
-              "Dezavantaj",
-              "Uygun Durum"
+              "Özellik",
+              "n8n Self-Hosted",
+              "Bulut tabanlı RPA / iPaaS"
             ],
             "rows": [
               [
-                "Sabit Fiyat",
-                "Bütçe kontrolü kolaydır",
-                "Değişikliklerde esneklik düşüktür",
-                "Kapsam net olan projeler"
+                "Veri sahipliği",
+                "Kendi sunucunuzda",
+                "Sağlayıcı sunucusunda"
               ],
               [
-                "Saatlik / T&M",
-                "Esnek değişiklik imkanı",
-                "Maliyet tahmini zor olabilir",
-                "Gelişen gereksinimler"
+                "Maliyet modeli",
+                "Kendi altyapı maliyeti",
+                "Abonelik / iş akışı başına ücret"
               ],
               [
-                "Abonelik / Retainer",
-                "Sürekli destek ve bakım",
-                "Aylık sabit maliyet",
-                "Uzun süreli iş ortaklığı"
+                "Özelleştirme",
+                "Tam kod erişimi ve özelleştirme",
+                "Sınırlı entegrasyon seti"
+              ],
+              [
+                "Güvenlik",
+                "Kendi güvenlik duvarınız ve VPN",
+                "Sağlayıcı güvenlik politikası"
               ]
             ]
           }
         },
         {
-          "title": "Proje Başlangıcı ve Geliştirme Süreci",
+          "title": "n8n Self-Hosted Kurulum Adımları",
           "paragraphs": [
-            "Başarılı bir özel yazılım projesi, ihtiyaç analizi, tasarım, geliştirme, test ve dağıtım aşamalarından oluşur. Her aşamada müşteri onayı alınarak ilerleme sağlanmalıdır."
-          ]
-        },
-        {
-          "title": "Teknik Altyapı Örneği (Node.js + React)",
-          "paragraphs": [
-            "Aşağıda basit bir API endpoint örneği bulunmaktadır."
+            "Docker Compose kullanarak n8n'i kendi sunucunuza kurabilirsiniz. Aşağıda temel kurulum komutları ve yapılandırma örneği bulunmaktadır."
           ],
           "codeSnippet": {
-            "language": "javascript",
-            "code": "const express = require('express');\nconst app = express();\napp.get('/api/health', (req, res) => {\n  res.json({ status: 'ok', timestamp: new Date().toISOString() });\n});\napp.listen(3000, () => console.log('Sunucu 3000 portunda çalışıyor'));"
+            "language": "yaml",
+            "code": "version: '3.8'\nservices:\n  n8n:\n    image: n8nio/n8n\n    restart: always\n    ports:\n      - \"5678:5678\"\n    environment:\n      - N8N_HOST=n8n.example.com\n      - N8N_PORT=5678\n      - N8N_PROTOCOL=https\n      - NODE_ENV=production\n    volumes:\n      - n8n_data:/home/node/.n8n\nvolumes:\n  n8n_data:"
+          }
+        },
+        {
+          "title": "Pratik n8n Workflow Örnekleri",
+          "paragraphs": [
+            "n8n ile lead yönetimi, fatura onayı, e-posta pazarlaması ve AI destekli içerik üretimi gibi akışlar kurabilirsiniz. Webhook tetikleyicileri sayışı dış sistemlerden gelen verileri anlık olarak işleyebilirsiniz."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "Kullanım Senaryosu",
+              "Tetikleyici",
+              "İşlem Nodları",
+              "Sonuç"
+            ],
+            "rows": [
+              [
+                "Web sitesi form lead'i",
+                "Webhook",
+                "Google Sheets, Slack, Gmail",
+                "CRM'ye kayıt ve ekibe bildirim"
+              ],
+              [
+                "Fatura onay akışı",
+                "Schedule (Cron)",
+                "HTTP Request, IF, Email",
+                "Otomatik onay ve hatırlatma"
+              ],
+              [
+                "AI destekli içerik özeti",
+                "Webhook",
+                "OpenAI, Notion, Telegram",
+                "Özetlenmiş içerik paylaşımı"
+              ]
+            ]
           }
         }
       ],
       "faqs": [
         {
-          "question": "Özel yazılım geliştirme süreci ne kadar sürer?",
-          "answer": "Projenin karmaşıklığına bağlı olarak 4 haftadan 6 ay kadar sürebilir. Basit MVP'ler daha kısa, kurumsal sistemler daha uzun sürebilir."
+          "question": "n8n self-hosted nedir?",
+          "answer": "n8n'nin kendi sunucunuzda barındırıldığı, veri sahipliğinizin tamamen sizde olduğu kurulum şeklidir."
         },
         {
-          "question": "Özel yazılım fiyatları nasıl belirlenir?",
-          "answer": "Kapsam, kullanılan teknoloji stack'i, geliştirici sayısı ve destek süresine göre belirlenir. Sabit fiyat veya saatlik model seçilebilir."
+          "question": "n8n ücretsiz mi?",
+          "answer": "n8n'nin fair-code sürümü self-hosted olarak kendi sunucunuzda ücretsiz kullanılabilir; bulut sürümü ise abonelik tabanlıdır."
         },
         {
-          "question": "Gizlilik sözleşmesi (NDA) gerekli mi?",
-          "answer": "Evet, iş verilerinizin ve proje detaylarınızın korunması için NDA imzalanması şiddetle önerilir."
+          "question": "n8n hangi araçlarla entegre olabilir?",
+          "answer": "400'den fazla node ile Google Workspace, Slack, Telegram, PostgreSQL, MongoDB, OpenAI ve birçok SaaS aracına bağlanabilir."
         }
       ]
     },
     "en": {
-      "slug": "how-to-choose-custom-software-development-partner",
-      "title": "How to Choose a Custom Software Development Agency",
-      "description": "Key criteria, pricing models, and comparison table for selecting the right custom software development partner for your business.",
-      "publishedAt": "2026-12-25",
-      "modifiedAt": "2026-12-25",
-      "category": "Software Consulting",
+      "slug": "what-is-n8n-self-hosted-workflow-automation-guide",
+      "title": "What Is n8n? Self-Hosted Workflow Automation Guide",
+      "description": "Learn n8n self-hosted setup, benefits, and step-by-step workflow automation guide. Boost efficiency with Can Polat Kaya AI automation services.",
+      "publishedAt": "2026-12-26T09:00:00+03:00",
+      "modifiedAt": "2026-12-26T09:00:00+03:00",
+      "category": "Automated Workflows",
       "readingTime": "8 minutes",
-      "serviceHref": "/en/services/custom-software-development",
-      "serviceAnchor": "Custom Software Development Services",
+      "serviceHref": "/en/services/ai-automation",
+      "serviceAnchor": "AI Automation Services",
       "keywords": [
-        "custom software development agency",
-        "custom software development",
-        "software consulting",
-        "enterprise software",
-        "custom software pricing"
+        "what is n8n",
+        "n8n self hosted",
+        "workflow automation",
+        "n8n installation",
+        "n8n workflow examples",
+        "low code automation",
+        "self hosted n8n guide"
       ],
-      "directAnswer": "When choosing a custom software development agency, evaluate not only price but also industry experience, technical stack, support process, and contract terms. The right partner directly impacts your project's success.",
+      "directAnswer": "n8n is a self-hostable, low-code workflow automation platform that runs on your own server. It connects APIs, databases, and SaaS tools to automate repetitive tasks.",
       "keyTakeaways": [
-        "Prepare requirements analysis and SRS document",
-        "Review agency references and industry experience",
-        "Approve pricing model and NDA agreement",
-        "Clarify post-deployment support and maintenance period"
+        "n8n self-hosted keeps your data on your own infrastructure and improves GDPR compliance.",
+        "With 400+ integrations, connect CRM, email, databases, and AI tools into unified workflows.",
+        "Advanced logic, conditional flows, and webhook support let you automate complex business processes.",
+        "Can Polat Kaya AI automation services help you deploy and scale your n8n setup quickly."
       ],
       "sourcesCited": [
-        "canpolatkaya.com - Custom Software Development Service Page",
-        "Istanbul Chamber of Commerce Software Sector Report 2025",
-        "Clutch.co - Turkey Software Development Agency Reviews"
+        "https://n8n.io/",
+        "https://docs.n8n.io/",
+        "https://canpolatkaya.com/en/services/ai-automation"
       ],
       "sections": [
         {
-          "title": "Why Choose Custom Software?",
+          "title": "What Is n8n and How Does It Work?",
           "paragraphs": [
-            "Off-the-shelf software may meet general business needs but often fails to address specific corporate processes. Custom software is built for your workflows, improving efficiency and providing scalable infrastructure."
-          ]
-        },
-        {
-          "title": "5 Criteria When Choosing an Agency",
-          "paragraphs": [
-            "1. Industry Experience: Have they built similar projects in your sector?\n2. Technical Stack: Are their languages, frameworks, and databases up to date?\n3. References: Are past client feedback and case studies available?\n4. Support Process: How are bug fixes and updates handled after deployment?\n5. Contract: Are NDA, IP rights, and SLA terms clear?"
-          ]
-        },
-        {
-          "title": "Custom Software Pricing Model Comparison",
-          "paragraphs": [
-            "Different pricing models should be selected based on your project budget and risk tolerance."
+            "n8n is an open-source workflow automation tool designed for modern businesses to automate repetitive processes. With the self-hosted deployment option, server, database, and access control remain fully under your control. Workflows are built using Trigger, Node, and Connection concepts."
           ],
           "comparisonTable": {
             "headers": [
-              "Model",
-              "Advantage",
-              "Disadvantage",
-              "Best For"
+              "Feature",
+              "n8n Self-Hosted",
+              "Cloud-based RPA / iPaaS"
             ],
             "rows": [
               [
-                "Fixed Price",
-                "Easy budget control",
-                "Less flexibility for changes",
-                "Projects with clear scope"
+                "Data ownership",
+                "Your own server",
+                "Provider's server"
               ],
               [
-                "Time & Materials",
-                "Flexible changes allowed",
-                "Cost estimation can be difficult",
-                "Evolving requirements"
+                "Pricing model",
+                "Your own infrastructure cost",
+                "Subscription / per-workflow fee"
               ],
               [
-                "Retainer / Subscription",
-                "Ongoing support and maintenance",
-                "Monthly fixed cost",
-                "Long-term partnership"
+                "Customization",
+                "Full code access and customization",
+                "Limited integration set"
+              ],
+              [
+                "Security",
+                "Your own firewall and VPN",
+                "Provider security policy"
               ]
             ]
           }
         },
         {
-          "title": "Project Kickoff and Development Process",
+          "title": "n8n Self-Hosted Installation Steps",
           "paragraphs": [
-            "A successful custom software project includes requirements analysis, design, development, testing, and deployment. Customer approval should be obtained at each stage."
-          ]
-        },
-        {
-          "title": "Technical Stack Example (Node.js + React)",
-          "paragraphs": [
-            "Below is a simple API endpoint example."
+            "You can install n8n on your own server using Docker Compose. Below are the basic installation commands and configuration example."
           ],
           "codeSnippet": {
-            "language": "javascript",
-            "code": "const express = require('express');\nconst app = express();\napp.get('/api/health', (req, res) => {\n  res.json({ status: 'ok', timestamp: new Date().toISOString() });\n});\napp.listen(3000, () => console.log('Server running on port 3000'));"
+            "language": "yaml",
+            "code": "version: '3.8'\nservices:\n  n8n:\n    image: n8nio/n8n\n    restart: always\n    ports:\n      - \"5678:5678\"\n    environment:\n      - N8N_HOST=n8n.example.com\n      - N8N_PORT=5678\n      - N8N_PROTOCOL=https\n      - NODE_ENV=production\n    volumes:\n      - n8n_data:/home/node/.n8n\nvolumes:\n  n8n_data:"
+          }
+        },
+        {
+          "title": "Practical n8n Workflow Examples",
+          "paragraphs": [
+            "With n8n, you can build lead management, invoice approval, email marketing, and AI-powered content generation workflows. Webhook triggers allow you to process incoming data from external systems in real time."
+          ],
+          "comparisonTable": {
+            "headers": [
+              "Use Case",
+              "Trigger",
+              "Operation Nodes",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Website form lead",
+                "Webhook",
+                "Google Sheets, Slack, Gmail",
+                "CRM record and team notification"
+              ],
+              [
+                "Invoice approval flow",
+                "Schedule (Cron)",
+                "HTTP Request, IF, Email",
+                "Automatic approval and reminder"
+              ],
+              [
+                "AI-powered content summary",
+                "Webhook",
+                "OpenAI, Notion, Telegram",
+                "Summarized content sharing"
+              ]
+            ]
           }
         }
       ],
       "faqs": [
         {
-          "question": "How long does custom software development take?",
-          "answer": "Depending on project complexity, it can take from 4 weeks to 6 months. Simple MVPs are faster, enterprise systems take longer."
+          "question": "What is n8n self-hosted?",
+          "answer": "n8n self-hosted is the deployment model where n8n runs on your own server and you retain full data ownership."
         },
         {
-          "question": "How are custom software prices determined?",
-          "answer": "Prices are determined by scope, technology stack, number of developers, and support duration. Fixed price or time & materials models can be chosen."
+          "question": "Is n8n free?",
+          "answer": "n8n's fair-code edition can be self-hosted on your own server at no license cost; the cloud edition is subscription-based."
         },
         {
-          "question": "Is an NDA necessary?",
-          "answer": "Yes, signing an NDA is strongly recommended to protect your business data and project details."
+          "question": "Which tools can n8n integrate with?",
+          "answer": "With 400+ nodes, n8n connects to Google Workspace, Slack, Telegram, PostgreSQL, MongoDB, OpenAI, and many other SaaS tools."
         }
       ]
     }
