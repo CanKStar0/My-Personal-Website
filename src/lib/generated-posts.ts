@@ -31,10 +31,16 @@ const BlogSectionSchema = z.object({
 
 const BlogPostSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
-  title: z.string().min(10).max(90),
-  description: z.string().min(30).max(200),
-  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  modifiedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  title: z.string().min(10).max(120),
+  description: z.string().min(30).max(240),
+  publishedAt: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}(?:T.+)?$/)
+    .transform((val) => val.slice(0, 10)),
+  modifiedAt: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}(?:T.+)?$/)
+    .transform((val) => val.slice(0, 10)),
   category: z.string().min(2),
   readingTime: z.string().min(2),
   serviceHref: z.string().startsWith("/"),
@@ -77,15 +83,21 @@ const BilingualGeneratedEntrySchema = z.object({
   en: BlogPostSchema,
 });
 
-const GeneratedPostsArraySchema = z.array(BilingualGeneratedEntrySchema);
-
 function parseGeneratedPosts(): Array<{ tr: BlogPost; en: BlogPost }> {
-  const parsed = GeneratedPostsArraySchema.safeParse(rawGeneratedPosts);
-  if (!parsed.success) {
-    console.error("[generated-posts] Invalid generated-posts.json entries skipped:", parsed.error.flatten());
+  if (!Array.isArray(rawGeneratedPosts)) {
+    console.error("[generated-posts] generated-posts.json is not an array");
     return [];
   }
-  return parsed.data;
+  const validEntries: Array<{ tr: BlogPost; en: BlogPost }> = [];
+  for (let i = 0; i < rawGeneratedPosts.length; i++) {
+    const parsed = BilingualGeneratedEntrySchema.safeParse(rawGeneratedPosts[i]);
+    if (parsed.success) {
+      validEntries.push(parsed.data);
+    } else {
+      console.error(`[generated-posts] Entry #${i} skipped:`, parsed.error.flatten());
+    }
+  }
+  return validEntries;
 }
 
 const validatedEntries = parseGeneratedPosts();
